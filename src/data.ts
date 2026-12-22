@@ -5,8 +5,9 @@ export type PhotoCredit = {
   alt: string;
   author: string;
   license: string;
-  licenseUrl: string;
-  sourceUrl: string;
+  licenseUrl?: string;
+  sourceUrl?: string;
+  sourceLabel?: string;
   note?: string;
   mediaType?: 'photo' | 'illustration';
 };
@@ -783,8 +784,15 @@ const allPlaces: Place[] = [
       'https://commons.wikimedia.org/wiki/File:OnGozluKopruAksam.jpg',
     ),
     photos: [
+      {
+        src: '/assets/on-gozlu-user-crop.jpg',
+        alt: 'On Gözlü Köprü’nün Dicle üzerindeki kemerleri; modern ziyaret yapıları kadraj dışında bırakılacak biçimde kırpılmış kullanıcı fotoğrafı',
+        author: 'Kullanıcı tarafından sağlandı',
+        license: 'Kullanım hakkı kullanıcı tarafından beyan edildi',
+        sourceLabel: 'Kullanıcı fotoğrafı · 22.12.2026 · kırpılmış sürüm',
+        note: 'Kırpma dışında görüntü üzerinde değişiklik yapılmadı.',
+      },
       photo('/assets/on-gozlu-02.jpg', 'On Gözlü Köprü’nün kemerlerini ve Dicle kıyısını gösteren gündüz görünümü', 'ToprakM', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:On_G%C3%B6zl%C3%BC_K%C3%B6pr%C3%BC_2.jpg', 'Köprüye ait ikinci bir açı; çevredeki güncel yapılaşma kadraja dahildir.'),
-      photo('/assets/on-gozlu-03.jpg', 'On Gözlü Köprü’nün Dicle üzerinden görülen üçüncü açısı', 'ToprakM', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:On_G%C3%B6zl%C3%BC_K%C3%B6pr%C3%BC_3.jpg'),
     ],
   },
   {
@@ -906,7 +914,14 @@ const allPlaces: Place[] = [
       body: 'Şeyh Mutahhar Camii, Akkoyunlu hükümdarı Kasım Bey’in emriyle 1500’de yaptırılmıştır. Yapının en tanınan unsuru, dört ayrı taş sütun üzerinde yükselen kare gövdeli minaresidir; halk arasında “Dört Ayaklı Minare” adı bu biçimden gelir. Minare ile caminin cephelerinde siyah bazalt ve açık renkli taşın birlikte kullanımı, Suriçi’ndeki taş işçiliğinin güçlü örneklerinden birini oluşturur.\n\nYapının adı ve tarihi, kitabeye dayalı envanter bilgileriyle aktarılır. Minarenin dört sütununu dört mezhebe bağlayan yorumlar ve altından geçme dilekleri bugün halk arasında anlatılsa da bunlar inşa kitabesinin verdiği tarihî bilgi değildir. “Yeni Kapı Hançepek” türküsünde Şeyh Matar adı geçtiği için türküyle ilişki kurulabilir; ancak türküde anılan türbe ile minarenin her ayrıntısını aynı olay yeri saymamak gerekir.',
       sources: [sources.fourFootMinaret],
     },
-    photo: photo('/assets/dort-ayakli-minare.jpg', 'Diyarbakır Şeyh Mutahhar Camii’nin dört sütunlu minaresi', 'Poyraz 72', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_D%C3%B6rt_ayakl%C4%B1_minare.JPG'),
+    photo: {
+      src: '/assets/dort-ayakli-kullanici.jpg',
+      alt: 'Diyarbakır Şeyh Mutahhar Camii avlusundaki Dört Ayaklı Minare, kullanıcı tarafından sağlanan fotoğraf',
+      author: 'Kullanıcı tarafından sağlandı',
+      license: 'Kullanım hakkı kullanıcı tarafından beyan edildi',
+      sourceLabel: 'Kullanıcı fotoğrafı · 22.12.2026',
+      note: 'Fotoğraf kullanıcı tarafından sağlandı; kime ait olduğu ayrıca belirtilmedi.',
+    },
     photos: [
       photo('/assets/dort-ayakli-02.jpg', 'Dört Ayaklı Minare’nin sokak seviyesinden görünümü', 'H.H. ALMAS', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:D%C3%B6rt_Ayakl%C4%B1_Minare.jpg'),
       photo('/assets/dort-ayakli-03.jpg', 'Şeyh Mutahhar Camii ile Dört Ayaklı Minare’nin birlikte görünümü', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Sheikh_Matar_Mosque_2811.jpg'),

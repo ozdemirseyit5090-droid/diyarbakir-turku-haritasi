@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowRight,
@@ -142,7 +142,7 @@ function PhotoGallery({ title, photos, song = false }: { title: string; photos: 
         </>}
       </div>
       <figcaption>
-        <span className="gallery-credit"><strong>{current.mediaType === 'illustration' ? 'Çizim' : 'Fotoğraf'}: {current.author}</strong><span> · <a href={current.sourceUrl} target="_blank" rel="noopener noreferrer">Kaynak <ExternalLink size={11} /></a> · <a href={current.licenseUrl} target="_blank" rel="noopener noreferrer">{current.license} <ExternalLink size={11} /></a></span>
+        <span className="gallery-credit"><strong>{current.mediaType === 'illustration' ? 'Çizim' : 'Fotoğraf'}: {current.author}</strong><span> · {current.sourceUrl ? <a href={current.sourceUrl} target="_blank" rel="noopener noreferrer">Kaynak <ExternalLink size={11} /></a> : current.sourceLabel} · {current.licenseUrl ? <a href={current.licenseUrl} target="_blank" rel="noopener noreferrer">{current.license} <ExternalLink size={11} /></a> : current.license}</span>
           {current.note && <small className="photo-note">{current.note}</small>}
         </span>
         {gallery.length > 1 && <span className="gallery-dots" role="group" aria-label="Fotoğraf seç">
@@ -207,6 +207,7 @@ function PlaceDetail({
         </div>
 
         <div className="coordinate-note"><LocateFixed size={14} /><span>{place.coordinateNote} <a href={mapLink.url} target="_blank" rel="noopener noreferrer">Koordinat kaynağı <ExternalLink size={10} /></a></span></div>
+        <a className="button button-outline button-full directions-link" href={`geo:${place.coordinates[0]},${place.coordinates[1]}?q=${place.coordinates[0]},${place.coordinates[1]}(${encodeURIComponent(place.shortName)})`}><MapPinned size={15} /> Yol tarifi al</a>
         <QRCodeShare kind="durak" id={place.id} title={place.shortName} />
         <button className="button button-outline button-full" onClick={() => onAddStop(place)}><Plus size={15} /> Rotama durak olarak ekle</button>
       </div>
@@ -458,11 +459,47 @@ export default function App() {
   const [addedNotice, setAddedNotice] = useState('');
   const [network, setNetwork] = useState<WalkingNetwork | null>(null);
   const [networkFailed, setNetworkFailed] = useState(false);
+  const [userPosition, setUserPosition] = useState<[number, number] | null>(null);
+  const [locationError, setLocationError] = useState('');
+  const [watchingLocation, setWatchingLocation] = useState(false);
+  const locationWatchId = useRef<number | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const selectedPlace = places.find((place) => place.id === selectedPlaceId) ?? places[0]!;
   const selectedSong = songs.find((song) => song.id === selectedSongId) ?? songs[0]!;
   const activeSong = songs.find((song) => song.id === playingSongId) ?? null;
+
+  useEffect(() => () => {
+    if (locationWatchId.current !== null) navigator.geolocation?.clearWatch(locationWatchId.current);
+  }, []);
+
+  const toggleLocation = () => {
+    if (locationWatchId.current !== null) {
+      navigator.geolocation?.clearWatch(locationWatchId.current);
+      locationWatchId.current = null;
+      setWatchingLocation(false);
+      setUserPosition(null);
+      setLocationError('');
+      return;
+    }
+    if (!navigator.geolocation) {
+      setLocationError('Bu tarayıcı konum paylaşımını desteklemiyor.');
+      return;
+    }
+    setLocationError('');
+    locationWatchId.current = navigator.geolocation.watchPosition(
+      (position) => setUserPosition([position.coords.latitude, position.coords.longitude]),
+      (error) => {
+        setLocationError(error.code === error.PERMISSION_DENIED ? 'Konum izni verilmedi; atlası konumsuz kullanabilirsin.' : 'Konum alınamadı; biraz sonra yeniden dene.');
+        if (locationWatchId.current !== null) navigator.geolocation.clearWatch(locationWatchId.current);
+        locationWatchId.current = null;
+        setWatchingLocation(false);
+        setUserPosition(null);
+      },
+      { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 },
+    );
+    setWatchingLocation(true);
+  };
 
   const visiblePlaces = useMemo(() => {
     const query = search.trim().toLocaleLowerCase('tr');
@@ -692,10 +729,12 @@ export default function App() {
                 <div className="map-label"><span className="map-label-icon"><MapPinned size={15} /></span><span><strong>DİYARBAKIR</strong></span></div>
                 <label className="map-search"><Search size={15} /><span className="sr-only">Haritada yer, anlatı veya türkü ara</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Durak veya türkü ara" /><kbd>⌕</kbd></label>
                 <span className="map-results"><i />{visiblePlaces.length} / {places.length} durak</span>
+                <button type="button" className={`location-button ${watchingLocation ? 'is-active' : ''}`} onClick={toggleLocation} aria-pressed={watchingLocation}><LocateFixed size={15} />{watchingLocation ? 'Konumumu kapat' : 'Konumumu göster'}</button>
               </div>
+              {locationError && <p className="location-message" role="status">{locationError}</p>}
               <CategoryFilter value={filter} onChange={setFilter} />
               <Suspense fallback={<div className="map-frame map-loading" role="status"><MapPinned size={24} /><span>Harita atlası yükleniyor…</span></div>}>
-                <MapCanvas places={mapPlaces} selectedId={selectedPlace.id} filter={filter} route={routeMapResult} routeColor={activeRoute ? (routeMode === 'driving' ? '#3478c6' : activeRoute.color) : undefined} routeStopIds={routeStopIds} network={network} onSelect={(place) => { setSelectedPlaceId(place.id); changeMode('places'); }} />
+                <MapCanvas places={mapPlaces} selectedId={selectedPlace.id} filter={filter} route={routeMapResult} routeColor={activeRoute ? (routeMode === 'driving' ? '#3478c6' : activeRoute.color) : undefined} routeStopIds={routeStopIds} network={network} userPosition={userPosition} onSelect={(place) => { setSelectedPlaceId(place.id); changeMode('places'); }} />
               </Suspense>
               <div className="map-legend"><span><i className="legend-dot" /> Yer işareti</span><span><i className="legend-route-stop" /> Seçili rota durağı</span><span><i className="legend-line" /> {routeMode === 'walking' ? 'Hesaplanmış yaya rotası' : 'Hesaplanmış otomobil rotası'}</span><span className="legend-attribution">Harita verisi <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap · ODbL</a></span></div>
               <div className="place-index">

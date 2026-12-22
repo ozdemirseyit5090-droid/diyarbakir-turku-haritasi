@@ -13,15 +13,17 @@ type Props = {
   routeColor?: string;
   routeStopIds: string[];
   network: WalkingNetwork | null;
+  userPosition: [number, number] | null;
   onSelect: (place: Place) => void;
 };
 
-export function MapCanvas({ places, selectedId, filter, route, routeColor, routeStopIds, network, onSelect }: Props) {
+export function MapCanvas({ places, selectedId, filter, route, routeColor, routeStopIds, network, userPosition, onSelect }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const markerLayersRef = useRef<Map<string, L.Marker>>(new Map());
   const routeLayerRef = useRef<L.GeoJSON | null>(null);
   const fallbackLayerRef = useRef<L.GeoJSON | null>(null);
+  const userMarkerRef = useRef<L.CircleMarker | null>(null);
   const callbackRef = useRef(onSelect);
   const [mapStatus, setMapStatus] = useState<'loading' | 'online' | 'fallback'>('loading');
 
@@ -129,6 +131,26 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       markerLayersRef.current.set(place.id, marker);
     }
   }, [places, filter, selectedId, routeStopIds]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    userMarkerRef.current?.remove();
+    userMarkerRef.current = null;
+    if (!userPosition) return;
+    const marker = L.circleMarker(userPosition, {
+      radius: 8,
+      color: '#ffffff',
+      weight: 3,
+      fillColor: '#2876d0',
+      fillOpacity: 1,
+      bubblingMouseEvents: false,
+    });
+    marker.bindTooltip('Konumunuz · yalnızca bu oturumda gösteriliyor', { direction: 'top', className: 'map-tooltip' });
+    marker.addTo(map);
+    userMarkerRef.current = marker;
+    return () => { marker.remove(); };
+  }, [userPosition]);
 
   useEffect(() => {
     const map = mapRef.current;

@@ -96,6 +96,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .map-search kbd { color: #aaa79d; font-size: 11px; }
 .map-results { color: #8d897e; font-size: 9px; white-space: nowrap; }
 .map-results i { width: 6px; height: 6px; margin-right: 6px; display: inline-block; background: #71826c; border-radius: 50%; }
+.location-button { min-height: 38px; padding: 0 11px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid var(--line); border-radius: 5px; background: #fff; color: var(--green-deep); cursor: pointer; white-space: nowrap; font: 600 12px var(--sans); }
+.location-button:hover, .location-button.is-active { border-color: #8ba897; background: #edf3ef; }
+.location-message { margin: 0; padding: 8px 14px; border-top: 1px solid var(--line); background: #f5f3eb; color: #685c48; font-size: 12px; }
+.directions-link { text-decoration: none; }
 .category-filters { min-height: 43px; padding: 7px 15px; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #ebe7dd; overflow-x: auto; scrollbar-width: thin; }
 .category-filters button { min-height: 27px; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 0 9px; border: 1px solid transparent; background: transparent; color: #7d7d72; font-size: 8px; font-weight: 600; cursor: pointer; }
 .category-filters button:hover, .category-filters button.active { border-color: #d9d3c5; background: #f3f0e8; color: var(--green-deep); }
@@ -119,6 +123,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .diturkat-pin.is-selected { transform: rotate(-45deg) scale(1.28); box-shadow: 0 0 0 5px rgba(177, 103, 70, .23), 0 3px 9px rgba(28, 41, 34, .34); }
 .diturkat-pin.is-route-stop { background: #3278c8 !important; border-color: #fff !important; }
 .diturkat-pin.is-route-stop.is-selected { box-shadow: 0 0 0 5px rgba(50, 120, 200, .25), 0 3px 9px rgba(28, 41, 34, .38); }
+.leaflet-interactive.leaflet-circle-marker { filter: drop-shadow(0 1px 4px rgba(20, 48, 90, .45)); }
 .map-tooltip { border: 0 !important; border-radius: 2px !important; background: #30463c !important; color: white !important; box-shadow: 0 2px 8px rgba(0, 0, 0, .12) !important; font: 600 10px var(--sans) !important; }
 .map-tooltip::before { border-top-color: #30463c !important; }
 .map-legend { min-height: 38px; padding: 8px 14px; display: flex; align-items: center; gap: 19px; background: #f8f6ef; border-bottom: 1px solid #ebe7dd; color: #7b7a70; font-size: 8px; }

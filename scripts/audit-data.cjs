@@ -23,9 +23,10 @@ async function main() {
     if (!photos.length) issues.push(`${place.name}: görsel yok.`);
     if (photos.length > 3) issues.push(`${place.name}: üçten fazla görsel var.`);
     for (const photo of photos) {
-      for (const field of ['src', 'author', 'license', 'licenseUrl', 'sourceUrl', 'alt']) {
+      for (const field of ['src', 'author', 'license', 'alt']) {
         if (!photo[field]?.trim()) issues.push(`${place.name}: görsel ${field} bilgisi eksik.`);
       }
+      if (!photo.sourceUrl && !photo.sourceLabel) issues.push(`${place.name}: görsel kaynak künyesi eksik.`);
       if (photo.src?.startsWith('/assets/') && !fs.existsSync(path.join(root, 'public', photo.src.slice(1)))) {
         issues.push(`${place.name}: görsel dosyası yok: ${photo.src}`);
       }
