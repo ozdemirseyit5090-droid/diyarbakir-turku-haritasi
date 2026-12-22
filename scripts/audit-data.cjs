@@ -1,0 +1,76 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+
+const root = path.resolve(__dirname, '..');
+
+async function main() {
+  const { places, songs, routes } = await import(pathToFileURL(path.join(root, 'src/data.ts')).href);
+  const issues = [];
+  const placeIds = new Set(places.map((place) => place.id));
+  const songIds = new Set(songs.map((song) => song.id));
+  const routeIds = new Set(routes.map((route) => route.id));
+
+  if (placeIds.size !== places.length) issues.push('Mekân kimlikleri benzersiz değil.');
+  if (songIds.size !== songs.length) issues.push('Türkü kimlikleri benzersiz değil.');
+  if (routeIds.size !== routes.length) issues.push('Rota kimlikleri benzersiz değil.');
+
+  for (const place of places) {
+    if (!place.story?.body?.trim()) issues.push(`${place.name}: tarihî/coğrafi anlatı eksik.`);
+    if (!place.story?.sources?.length) issues.push(`${place.name}: hikâye kaynağı eksik.`);
+    if (!place.coordinateSource?.url) issues.push(`${place.name}: koordinat kaynağı eksik.`);
+    const photos = [place.photo, ...(place.photos ?? [])].filter(Boolean);
+    if (!photos.length) issues.push(`${place.name}: görsel yok.`);
+    if (photos.length > 3) issues.push(`${place.name}: üçten fazla görsel var.`);
+    for (const photo of photos) {
+      for (const field of ['src', 'author', 'license', 'licenseUrl', 'sourceUrl', 'alt']) {
+        if (!photo[field]?.trim()) issues.push(`${place.name}: görsel ${field} bilgisi eksik.`);
+      }
+      if (photo.src?.startsWith('/assets/') && !fs.existsSync(path.join(root, 'public', photo.src.slice(1)))) {
+        issues.push(`${place.name}: görsel dosyası yok: ${photo.src}`);
+      }
+      for (const field of ['licenseUrl', 'sourceUrl']) {
+        if (photo[field] && !/^https?:\/\//i.test(photo[field])) issues.push(`${place.name}: geçersiz görsel ${field}.`);
+      }
+    }
+  }
+
+  for (const song of songs) {
+    if (!song.story?.trim()) issues.push(`${song.title}: türkü anlatısı eksik.`);
+    if (!song.sources?.length) issues.push(`${song.title}: repertuvar/kayıt kaynağı eksik.`);
+    if (!song.placeLinks?.length) issues.push(`${song.title}: ilişkili durak yok.`);
+    if (song.audioId && !song.audioUrl) issues.push(`${song.title}: gömülü kayıt kaynağı eksik.`);
+    for (const link of song.placeLinks ?? []) {
+      const place = places.find((item) => item.id === link.placeId);
+      if (!place) issues.push(`${song.title}: ${link.placeId} adlı durak bulunamadı.`);
+      else if (![place.photo, ...(place.photos ?? [])].some(Boolean)) issues.push(`${song.title}: ${place.name} için görsel yok.`);
+      if (!link.evidence?.trim() || !link.confidence) issues.push(`${song.title}: mekân bağı açıklaması eksik.`);
+    }
+    for (const item of [...(song.sources ?? []), ...(song.storySources ?? []), ...(song.storyVariants ?? []).flatMap((variant) => variant.sources ?? [])]) {
+      if (!item.label?.trim() || !item.url || !/^https?:\/\//i.test(item.url)) issues.push(`${song.title}: eksik/geçersiz kaynak künyesi.`);
+    }
+  }
+
+  for (const route of routes) {
+    if (!route.stops?.length) issues.push(`${route.title}: durak dizisi boş.`);
+    for (const id of route.stops ?? []) if (!placeIds.has(id)) issues.push(`${route.title}: ${id} durağı bulunamadı.`);
+  }
+
+  if (!fs.existsSync(path.join(root, 'public/data/walking-network.geojson'))) issues.push('Yerel yaya ağı GeoJSON dosyası yok.');
+  const publicText = fs.readFileSync(path.join(root, 'src/data.ts'), 'utf8');
+  if (/malabadi/i.test(publicText)) issues.push('Dahil edilen içerikte çıkarılmış Malabadi durağına ait kayıt kaldı.');
+
+  if (issues.length) {
+    process.stderr.write(`İçerik kontrolü başarısız (${issues.length} sorun):\n${issues.map((issue) => `- ${issue}`).join('\n')}\n`);
+    process.exitCode = 1;
+    return;
+  }
+
+  const embedded = songs.filter((song) => song.audioId).length;
+  process.stdout.write(`İçerik kontrolü temiz: ${songs.length} türkü, ${places.length} fotoğraflı durak, ${routes.length} rota; ${embedded} gömülü yayın kaydı.\n`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

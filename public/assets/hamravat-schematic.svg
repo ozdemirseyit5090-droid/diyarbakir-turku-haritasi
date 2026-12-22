@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Hamravat su yolunun özgün şeması</title>
+  <desc id="desc">Gözeli kaynak bölgesinden Diyarbakır'a doğru suyun tarihî taş kanallar ve kemerlerle taşınmasını simgeleyen, ölçeksiz bir çizim.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9e4dd"/>
+      <stop offset="1" stop-color="#f4efe4"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6b9c91"/>
+      <stop offset="1" stop-color="#315e56"/>
+    </linearGradient>
+    <pattern id="grain" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="7" r="1" fill="#40564b" opacity=".08"/>
+      <circle cx="20" cy="18" r="1.2" fill="#a16a4d" opacity=".07"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="760" fill="url(#sky)"/>
+  <rect width="1200" height="760" fill="url(#grain)"/>
+  <path d="M0 440 C150 310 260 330 370 420 C485 510 565 470 660 400 C770 316 875 350 960 415 C1050 480 1120 455 1200 390 L1200 760 L0 760Z" fill="#b0bda8"/>
+  <path d="M0 510 C150 440 265 475 360 530 C470 595 550 570 650 500 C760 425 880 460 965 520 C1050 580 1125 550 1200 495 L1200 760 L0 760Z" fill="#879a83"/>
+  <path d="M0 594 C130 548 245 570 340 620 C450 679 555 652 650 590 C760 520 865 545 960 610 C1050 670 1125 650 1200 602 L1200 760 L0 760Z" fill="#6f866f"/>
+  <g fill="#57665b" opacity=".82">
+    <path d="M110 487h130v9H110zM145 459h9v48h-9zM202 459h9v48h-9z"/>
+    <path d="M151 487a14 14 0 0 1 28 0h-7a7 7 0 0 0-14 0zM207 487a14 14 0 0 1 28 0h-7a7 7 0 0 0-14 0z"/>
+    <path d="M338 553h130v9H338zM373 525h9v48h-9zM430 525h9v48h-9z"/>
+    <path d="M379 553a14 14 0 0 1 28 0h-7a7 7 0 0 0-14 0zM436 553a14 14 0 0 1 28 0h-7a7 7 0 0 0-14 0z"/>
+  </g>
+  <path d="M115 420 C260 385 350 465 470 492 S705 485 820 430 S1010 360 1080 323" fill="none" stroke="#f4efe4" stroke-width="20" stroke-linecap="round"/>
+  <path d="M115 420 C260 385 350 465 470 492 S705 485 820 430 S1010 360 1080 323" fill="none" stroke="url(#water)" stroke-width="9" stroke-linecap="round" stroke-dasharray="19 13"/>
+  <g>
+    <circle cx="115" cy="420" r="19" fill="#315e56" stroke="#f8f5ee" stroke-width="7"/>
+    <path d="M108 420c5-9 11 9 17 0" fill="none" stroke="#f8f5ee" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="1080" cy="323" r="19" fill="#ad6147" stroke="#f8f5ee" stroke-width="7"/>
+    <path d="M1067 318h26v18h-26zM1072 311h16v7h-16z" fill="#f8f5ee"/>
+  </g>
+  <g fill="#244337" font-family="Georgia, serif">
+    <text x="74" y="368" font-size="29">Gözeli kaynak bölgesi</text>
+    <text x="74" y="402" font-size="18" fill="#627267">Diyarbakır’ın batısı</text>
+    <text x="900" y="270" font-size="29">Diyarbakır</text>
+    <text x="900" y="302" font-size="18" fill="#627267">tarihî sur içi</text>
+  </g>
+  <g transform="translate(50 58)">
+    <rect width="290" height="48" rx="4" fill="#fffdf8" opacity=".88"/>
+    <text x="17" y="31" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#8b624e">ŞEMATİK ÇİZİM · ÖLÇEKSİZ</text>
+  </g>
+  <text x="600" y="713" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" letter-spacing=".5" fill="#f7f4ec">Tarihî su taşımacılığını anlatan özgün şema · kanalın kesin güzergâhı değildir</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Kırklar Dağı ve Dicle Vadisi için şematik çizim</title>
+  <desc id="desc">Fotoğraf olmayan özgün atlas çizimi. Dicle kıyısındaki düzlük, yeşil Hevsel peyzajı ve Kırklar Dağı'nın katmanlı silueti gösterilir.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#e7e2cf"/>
+      <stop offset="1" stop-color="#f5efe0"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" x2=".8" y1="0" y2="1">
+      <stop offset="0" stop-color="#9a8065"/>
+      <stop offset="1" stop-color="#564d43"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#79988d"/>
+      <stop offset="1" stop-color="#456c66"/>
+    </linearGradient>
+    <pattern id="grain" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="5" r=".8" fill="#393b31" opacity=".09"/>
+      <circle cx="15" cy="13" r=".7" fill="#393b31" opacity=".07"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <circle cx="1285" cy="205" r="84" fill="#c49c62" opacity=".48"/>
+  <path d="M0 478 190 421 362 465 545 380 736 445 928 372 1102 431 1284 365 1453 429 1600 386V707H0Z" fill="#b9ab8f" opacity=".48"/>
+  <path d="M0 577 190 500 365 548 525 477 706 516 900 455 1080 514 1260 459 1437 514 1600 477V754H0Z" fill="#827760" opacity=".77"/>
+  <path d="M0 627 156 565 282 584 410 492 524 456 612 472 709 523 812 505 925 537 1030 513 1128 551 1240 537 1360 584 1481 559 1600 590V823H0Z" fill="url(#hill)"/>
+  <path d="M425 500 524 456 612 472 709 523 674 510 617 486 539 477 477 510Z" fill="#d0bd9a" opacity=".78"/>
+  <path d="M492 541c164-46 292-25 405 5m-399 27c149-37 277-22 388 9m-352 31c108-19 207-12 302 15" fill="none" stroke="#d8c59e" stroke-width="5" opacity=".43"/>
+  <path d="M0 650c180-27 315 16 483 10 165-6 252-39 386-6 119 29 219 4 342-17 132-22 248-9 389 25v338H0Z" fill="#69705d"/>
+  <path d="M0 731c173-34 267-3 407-18 121-12 234-56 362-19 134 39 247-4 375-25 146-24 292 5 456 16v315H0Z" fill="#a39773" opacity=".76"/>
+  <path d="M0 789c194-42 349-10 491-6 168 4 276-49 423-28 175 24 283-15 421-1 104 11 185 24 265 22v224H0Z" fill="url(#river)"/>
+  <path d="M0 835c197-38 316-14 458-2 192 17 313-44 474-21 166 23 293-7 442 6 95 8 166 19 226 18" fill="none" stroke="#e5d5ae" stroke-width="5" opacity=".55"/>
+  <path d="M0 706c95-28 183-34 276-23M38 762c72-22 129-26 196-22m952-31c89-21 158-25 249-14" fill="none" stroke="#4e5749" stroke-width="8" stroke-linecap="round" opacity=".56"/>
+  <g fill="#455647" opacity=".9">
+    <path d="m221 691 20-52 20 52h-12v26h-16v-26Zm54 32 17-44 17 44h-10v22h-14v-22Zm101-43 18-49 19 49h-11v24h-15v-24Z"/>
+    <path d="m1122 716 18-48 18 48h-11v24h-14v-24Zm64-24 20-51 19 51h-12v28h-15v-28Zm93 52 18-48 19 48h-11v25h-15v-25Z"/>
+  </g>
+  <rect width="1600" height="1000" fill="url(#grain)"/>
+  <path d="M79 84h6v50h-6zm0 0h62v6H79" fill="none" stroke="#465248" stroke-width="2" opacity=".7"/>
+  <text x="94" y="115" fill="#455247" font-family="Georgia,serif" font-size="26" font-style="italic">Dicle Vadisi</text>
+  <text x="94" y="160" fill="#455247" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">KIRKLAR DAĞI · ŞEMATİK ATLAS ÇİZİMİ</text>
+  <rect x="1130" y="778" width="375" height="126" rx="5" fill="#f4eedf" opacity=".9"/>
+  <text x="1162" y="822" fill="#34453b" font-family="Georgia,serif" font-size="27">Kırklar Dağı</text>
+  <text x="1162" y="858" fill="#59675a" font-family="Arial,sans-serif" font-size="16">Dicle kıyısı ve Hevsel peyzajı</text>
+  <text x="1162" y="884" fill="#7c7566" font-family="Arial,sans-serif" font-size="13">Yer ilişkisini anlatır; gerçek fotoğraf değildir.</text>
+</svg>
