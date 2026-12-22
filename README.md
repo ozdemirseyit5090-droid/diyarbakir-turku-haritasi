@@ -22,29 +22,30 @@ Kaynak, görsel, türkü-mekân bağı ve rota veri denetimi için:
 
 ```powershell
 npm run audit:data
+npm run report:qa
 ```
 
 ## İçerik
 
-- 12 harita durağı ve bu duraklarla kaynaklı biçimde ilişkili 15 türkü kaydı bulunur.
+- 13 harita durağı ve kaynaklı biçimde ilişkili 16 türkü kaydı bulunur.
 - Türkü hikâyesi, mekânın tarihî anlatısı ve varsa halk rivayeti ayrı bölümlerde sunulur. Rivayetler tarihî olay kaydı gibi yazılmaz.
 - Her durağın fotoğrafı/çizimi, üreticisi, kaynak sayfası ve lisans bağlantısı galeride yer alır. Galeriler en fazla üç görseldir. Hamravat için doğrulanmış yeniden kullanım lisanslı fotoğraf bulunamadığından, tarihî su yolunu anlatan özgün ve ölçeksiz bir şema kullanılır.
 - Kaynaklar durak ve türkü ayrıntılarında görünür. Sağlanan tezler, repertuvar kayıtları ve kurumsal kaynaklar içerik seçiminde önceliklidir.
-- 11 kayıtta, kaynağı denetlenmiş YouTube videosu site içindeki YouTube oynatıcısında açılır. Diğer 4 eser için eşleşen, gömülebilir bir YouTube kaydı doğrulanmadı; bunlarda repertuvar ve anlatı kaynakları gösterilir, doğrulanmamış video oynat düğmesi sunulmaz.
+- 11 kayıtta YouTube oEmbed başlık ve yayıncı bilgisi eşleşen video kimliğini doğrular; site içindeki YouTube oynatıcı bu yayını çağırır. Diğer 5 eser için eşleşen, gömülebilir kayıt doğrulanmadı; bunlarda doğrulanmamış oynat düğmesi yerine repertuvar kaynağı açılır. YouTube, bölge/hesap/ağ veya yayıncı gömme ayarına göre videoyu engelleyebilir; sitede aynı kaynağa açılan yedek bağlantı bulunur. Her cihazda oynama garantisi verilemez.
 
 ## Harita ve rotalar
 
-Atlas, OpenStreetMap sokak haritası ve Esri uydu katmanı arasında geçiş sunar. Durak araması ve kültürel, beşerî, doğal sınıf filtreleri birlikte çalışır. Seçilen duraklar rota görünümünde mavi işaretlenir.
+Atlas, OpenStreetMap sokak haritası ile NASA GIBS üzerindeki MODIS Terra True Color uydu görünümü arasında geçiş sunar. Bu NASA katmanı yaklaşık 300 m/piksel çözünürlüktedir; şehir içi ayrıntı veya yol tarifi için uygun değildir. Harita üzerinde NASA GIBS / ESDIS atfı ve katman seçilince çözünürlük uyarısı görünür. Durak araması ve kültürel, beşerî, doğal sınıf filtreleri birlikte çalışır. Seçilen duraklar rota görünümünde mavi işaretlenir.
 
-Yürüyüş rotaları `public/data/walking-network.geojson` içindeki OSM yaya ağı üzerinde yerelde hesaplanır. Bu veri Sur merkezi ile Dicle kıyısındaki belirli koridorları kapsar; il genelini kapsamaz. Veri dışında kalan noktalar için düz çizgiyle yanlış yaya rotası üretilmez. Otomobil rotası, kullanıcı rota istediğinde OSRM hizmetinden alınır; internet hizmeti erişilemiyorsa site hata durumunu gösterir.
+Yürüyüş rotaları `public/data/walking-network.geojson` içindeki OSM yaya ağı üzerinde yerelde hesaplanır. Bu veri Sur merkezi ile Dicle kıyısındaki belirli koridorları kapsar; il genelini kapsamaz. Veri dışında kalan noktalar için düz çizgiyle yanlış yaya rotası üretilmez. Otomobil rotası, kullanıcı rota istediğinde OSRM demo hizmetinden alınır; paylaşımlı hizmettir, makul ticari olmayan kullanıma yöneliktir ve çalışma süresi/yanıt garantisi vermez. Harita ve yol ağı üzerinde olmayan kısımlar için patika uydurulmaz.
 
-Harita ve yol verisi kesiti 2026-11-28 tarihlidir; OSM katkıcı atfı ve ODbL bağlantısı haritada gösterilir. Uydu katmanında Esri atfı bulunur.
+Harita ve yol verisi kesiti 2026-11-28 tarihlidir; OSM katkıcı atfı ve ODbL bağlantısı haritada gösterilir. OSM standart raster kutucukları için hizmet politikası geçerlidir; hizmet en iyi çaba esaslıdır ve yoğun kullanım için barındırma garantisi vermez. Uydu altlığı NASA GIBS WMTS ile yüklenir; GIBS erişim belgeleri servisi kamuya açık standart web hizmeti olarak tanımlar. Uydu görüntüsü bölgesel bağlam içindir, sokak rotasının yerine geçmez.
 
 ## Ses, görsel ve kullanım hakları
 
-Site türkü ses dosyası veya video kopyalamaz. YouTube kaydı yayıncının sayfasındaki gömülü oynatıcıyla çağrılır; yayıncı videoyu kaldırır ya da gömmeyi kapatırsa video çalışmayabilir. Kaynak gösterimi tek başına telif izni değildir. Fotoğraflar dosya sayfasında belirtilen açık lisans koşullarıyla kullanılır; her fotoğrafın kaynak ve lisans bağlantısı görünür. Yeni içerik eklenirken kaynak doğrulaması ve lisans koşulları ayrıca incelenmelidir.
+Site türkü ses dosyası veya video kopyalamaz. YouTube kaydı yayıncının sayfasındaki gömülü oynatıcıyla çağrılır; yayıncı videoyu kaldırır ya da gömmeyi kapatırsa video çalışmayabilir. Kaynak gösterimi tek başına telif izni değildir. Açık lisanslı fotoğrafların kaynak sayfası ve lisansı görünür. Kullanıcının sağladığı iki fotoğraf için kullanıcı çekim veya yazılı kullanım izni olduğunu beyan etti; bu beyan site üzerinde künye olarak gösterilir, ayrıca bağımsız biçimde doğrulanmış değildir.
 
-Hikâyelerden Türkçe sesli okuma, cihazın kendi metin okuma motorunu kullanır. Durak ve türkü için QR paylaşım bağlantısı üretilebilir.
+Hikâyelerden Türkçe sesli okuma, cihazın kendi metin okuma motorunu kullanır. Durak ve türkü için kalıcı hash bağlantılı QR kodu yayında PNG veya SVG olarak indirilebilir. Yerel önizleme, siteye ait herkese açık HTTPS adresi henüz belli olmadığından baskıya uygun QR üretmez.
 
 ## Kaynak metni dışa aktarma
 
@@ -55,6 +56,8 @@ node scripts/export-content.cjs
 ```
 
 Komut `Diyarbakirin-Turku-Haritasi-Teslim-Icerigi.txt` dosyasını günceller.
+
+`npm run report:qa` durak, fotoğraf, türkü ve konum künyelerini `KONTROL-RAPORU.md` içinde derler; ayrıca bu oturumda hangi kontrollerin yapılmadığını açıkça listeler.
 
 ## Proje yapısı
 
@@ -70,7 +73,7 @@ Komut `Diyarbakirin-Turku-Haritasi-Teslim-Icerigi.txt` dosyasını günceller.
 
 ## GitHub Pages
 
-`.github/workflows/deploy.yml`, `main` dalına gönderimden sonra uygulamayı derleyip GitHub Pages’e yollar. Vite `base` değeri depo alt yolu için otomatik ayarlanır.
+`.github/workflows/deploy.yml`, `main` dalına gönderimden sonra uygulamayı derleyip GitHub Pages’e yollar. Vite `base` değeri depo alt yolu için otomatik ayarlanır. Bu klasörde henüz GitHub remote veya yayın adresi tanımlı değildir; iş akışı depoya bağlanınca çalışır.
 
 1. Projeyi GitHub deposuna gönderin ve varsayılan dalı `main` yapın.
 2. Depoda **Settings → Pages → Build and deployment → Source** bölümünden **GitHub Actions** seçin.

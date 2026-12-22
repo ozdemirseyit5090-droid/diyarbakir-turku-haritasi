@@ -7,7 +7,8 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "audit:data": "node scripts/audit-data.cjs"
+    "audit:data": "node scripts/audit-data.cjs",
+    "report:qa": "node scripts/create-qa-report.cjs"
   },
   "dependencies": {
     "leaflet": "^1.9.4",

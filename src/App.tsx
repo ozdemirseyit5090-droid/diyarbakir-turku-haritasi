@@ -35,7 +35,7 @@ import { calculateDrivingRoute, calculateWalkingRoute } from './routes';
 import { YouTubePlayer } from './YouTubePlayer';
 import { QRCodeShare } from './QRCodeShare';
 import { ReadAloud } from './ReadAloud';
-import type { RouteMode, RouteResult, WalkingNetwork } from './routes';
+import type { RouteMode, RoutePoint, RouteResult, WalkingNetwork } from './routes';
 const MapCanvas = lazy(() => import('./MapCanvas').then((module) => ({ default: module.MapCanvas })));
 
 type Mode = 'places' | 'routes' | 'songs';
@@ -165,6 +165,7 @@ function PlaceDetail({
   const category = categoryInfo[place.category];
   const related = songs.flatMap((song) => song.placeLinks.filter((link) => link.placeId === place.id).map((link) => ({ link, song })));
   const mapLink = place.coordinateSource;
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place.coordinates[0]},${place.coordinates[1]}`;
   const galleryPhotos = [place.photo, ...(place.photos ?? [])].filter((photo): photo is PhotoCredit => Boolean(photo)).slice(0, 3);
   const featuredIndex = featuredPlaceIds.indexOf(place.id);
 
@@ -207,7 +208,7 @@ function PlaceDetail({
         </div>
 
         <div className="coordinate-note"><LocateFixed size={14} /><span>{place.coordinateNote} <a href={mapLink.url} target="_blank" rel="noopener noreferrer">Koordinat kaynağı <ExternalLink size={10} /></a></span></div>
-        <a className="button button-outline button-full directions-link" href={`geo:${place.coordinates[0]},${place.coordinates[1]}?q=${place.coordinates[0]},${place.coordinates[1]}(${encodeURIComponent(place.shortName)})`}><MapPinned size={15} /> Yol tarifi al</a>
+        <a className="button button-outline button-full directions-link" href={directionsUrl} target="_blank" rel="noopener noreferrer"><MapPinned size={15} /> Telefon harita uygulamasında yol tarifi al</a>
         <QRCodeShare kind="durak" id={place.id} title={place.shortName} />
         <button className="button button-outline button-full" onClick={() => onAddStop(place)}><Plus size={15} /> Rotama durak olarak ekle</button>
       </div>
@@ -300,6 +301,9 @@ function RouteBuilder({
   networkSource,
   routeMode,
   onRouteModeChange,
+  routeFromLocation,
+  userPosition,
+  onToggleRouteStart,
   onClear,
   onSelectPlace,
 }: {
@@ -317,6 +321,9 @@ function RouteBuilder({
   networkSource: string;
   routeMode: RouteMode;
   onRouteModeChange: (mode: RouteMode) => void;
+  routeFromLocation: boolean;
+  userPosition: [number, number] | null;
+  onToggleRouteStart: () => void;
   onClear: () => void;
   onSelectPlace: (place: Place) => void;
 }) {
@@ -339,10 +346,18 @@ function RouteBuilder({
       </div>
 
       <div className="custom-builder">
-        <div className="builder-title"><span className="block-label"><MapPinned size={14} /> KENDİ ROTANI OLUŞTUR</span><span>{selectedStops.length} durak</span></div>
+        <div className="builder-title"><span className="block-label"><MapPinned size={14} /> KENDİ ROTANI OLUŞTUR</span><span>{selectedStops.length + (routeFromLocation ? 1 : 0)} nokta</span></div>
         <div className="route-mode-select" role="group" aria-label="Rota ulaşım türü">
           <button type="button" className={routeMode === 'walking' ? 'active' : ''} aria-pressed={routeMode === 'walking'} onClick={() => onRouteModeChange('walking')}><Footprints size={15} /> Yürüyüş</button>
           <button type="button" className={routeMode === 'driving' ? 'active' : ''} aria-pressed={routeMode === 'driving'} onClick={() => onRouteModeChange('driving')}><Car size={15} /> Otomobil</button>
+        </div>
+        <div className="route-location-control">
+          <button type="button" className={`route-location-toggle ${routeFromLocation ? 'active' : ''}`} aria-pressed={routeFromLocation} onClick={onToggleRouteStart}>
+            <LocateFixed size={15} /> {routeFromLocation ? 'Konumum başlangıç noktası' : 'Konumumdan başlat'}
+          </button>
+          <p>{routeFromLocation
+            ? userPosition ? 'Mavi nokta başlangıçtır. Konum yalnızca rota hesabı için rota servisine gider.' : 'Başlangıç konumu için tarayıcı izni bekleniyor.'
+            : 'İstersen izin verip güncel konumunu ilk durak yapabilirsin.'}</p>
         </div>
         <div className="add-stop-row">
           <label className="sr-only" htmlFor="route-place-select">Eklenecek tarihî yeri seç</label>
@@ -371,7 +386,7 @@ function RouteBuilder({
         </ol>
         {addedNotice && <p className="builder-notice" role="status">{addedNotice}</p>}
         <div className="builder-actions">
-          <button className="button button-primary" disabled={selectedStops.length < 2 || routeLoading} onClick={onBuild}>
+          <button className="button button-primary" disabled={selectedStops.length < (routeFromLocation ? 1 : 2) || routeLoading || (routeFromLocation && !userPosition)} onClick={onBuild}>
             {routeLoading ? <><span className="spinner" /> Hesaplanıyor</> : <><RouteIcon size={15} /> Rotayı haritada çiz</>}
           </button>
           {(activeRoute || selectedStops.length > 0) && <button className="text-button" onClick={onClear}>Temizle</button>}
@@ -438,6 +453,12 @@ function MethodSection() {
         <div className="bibliography"><div className="block-label"><BookOpen size={14} /> TÜRKÜ VE ARAŞTIRMA KAYNAKLARI</div><SourceList items={researchBaseSources} /></div>
         <div className="bibliography"><div className="block-label"><BookOpen size={14} /> MEKÂN, HARİTA VE GÖRSEL KAYNAKLARI</div><SourceList items={methodologySources} /></div>
       </details>
+      <nav className="source-pages-links" aria-label="Ayrıntılı kaynak sayfaları">
+        <a href="kaynak/tez/">Tez ve araştırmalar</a>
+        <a href="kaynak/pdf/">PDF künyeleri</a>
+        <a href="kaynak/repertuvar/">Türkü repertuvarı</a>
+        <a href="kaynak/ornek/">Kaynak kullanım yöntemi</a>
+      </nav>
     </section>
   );
 }
@@ -456,6 +477,7 @@ export default function App() {
   const [routeResult, setRouteResult] = useState<RouteResult | null>(null);
   const [routeError, setRouteError] = useState('');
   const [routeLoading, setRouteLoading] = useState(false);
+  const [routeFromLocation, setRouteFromLocation] = useState(false);
   const [addedNotice, setAddedNotice] = useState('');
   const [network, setNetwork] = useState<WalkingNetwork | null>(null);
   const [networkFailed, setNetworkFailed] = useState(false);
@@ -526,7 +548,7 @@ export default function App() {
     const hash = window.location.hash;
     if (hash === '#rotam') setMode('routes');
     if (hash === '#turkuler') setMode('songs');
-    if (sharedView) window.setTimeout(() => document.querySelector('#atlas')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+    if (sharedView) window.setTimeout(() => document.querySelector('#atlas-panel .detail-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 180);
   }, []);
 
   useEffect(() => {
@@ -538,6 +560,16 @@ export default function App() {
   useEffect(() => {
     if (!activeRoute) return;
     const routePlaces = activeRoute.stops.map((id) => places.find((place) => place.id === id)).filter((place): place is Place => Boolean(place));
+    if (routeFromLocation && !userPosition) {
+      setRouteResult(null);
+      setRouteLoading(false);
+      setRouteError('Bu rotayı çizmek için önce tarayıcı konum izni vermelisin.');
+      return;
+    }
+    const routePoints: RoutePoint[] = [
+      ...(routeFromLocation && userPosition ? [{ coordinates: userPosition, shortName: 'Konumum' }] : []),
+      ...routePlaces,
+    ];
     setRouteError('');
     setRouteResult(null);
     if (routeMode === 'walking' && !network) {
@@ -554,18 +586,20 @@ export default function App() {
     const timer = window.setTimeout(async () => {
       try {
         if (routeMode === 'driving') {
-          setRouteResult(await calculateDrivingRoute(routePlaces, controller.signal));
+          setRouteResult(await calculateDrivingRoute(routePoints, controller.signal));
         } else {
-          setRouteResult(calculateWalkingRoute(network!, routePlaces));
+          setRouteResult(calculateWalkingRoute(network!, routePoints, routeFromLocation));
         }
       } catch (error) {
         if (!controller.signal.aborted) setRouteError(error instanceof Error ? error.message : 'Rota hesaplanırken bir sorun oluştu.');
       } finally {
         if (!controller.signal.aborted) setRouteLoading(false);
       }
-    }, routeMode === 'driving' ? 900 : 24);
+    // The shared OSRM demo asks clients to stay under roughly one request per
+    // second. Live-position updates therefore have a small debounce window.
+    }, routeMode === 'driving' ? 1200 : 24);
     return () => { window.clearTimeout(timer); controller.abort(); };
-  }, [activeRoute, network, networkFailed, routeMode]);
+  }, [activeRoute, network, networkFailed, routeMode, routeFromLocation, userPosition]);
 
   const changeMode = (nextMode: Mode) => {
     if (nextMode !== 'songs') setPlayingSongId(null);
@@ -643,7 +677,7 @@ export default function App() {
   };
 
   const buildCustomRoute = () => {
-    if (customStops.length < 2) return;
+    if (customStops.length < (routeFromLocation ? 1 : 2)) return;
     const routeColor = routeMode === 'driving' ? '#3478c6' : '#477968';
     setActiveRoute({
       id: `custom-${customStops.join('-')}`,
@@ -656,7 +690,13 @@ export default function App() {
     });
   };
 
-  const clearRoute = () => { setActiveRoute(null); setRouteResult(null); setRouteError(''); setRouteLoading(false); };
+  const toggleRouteStart = () => {
+    const enabling = !routeFromLocation;
+    setRouteFromLocation(enabling);
+    if (enabling && !userPosition && locationWatchId.current === null) toggleLocation();
+  };
+
+  const clearRoute = () => { setActiveRoute(null); setRouteResult(null); setRouteError(''); setRouteLoading(false); setRouteFromLocation(false); };
 
   const playAdjacentSong = (direction: -1 | 1) => {
     if (!songs.length) return;
@@ -712,9 +752,9 @@ export default function App() {
             <div className="hero-proof"><span className="proof-stamp"><ShieldCheck size={14} /> EĞİTİM · KÜLTÜREL MİRAS · MÜZİK TURİZMİ</span></div>
           </div>
           <div className="hero-visual">
-            <img src={publicAsset('/assets/on-gozlu-kopru.jpg')} alt="Dicle Nehri üzerindeki On Gözlü Köprü" />
+            <img src={publicAsset('/assets/on-gozlu-user-crop-v2.jpg')} alt="Dicle Nehri üzerindeki On Gözlü Köprü; kullanıcı tarafından sağlanan fotoğraf" />
             <div className="hero-image-shade" />
-            <div className="hero-photo-caption"><strong>On Gözlü Köprü</strong><small>Fotoğraf: Vincent Vega · <a href="https://commons.wikimedia.org/wiki/File:OnGozluKopruAksam.jpg" target="_blank" rel="noopener noreferrer">kaynak</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></small></div>
+            <div className="hero-photo-caption"><strong>On Gözlü Köprü</strong><small>Fotoğraf: kullanıcı tarafından sağlandı · kullanım hakkı beyan edildi</small></div>
           </div>
           <div className="hero-side-note">TARİHÎ MERKEZDEN DİCLE VADİSİNE <ArrowDown size={13} /></div>
         </section>
@@ -732,6 +772,7 @@ export default function App() {
                 <button type="button" className={`location-button ${watchingLocation ? 'is-active' : ''}`} onClick={toggleLocation} aria-pressed={watchingLocation}><LocateFixed size={15} />{watchingLocation ? 'Konumumu kapat' : 'Konumumu göster'}</button>
               </div>
               {locationError && <p className="location-message" role="status">{locationError}</p>}
+              {watchingLocation && <p className="location-message location-privacy-note" role="note">Konum cihazda geçici bellekte tutulur. Harita sağlayıcısı, gösterilen alanı harita kutucuk isteklerinden görebilir.</p>}
               <CategoryFilter value={filter} onChange={setFilter} />
               <Suspense fallback={<div className="map-frame map-loading" role="status"><MapPinned size={24} /><span>Harita atlası yükleniyor…</span></div>}>
                 <MapCanvas places={mapPlaces} selectedId={selectedPlace.id} filter={filter} route={routeMapResult} routeColor={activeRoute ? (routeMode === 'driving' ? '#3478c6' : activeRoute.color) : undefined} routeStopIds={routeStopIds} network={network} userPosition={userPosition} onSelect={(place) => { setSelectedPlaceId(place.id); changeMode('places'); }} />
@@ -753,7 +794,7 @@ export default function App() {
         <div id="atlas-panel" className="atlas-tab-panel" role="tabpanel" aria-labelledby={`atlas-tab-${mode}`}>
           {mode === 'places' && visiblePlaces.some((place) => place.id === selectedPlace.id) && <PlaceDetail place={selectedPlace} onSong={(song) => selectSong(song, true)} onAddStop={addRouteStop} />}
           {mode === 'places' && !visiblePlaces.some((place) => place.id === selectedPlace.id) && <div className="empty-detail"><MapPinned size={22} /><strong>Aramana uygun durak bulunamadı.</strong><span>Başka bir kelime ara veya sınıf filtresini değiştir.</span><button className="button button-outline" onClick={() => { setSearch(''); setFilter('all'); }}>Aramayı ve filtreyi temizle</button></div>}
-          {mode === 'routes' && <RouteBuilder selectedStops={customStops} onAdd={addStop} onRemove={(id) => { setCustomStops((current) => current.filter((stop) => stop !== id)); clearRoute(); }} onMove={moveStop} onBuild={buildCustomRoute} onPreset={activateRoute} activeRoute={activeRoute} routeResult={routeResult} routeError={routeError} routeLoading={routeLoading} addedNotice={addedNotice} networkSource={networkSource} routeMode={routeMode} onRouteModeChange={(nextMode) => { setRouteMode(nextMode); setRouteResult(null); setRouteError(''); }} onClear={() => { clearRoute(); setCustomStops([]); }} onSelectPlace={(place) => { setSelectedPlaceId(place.id); changeMode('places'); }} />}
+          {mode === 'routes' && <RouteBuilder selectedStops={customStops} onAdd={addStop} onRemove={(id) => { setCustomStops((current) => current.filter((stop) => stop !== id)); clearRoute(); }} onMove={moveStop} onBuild={buildCustomRoute} onPreset={activateRoute} activeRoute={activeRoute} routeResult={routeResult} routeError={routeError} routeLoading={routeLoading} addedNotice={addedNotice} networkSource={networkSource} routeMode={routeMode} onRouteModeChange={(nextMode) => { setRouteMode(nextMode); setRouteResult(null); setRouteError(''); }} routeFromLocation={routeFromLocation} userPosition={userPosition} onToggleRouteStart={toggleRouteStart} onClear={() => { clearRoute(); setCustomStops([]); }} onSelectPlace={(place) => { setSelectedPlaceId(place.id); changeMode('places'); }} />}
           {mode === 'songs' && <SongCatalogue songsList={songs} selectedSong={selectedSong} onPlay={toggleSongPlayback} isPlaying={playingSongId === selectedSong.id} onPlace={(place) => { setSelectedPlaceId(place.id); changeMode('places'); }} />}
         </div>
             </aside>
@@ -766,7 +807,7 @@ export default function App() {
       <footer className="site-footer">
         <div className="footer-brand"><span className="brand-symbol"><MapIcon size={19} /><i>♫</i></span><span><strong>Diyarbakır’ın Türkü Haritası</strong><small>DİTÜRKAT · MÜZİK COĞRAFYASI ATLASI</small></span></div>
         <p>Türküler · Tarihî duraklar · Rotalar</p>
-        <div className="footer-links"><a href="#yontem" onClick={(event) => { event.preventDefault(); navigateMethod(); }}>Kaynakça</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Harita lisansı</a></div>
+        <div className="footer-links"><a href="#yontem" onClick={(event) => { event.preventDefault(); navigateMethod(); }}>Kaynakça</a><a href="kaynak/tez/">Tezler</a><a href="kaynak/pdf/">PDF künyeleri</a><a href="kaynak/repertuvar/">Repertuvar</a><a href="kaynak/ornek/">Yöntem</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Harita lisansı</a></div>
       </footer>
 
       {activeSong && <div className="audio-dock" role="region" aria-label="Türkü ses oynatıcısı">

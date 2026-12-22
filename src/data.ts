@@ -19,7 +19,7 @@ export type PlaceStory = {
 };
 export type PlaceSongLink = {
   placeId: string;
-  status: 'başlıkta açıkça geçiyor' | 'türkü varyantında geçiyor' | 'repertuvar notunda açıklanıyor' | 'sözlü anlatı bağı' | 'bağlamsal durak';
+  status: 'başlıkta açıkça geçiyor' | 'sözlerinde doğrudan geçiyor' | 'türkü varyantında geçiyor' | 'repertuvar notunda açıklanıyor' | 'sözlü anlatı bağı' | 'bağlamsal durak';
   confidence: 'yüksek' | 'orta' | 'düşük';
   evidence: string;
 };
@@ -152,10 +152,6 @@ export const sources = {
     label: 'Wikimedia Commons · Göletli Park, Diyarbakır · Cemallamec · CC BY-SA 4.0',
     url: 'https://commons.wikimedia.org/wiki/File:Goletli_Park,_Diyarbakir.jpg',
   },
-  suyumuzStudy: {
-    label: 'Şamil Yeşilyurt · “Düşlere Açılan Kapı: Diyarbakır Türkülerinde Suyun Anlam Evreni”, Diyarbakır’da Sözün Serüveni, Ensar Neşriyat, 2024 · s. 285–297 (Hamravat: s. 288–289)',
-    url: 'https://www.academia.edu/129970703/D%C3%BC%C5%9Flere_A%C3%A7%C4%B1lan_Kap%C4%B1_Diyarbak%C4%B1r_T%C3%BCrk%C3%BClerinde_Suyun_Anlam_Evreni',
-  },
   yemenThesis: {
     label: 'Çiğdem Erdoğan · Osmanlı Son Döneminde Yemen İsyanlarının Türkü Metinleri Üzerine Etkileri, Ankara Yıldırım Beyazıt Üniversitesi yüksek lisans tezi, 2016 · s. 93–94 · Tez no. 471878',
     url: 'https://tezara.org/theses/471878',
@@ -188,10 +184,6 @@ export const sources = {
     label: 'Merdan Güven · Türkiye Sahasındaki Hikâyeli Türküler Üzerine Bir Araştırma · Atatürk Üniversitesi doktora tezi, Suzan Suzi bölümü s. 437–438 (PDF s. 453–454)',
     url: 'https://atauni.edu.tr/yuklemeler/c6ca0865468e185cd8e5c0891fe3aa76.pdf#page=453',
   },
-  mardinThesis: {
-    label: 'Mahir Mak · Müziğin Çokkültürlü Kodları; Mardin Kapı, s. 167–168',
-    url: 'https://polen.itu.edu.tr/server/api/core/bitstreams/24e8f952-a23c-421d-b327-9a630f949bc1/content#page=192',
-  },
   mardinOralHistory: {
     label: 'Repertükül · Mardin Kapı Şen Olur, repertuvar no. 2200; Vedat Güldoğan’ın “Diyarbakır Kültürü”nden aktardığı 2001 sözlü anlatı',
     url: 'https://www.repertukul.com/MARDIN-KAPI-SEN-OLUR-2200',
@@ -216,17 +208,9 @@ export const sources = {
     label: 'KBA Türkiye · Karacadağ alanı ve temsilî koordinat',
     url: 'https://kbaturkiye.org/place/karacadag/',
   },
-  yemenThesisCatalog: {
-    label: 'Ankara Yıldırım Beyazıt Üniversitesi AVESİS · Çiğdem Erdoğan, Yemen türkülerine ilişkin yüksek lisans tezi',
-    url: 'https://avesis.aybu.edu.tr/scalik/dokumanlar',
-  },
   karacadağLegend: {
     label: 'Şanlıurfa Büyükşehir Belediyesi · Urfa Efsaneleri, Karacadağ efsanesi (PDF s. 69–70)',
     url: 'https://www.sanliurfa.bel.tr/files/1/bsb_sonra/il_kultur_mudurlugu/22_urfa_efsaneleri.pdf#page=82',
-  },
-  karacadağFolkloreStudy: {
-    label: 'Vedat Güldoğan · Diyarbakır musikî folklorunda Karacadağ motifli türküler, s. 180–185',
-    url: 'https://www.researchgate.net/profile/Yusuf-Haspolat/publication/351437033_Diyarbakir_Karacadaged/links/60a7fc4892851ca9dcd6c152/Diyarbakir-Karacadaged.pdf#page=182',
   },
   geyikAvinaRecord: {
     label: 'Repertükül · Üç Kardeştik Gettik Geyik Avına, repertuvar no. 2194 · Diyarbakır · kaynak kişi Celal Güzelses; hikâye Vedat Güldoğan derlemesi olarak aktarılır',
@@ -263,6 +247,14 @@ export const sources = {
   fourFootMinaret: {
     label: 'Kültür Portalı · Şeyh Mutahhar Camii (Dört Ayaklı Minare)',
     url: 'https://kulturportali.gov.tr/turkiye/diyarbakir/gezilecekyer/seyh-mutahhar-cam-dort-ayakli-mnare',
+  },
+  fourFootSong: {
+    label: 'Serap Tanyıldız · Diyarbakır Folklor Metinlerindeki İnanç Unsurları · Dicle Üniversitesi Sosyal Bilimler Enstitüsü Dergisi, 32, 2023, s. 628 · Şeyh Matar türküsü ve Beysanoğlu derlemesi s. 122',
+    url: 'https://dergipark.org.tr/tr/download/article-file/2772374#page=17',
+  },
+  diyarbekirBaglarSong: {
+    label: 'Diyarbekir ile Bağlar Arası (Çavuş Türküsü) · Şevket Beysanoğlu, Diyarbakır Folkloru 1. Kitap, 1943, s. 122; kaynak kişi Kebapçı Cemil Şallı · eser kaydı',
+    url: 'https://edebiyatvesanatakademisi.com/post/diyarbekir-ile-baglar-arasi/129381',
   },
   hasanPasa: {
     label: 'Kültür Portalı · Hasan Paşa Hanı',
@@ -557,7 +549,7 @@ const allPlaces: Place[] = [
     story: {
       heading: 'Bir kapı, birden çok ses',
       body: 'Mardin Kapı, tarihî Suriçi’ni güney yönündeki yollara bağlayan sur kapılarından biridir. Surların kapıları kente giriş çıkışın yanında çarşıya, bahçelere ve şehir dışındaki yollara geçişi sağlardı. Abdullah Uğur’un müzik coğrafyası incelemesi, Mardin Kapı Şen Olur türküsünde kapı dibindeki değirmen, Urfa Kapı çevresindeki bağlar ve Yeni Kapı çevresindeki bahçeler üzerinden eski kentteki arazi kullanımına dikkat çeker. Kapı ile yanındaki burç ve duvar parçaları, Diyarbakır Kalesi’nin UNESCO Dünya Mirası alanındaki savunma düzeninin bir bölümünü oluşturur.',
-      sources: [sources.unesco, sources.walls, sources.mardinThesis, sources.turkulerdeCografya],
+      sources: [sources.unesco, sources.walls, sources.turkulerdeCografya],
     },
     folkStory: {
       heading: 'Recep ile Güle’nin sözlü sevda anlatısı',
@@ -776,24 +768,14 @@ const allPlaces: Place[] = [
       body: 'Suzan Suzi rivayetinin yaygın kolunda, çocuk sahibi olamayan varlıklı bir Süryani aile Kırklar Ziyareti’nde adak adar; doğan kız çocuklarına Suzi adı verilir ve aile her yıl onu ziyarete götürür. Suzi büyüdüğünde komşularının oğlu Adil’le birbirine âşık olur. Bir ziyaret sırasında birlikte kaçtıkları, ardından Dicle’de trajik biçimde ayrıldıkları anlatılır. Bazı söyleyişlerde Suzi’nin boğulduğu yer On Gözlü Köprü çevresidir; başka varyantlarda olay Dicle kıyısında geçer. İstanbul Üniversitesi tezinde aktarılan 1947 anlatısında ise Gazi Köşkü’nden Kırklar Dağı’na giden yedi kişilik grup, dönüşte yükselen Dicle sularında On Gözlü Köprü’den nehre düşer.',
       sources: [sources.kirklarThesis, sources.guvenThesis],
     },
-    photo: photo(
-      '/assets/on-gozlu-kopru.jpg',
-      'Akşam ışığında Dicle üzerindeki On Gözlü Köprü',
-      'Vincent Vega',
-      'CC BY-SA 4.0',
-      'https://commons.wikimedia.org/wiki/File:OnGozluKopruAksam.jpg',
-    ),
-    photos: [
-      {
-        src: '/assets/on-gozlu-user-crop.jpg',
-        alt: 'On Gözlü Köprü’nün Dicle üzerindeki kemerleri; modern ziyaret yapıları kadraj dışında bırakılacak biçimde kırpılmış kullanıcı fotoğrafı',
-        author: 'Kullanıcı tarafından sağlandı',
-        license: 'Kullanım hakkı kullanıcı tarafından beyan edildi',
-        sourceLabel: 'Kullanıcı fotoğrafı · 22.12.2026 · kırpılmış sürüm',
-        note: 'Kırpma dışında görüntü üzerinde değişiklik yapılmadı.',
-      },
-      photo('/assets/on-gozlu-02.jpg', 'On Gözlü Köprü’nün kemerlerini ve Dicle kıyısını gösteren gündüz görünümü', 'ToprakM', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:On_G%C3%B6zl%C3%BC_K%C3%B6pr%C3%BC_2.jpg', 'Köprüye ait ikinci bir açı; çevredeki güncel yapılaşma kadraja dahildir.'),
-    ],
+    photo: {
+      src: '/assets/on-gozlu-user-crop-v2.jpg',
+      alt: 'On Gözlü Köprü’nün Dicle üzerindeki kemerlerini gösteren, kullanıcı tarafından sağlanan fotoğraf',
+      author: 'Fotoğrafçı belirtilmedi',
+      license: 'Kullanıcı çekim veya yazılı izin beyanı',
+      sourceLabel: 'Kullanıcı tarafından sağlandı',
+      note: 'Köprü ve nehre odaklanan kırpma yapıldı; kullanıcı çekim veya yazılı kullanım izni beyan etti.',
+    },
   },
   {
     id: 'dicle',
@@ -870,11 +852,16 @@ const allPlaces: Place[] = [
       body: 'Kırklar Ziyareti’ne ilişkin anlatıda, kırk evliyanın dağın içindeki mağarada ibadet ettiğine ve perşembe geceleri güvercin olup mağaraya girdiklerine inanılır. Suzan Suzi rivayetinde çocuğu olmayan varlıklı bir Süryani aile adak adar; doğan kızlarına Suzi adını verir ve her doğum gününde onu Kırklar Ziyareti’ne götürür. Suzi büyüyünce Müslüman komşularının oğlu Adil’le birbirine âşık olur. Bir ziyaret günü hizmetliler kurbanla ilgilenirken birlikte kaçarlar. Rivayetin trajik sonunda Suzi, On Gözlü Köprü yakınında Dicle’de boğulur; Adil ise aklını yitirir. Bu hikâye Kırklar Dağı, ziyaret yeri ve nehir arasındaki halk belleğinde farklı söyleyişlerle yaşar.',
       sources: [sources.kirklarLegendAnalysis, sources.kirklarFolkloreStudy, sources.kirklarThesis, sources.guvenThesis],
     },
-    photo: photo('/assets/kirklar-dagi-01.jpg', 'Gazi Köşkü yönünden Hevsel ve Kırklar Dağı doğrultusuna geniş açı', 'Ramazan B.', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Dicle,_21200_Sur-Diyarbak%C4%B1r,_Turkey_-_panoramio_(1).jpg', 'Kırklar Dağı yakın çekimi değildir; Gazi Köşkü’nden Hevsel vadisi ve karşıdaki yükseltilere bakış.'),
-    photos: [
-      photo('/assets/kirklar-dagi-02.jpg', 'Gazi Köşkü’nden Hevsel bahçeleri ve Kırklar Dağı yönündeki vadi', 'Ramazan B.', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Dicle,_21200_Sur-Diyarbak%C4%B1r,_Turkey_-_panoramio_(2).jpg', 'Geniş peyzaj görünümüdür; dağ uzakta kalır ve ayrı bir yakın çekim olarak sunulmaz.'),
-      photo('/assets/kirklar-dagi-03.jpg', 'Dicle vadisinin ve Kırklar Dağı yönündeki yükseltilerin farklı açıdan görünümü', 'Ramazan B.', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Dicle,_21200_Sur-Diyarbak%C4%B1r,_Turkey_-_panoramio_(4).jpg', 'Fotoğraf Gazi Köşkü çevresindeki seyir noktasından çekilmiştir; Kırklar Dağı uzaktaki peyzajın parçasıdır.'),
-    ],
+    photo: {
+      src: '/assets/kirklar-dagi-cizim.svg',
+      alt: 'Kırklar Dağı ve Dicle Vadisi için ölçekli olmayan şematik atlas çizimi',
+      author: 'DİTÜRKAT · özgün şema',
+      license: 'CC BY 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+      sourceLabel: 'Proje çizimi',
+      note: 'Bu bir fotoğraf değildir. Kırklar Dağı’nın doğrulanmış, yeniden kullanımına izin verilen fotoğrafı bulunamadığı için yanlış yer fotoğrafı kullanılmadı.',
+      mediaType: 'illustration',
+    },
   },
   {
     id: 'ic-kale', name: 'İçkale · Amida Höyük', shortName: 'İçkale', district: 'Sur · İçkale',
@@ -911,16 +898,16 @@ const allPlaces: Place[] = [
     summary: 'Dört sütun üzerinde yükselen minaresiyle Suriçi’nin ayırt edici taş yapılarından biri.',
     story: {
       heading: 'Dört sütun üzerinde yükselen minare',
-      body: 'Şeyh Mutahhar Camii, Akkoyunlu hükümdarı Kasım Bey’in emriyle 1500’de yaptırılmıştır. Yapının en tanınan unsuru, dört ayrı taş sütun üzerinde yükselen kare gövdeli minaresidir; halk arasında “Dört Ayaklı Minare” adı bu biçimden gelir. Minare ile caminin cephelerinde siyah bazalt ve açık renkli taşın birlikte kullanımı, Suriçi’ndeki taş işçiliğinin güçlü örneklerinden birini oluşturur.\n\nYapının adı ve tarihi, kitabeye dayalı envanter bilgileriyle aktarılır. Minarenin dört sütununu dört mezhebe bağlayan yorumlar ve altından geçme dilekleri bugün halk arasında anlatılsa da bunlar inşa kitabesinin verdiği tarihî bilgi değildir. “Yeni Kapı Hançepek” türküsünde Şeyh Matar adı geçtiği için türküyle ilişki kurulabilir; ancak türküde anılan türbe ile minarenin her ayrıntısını aynı olay yeri saymamak gerekir.',
-      sources: [sources.fourFootMinaret],
+      body: 'Şeyh Mutahhar Camii, Akkoyunlu hükümdarı Kasım Bey’in emriyle 1500’de yaptırılmıştır. Yapının en tanınan unsuru, dört ayrı taş sütun üzerinde yükselen kare gövdeli minaresidir; halk arasında “Dört Ayaklı Minare” adı bu biçimden gelir. Minare ile caminin cephelerinde siyah bazalt ve açık renkli taşın birlikte kullanımı, Suriçi’ndeki taş işçiliğinin güçlü örneklerinden birini oluşturur.\n\nYapının adı ve tarihi, kitabeye dayalı envanter bilgileriyle aktarılır. Minarenin dört sütununu dört mezhebe bağlayan yorumlar ve altından geçme dilekleri bugün halk arasında anlatılsa da bunlar inşa kitabesinin verdiği tarihî bilgi değildir. “Diyarbekir ile Bağlar Arası” (Çavuş Türküsü) derlemesindeki “Şekh Matar’dan bir mum aldım” dizesi, Serap Tanyıldız’ın akademik incelemesinde Dört Ayaklı Minare olarak bilinen Şeyh Mutahhar Camii veya mahallesiyle eşleştirilir.',
+      sources: [sources.fourFootMinaret, sources.fourFootSong, sources.diyarbekirBaglarSong],
     },
     photo: {
       src: '/assets/dort-ayakli-kullanici.jpg',
       alt: 'Diyarbakır Şeyh Mutahhar Camii avlusundaki Dört Ayaklı Minare, kullanıcı tarafından sağlanan fotoğraf',
-      author: 'Kullanıcı tarafından sağlandı',
-      license: 'Kullanım hakkı kullanıcı tarafından beyan edildi',
-      sourceLabel: 'Kullanıcı fotoğrafı · 22.12.2026',
-      note: 'Fotoğraf kullanıcı tarafından sağlandı; kime ait olduğu ayrıca belirtilmedi.',
+      author: 'Fotoğrafçı belirtilmedi',
+      license: 'Kullanıcı çekim veya yazılı izin beyanı',
+      sourceLabel: 'Kullanıcı tarafından sağlandı',
+      note: 'Kullanıcı çekim veya yazılı kullanım izni beyan etti; fotoğrafçı adı belirtilmedi.',
     },
     photos: [
       photo('/assets/dort-ayakli-02.jpg', 'Dört Ayaklı Minare’nin sokak seviyesinden görünümü', 'H.H. ALMAS', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:D%C3%B6rt_Ayakl%C4%B1_Minare.jpg'),
@@ -955,7 +942,7 @@ const allPlaces: Place[] = [
     story: {
       heading: 'Kuyudan hana kalan ad',
       body: 'Sülüklü Han, Gazi Caddesi’ne açılan tarihî çarşı çevresinde, avlu etrafında örgütlenmiş bir Osmanlı ticaret yapısıdır. Diyarbakır Kent ve Tanıtım Portalı hanı 1683’e tarihler ve yapımını Hanilioğlu Mahmut Çelebi ile kız kardeşi Atike Hatun’a bağlar. Kazancılar Sokağı üzerindeki konumu nedeniyle Kazancılar Hanı adıyla da anılmıştır.\n\nAvludaki kuyu, yapının halk belleğinde kalan adını açıklar: yerel anlatıya göre kuyudan tedavi amacıyla kullanılan sülükler çıkarılırmış. Bu ad öyküsü tarihî yapıyla ilgili yerel hafıza unsurudur; elimizdeki kaynaklarda kuyu kullanımını doğrulayan bağımsız bir tıp veya arşiv kaydı olarak sunulmaz. Bugünkü kafe ve ziyaret kullanımı, yapının eski ticaret işlevinden farklı olsa da avlu düzeni han yapısını okumayı sürdürür.',
-      sources: [sources.suluklu, sources.mardinThesis],
+      sources: [sources.suluklu],
     },
     folkStory: {
       heading: 'Avlu kuyusundan çıkarıldığı söylenen sülükler',
@@ -1163,11 +1150,11 @@ const allSongs: Song[] = [
     audioUrl: sources.mardinMusic.url,
     storyHeading: 'Varyantlar, diller ve sözlü anlatı',
     story: 'İstanbul Teknik Üniversitesi’nde yayımlanan müzikoloji çalışması, türkünün Türkçe varyantını Süryanice “Tarço d-Marde Şaynoyo” söyleyişiyle birlikte ele alır ve bu söyleyişi “Dağ Kapının Taşları” anlamıyla açıklar. Başlık ve farklı dildeki varyantlar, Diyarbakır’ın çok dilli kent belleğinin eserdeki izleridir.\n\nRecep Serttaş ile Güle’ye ilişkin anlatıda, Hançepek’te kunduracılık yapan Recep’in müşterisinin kızı Güle’ye tutulduğu, ayakkabısını evlerine teslim ederken onunla göz göze geldiği ve yaşadığı karşılıksız sevdayı türküye dönüştürdüğü söylenir. Arkadaşlarının türküyü Celal Güzelses’e tanıttığı, Recep’in daha sonra Diyarbakır’dan ayrılıp geri döndüğü ve öldüğü de bu sözlü öyküde yer alır. Vedat Güldoğan’ın aktardığı 2001 derlemesinde bu hikâye Ferman ve Hüsnü İpekçi’den alınmıştır. Türkü adı, Mardin Kapı ve diğer kent kapılarını anarak bu sevda anlatısını Diyarbakır’ın tarihî kent dokusuna bağlar.',
-    storySources: [sources.mardinThesis, sources.mardinOralHistory],
+    storySources: [sources.mardinOralHistory],
     placeLinks: [
       { placeId: 'mardin-kapi', status: 'başlıkta açıkça geçiyor', confidence: 'yüksek', evidence: 'Mardin Kapı adı TRT repertuvarındaki eser başlığında açıkça yer alır.' },
     ],
-    sources: [sources.contentAnalysisThesis, sources.mardinThesis, sources.mardinOralHistory, sources.erdag, sources.mardinMusic, sources.mardinComposerCredit],
+    sources: [sources.contentAnalysisThesis, sources.mardinOralHistory, sources.erdag, sources.mardinMusic, sources.mardinComposerCredit],
   },
   {
     id: 'uc-kardestik-geyik-avina',
@@ -1180,14 +1167,14 @@ const allSongs: Song[] = [
     audioUrl: sources.geyikAvinaMusic.url!,
     storyHeading: 'Karacadağ’a uzanan av ve kardeş acısı',
     story: 'Repertükül’de Vedat Güldoğan’a atfedilen derleme anlatısına göre, Diyarbakırlı bir avcı topluluğu hafta sonu Karacadağ’a gider. Geyik sürüsünün peşindeki av sırasında Halil’in tüfeğinden çıkan kurşun ağabeyi Ramazan’ı ölümcül biçimde yaralar. Ramazan’ın cenazesi Diyarbakır’a getirilir; aylar sonra aile Halil’den dul kalan yengesiyle evlenmesini ister. Halil bunu kabul etmez, yengesiyle kardeşlik bağını korur ve sonunda kentten ayrılır. Derleme, kardeş acısını ve geride kalanların yasını türkünün anlatısıyla ilişkilendirir. Bu sözlü hikâye, Seniha Güran’dan derlendiği belirtilen anlatı koludur.',
-    storySources: [sources.geyikAvinaRecord, sources.karacadağFolkloreStudy],
+    storySources: [sources.geyikAvinaRecord, sources.contentAnalysisThesis],
     storyVariants: [
       { heading: 'Akademik içerik çözümlemesi', body: 'İçerik analizi çalışması av ve yaralanma imgelerini sevda ile etkilenme duygusunun mecazlı anlatımı olarak yorumlar. Bu okuma, Repertükül’de aktarılan kardeş acısı anlatısından ayrıdır.', certainty: 'Çimen Kaçmaz’ın türkü içerik analizi.', sources: [sources.contentAnalysisThesis] },
     ],
     placeLinks: [
       { placeId: 'karacadag', status: 'sözlü anlatı bağı', confidence: 'yüksek', evidence: 'Repertükül no. 2194 için aktarılan derleme anlatısı avcı grubunun Karacadağ’a gittiğini açıkça söyler; bu, türkü hikâyesidir.' },
     ],
-    sources: [sources.geyikAvinaRecord, sources.contentAnalysisThesis, sources.karacadağFolkloreStudy, sources.geyikAvinaMusic, sources.erdag],
+    sources: [sources.geyikAvinaRecord, sources.contentAnalysisThesis, sources.geyikAvinaMusic, sources.erdag],
   },
   {
     id: 'mardin-kapisinda-kelek',
@@ -1203,7 +1190,7 @@ const allSongs: Song[] = [
     placeLinks: [
       { placeId: 'mardin-kapi', status: 'başlıkta açıkça geçiyor', confidence: 'yüksek', evidence: 'Mardin Kapısı adı Yemen’e gidişi ve askerlerin vedasını anlatan varyantın başlığında yer alır.' },
     ],
-    sources: [sources.yemenThesis, sources.yemenThesisCatalog],
+    sources: [sources.yemenThesis],
   },
   {
     id: 'suyumuz-hamravattir',
@@ -1212,14 +1199,14 @@ const allSongs: Song[] = [
     performer: 'Şevket Beysanoğlu · kaynak kişi',
     recording: 'Diyarbakır yöresi repertuvar kaydı',
     audioUrl: sources.hamravatSong.url!,
-    storyHeading: 'Suyun adıyla anlatılan sevda ve şehir belleği',
-    story: 'Şamil Yeşilyurt’un Diyarbakır türkülerinde suyu ele alan incelemesi, Hamravat’ı kentin tarihî su kaynaklarından biri olarak anlatır. Türküde “Suyumuz Hamravattır” sözü ortak bir şehir belleğini çağırır; Ofis, Bağlar, Dağ Kapı ve Saray Kapı adları bu belleği kentin farklı yönlerine taşır. Ardından anlatıcı, sevdiğine kavuşmak için atına biner ve ona yaptığı yapıyı anlatır. Su, mahalle ve kapı adları böylece sevda anlatısının Diyarbakır’a özgü sahnesini kurar. DİSKİ’nin tarihçesi, Hamravat suyunun kente taşınmasını sağlayan su yapılarının uzun geçmişini aktarır.',
-    storySources: [sources.suyumuzStudy, sources.hamravatSong, sources.hamravatDiski],
+    storyHeading: 'Hamravat adı ve şehir belleği',
+    story: 'Diyarbakır yöresi repertuvar kaydı, Hamravat adını taşıyan bu türküyü şehirdeki başka yer adlarıyla birlikte kaydeder. Eserin başlığı tarihî Hamravat suyuyla açık bir ad bağı kurar; ancak kaynaklar türkünün belirli bir olayını, kişisini veya tarihî bir su yolu güzergâhında yaşandığını doğrulamaz. DİSKİ’nin kurumsal tarihçesi Hamravat suyunun Gözeli ve Serapgüzeli çevresinden Diyarbakır’a taşınmasını anlatır. Bu nedenle türkü anlatısı burada bir sevda metninin yer adlarıyla kurduğu şehir sahnesi olarak okunur; tarihî su yolunun kanıtı gibi sunulmaz.',
+    storySources: [sources.hamravatSong, sources.hamravatDiski],
     storyVariants: [],
     placeLinks: [
-      { placeId: 'hamravat', status: 'türkü varyantında geçiyor', confidence: 'yüksek', evidence: 'Hamravat adı türkü başlığında yer alır ve akademik inceleme bu adı tarihî Diyarbakır su kaynağıyla ilişkilendirir; olay yeri ya da eski su hattının güzergâhı olarak gösterilmez.' },
+      { placeId: 'hamravat', status: 'türkü varyantında geçiyor', confidence: 'yüksek', evidence: 'Hamravat adı türkü başlığında yer alır; DİSKİ’nin su tarihi kaydı tarihî kaynağı Gözeli/Serapgüzeli çevresine yerleştirir. Bu, olay yeri veya eski hattın güzergâhını kanıtlamaz.' },
     ],
-    sources: [sources.suyumuzStudy, sources.hamravatSong, sources.hamravatDiski],
+    sources: [sources.hamravatSong, sources.hamravatDiski],
   },
   {
     id: 'haram-sudan-atladim',
@@ -1425,6 +1412,22 @@ const allSongs: Song[] = [
     sources: [sources.contentAnalysisThesis, sources.diyarbekirKuceleriSong, sources.diyarbekirKuceleriMusic],
   },
   {
+    id: 'diyarbekir-ile-baglar-arasi',
+    title: 'Diyarbekir ile Bağlar Arası',
+    alternateTitle: 'Çavuş Türküsü',
+    repertory: 'Diyarbakır folklor derlemesi · Şevket Beysanoğlu, Diyarbakır Folkloru 1. Kitap, 1943, s. 122',
+    performer: 'Kebapçı Cemil Şallı',
+    recording: '1943’te yayımlanan folklor derlemesindeki metin; doğrulanmış resmî ses kaydı bulunamadı',
+    audioUrl: sources.diyarbekirBaglarSong.url!,
+    storyHeading: 'Şeyh Matar adını taşıyan şehir türküsü',
+    story: 'Beysanoğlu’nun Diyarbakır folkloru derlemesinde “Çavuş Türküsü” adıyla yer alan metin, Diyarbekir ile çevresindeki bağları anarak açılır; sevda, kıskançlık ve askerî hitaplar aynı anlatı içinde ilerler. Bir bölümünde anlatıcı Şeyh Matar’dan mum alıp yârinin yolunu gözlediğini söyler. Serap Tanyıldız’ın Dicle Üniversitesi dergisindeki incelemesi, bu Şeyh Matar adını halk arasında Dört Ayaklı Minare olarak bilinen Şeyh Mutahhar Camii veya çevresindeki mahalleyle açıkça ilişkilendirir. Kaynaklarda belirli bir âşık, olay tarihi veya kişisel yaşam öyküsü doğrulanmadığından, türkü burada sözlerindeki kent ve sevda anlatısı olarak sunulur.',
+    storySources: [sources.fourFootSong, sources.diyarbekirBaglarSong],
+    placeLinks: [
+      { placeId: 'dort-ayakli', status: 'sözlerinde doğrudan geçiyor', confidence: 'yüksek', evidence: 'Derleme metninde “Şekh Matar’dan bir mum aldım” dizesi bulunur; akademik inceleme Şeyh Matar adını Dört Ayaklı Minare olarak bilinen cami/mahalleyle tanımlar.' },
+    ],
+    sources: [sources.fourFootSong, sources.diyarbekirBaglarSong],
+  },
+  {
     id: 'benusene-gideyim',
     title: 'Benüsen’e Gideyim',
     alternateTitle: 'Benüsen’e Gideyim Yârimi Ben Göreyim',
@@ -1589,12 +1592,12 @@ const allSongs: Song[] = [
 
 // Keep only tracks with a source-backed link to a featured Diyarbakır place.
 const curatedPlaceIds = new Set([
-  'mardin-kapi', 'yeni-kapi', 'ben-u-sen', 'kirklar', 'hevsel',
+  'mardin-kapi', 'yeni-kapi', 'dort-ayakli', 'ben-u-sen', 'kirklar', 'hevsel',
   'on-gozlu', 'karacadag', 'surici-sokaklari', 'dicle', 'hamravat', 'baglar', 'gazi-kosku',
 ]);
 const curatedSongOrder = [
   'mardin-kapi', 'uc-kardestik-geyik-avina', 'yeni-kapi', 'yeni-kapi-hancepek', 'benusene-gideyim',
-  'suzan-suzi', 'ogul-bugun-duman-almis-hevseli', 'diyarbekir-sad-akar',
+  'suzan-suzi', 'ogul-bugun-duman-almis-hevseli', 'diyarbekir-sad-akar', 'diyarbekir-ile-baglar-arasi',
   'diyarbekir-kuceleri', 'yeni-kapinin-yokusu', 'mardin-kapisinda-kelek',
   'suyumuz-hamravattir', 'haram-sudan-atladim', 'hangi-bagin-bagbanisan', 'makaram-sari-baglar',
 ];
@@ -1611,7 +1614,7 @@ export const songs: Song[] = allSongs
 // accidentally return to the map or place index.
 const songPlaceIds = new Set(songs.flatMap((song) => song.placeLinks.map((link) => link.placeId)));
 const featuredPlaceCandidates = [
-  'mardin-kapi', 'yeni-kapi', 'kirklar', 'ben-u-sen', 'hevsel',
+  'mardin-kapi', 'yeni-kapi', 'dort-ayakli', 'kirklar', 'ben-u-sen', 'hevsel',
   'on-gozlu', 'karacadag', 'surici-sokaklari', 'dicle', 'hamravat', 'baglar', 'gazi-kosku',
 ];
 export const featuredPlaceIds = featuredPlaceCandidates.filter((id) => songPlaceIds.has(id));
@@ -1673,9 +1676,12 @@ export const methodologySources: LinkSource[] = [
   sources.ministryHeritage,
   sources.trtDiyarbakirPlaylist,
   { label: 'Project OSRM · Route API documentation', url: 'https://project-osrm.org/docs/v26.6.1/http.html' },
-  { label: 'Esri World Imagery · uydu haritası ve katman bilgisi', url: 'https://www.arcgis.com/home/item.html?id=2a060171c43e44888911e0d89145fd0c' },
-  { label: 'Esri · web sitesi ve hizmet kullanım koşulları', url: 'https://www.esri.com/en-us/legal/terms/web-site-service' },
+  { label: 'OSRM demo server · makul ticari olmayan kullanım, hizmet garantisi yok', url: 'https://github.com/Project-OSRM/osrm-backend/wiki/Demo-server' },
+  { label: 'NASA GIBS · açık WMTS hizmet erişimi ve MODIS uydu katmanı belgeleri', url: 'https://nasa-gibs.github.io/gibs-api-docs/access-basics/' },
+  { label: 'NASA GIBS · uydu katmanı çözünürlük tablosu', url: 'https://nasa-gibs.github.io/gibs-api-docs/access-advanced-topics/' },
   { label: 'OpenStreetMap · veri lisansı ve atıf koşulları', url: 'https://www.openstreetmap.org/copyright' },
+  { label: 'OpenStreetMap Foundation · standart raster kutucukları kullanım politikası', url: 'https://operations.osmfoundation.org/policies/tiles/' },
+  { label: 'YouTube Help · videoları gömme ve oynatıcı koşulları', url: 'https://support.google.com/youtube/answer/171780?hl=tr' },
 ];
 
 export const researchBaseSources: LinkSource[] = [
@@ -1687,8 +1693,6 @@ export const researchBaseSources: LinkSource[] = [
   sources.erdag,
   sources.newGateHancepekThesis,
   sources.yemenThesis,
-  sources.yemenThesisCatalog,
-  sources.suyumuzStudy,
   sources.hamravatSong,
   sources.haramsuSong,
   sources.haramsuFolkloreStudy,

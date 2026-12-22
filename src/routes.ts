@@ -23,6 +23,7 @@ export type RouteMode = 'walking' | 'driving';
 
 type Neighbor = { id: string; weight: number };
 type WalkingGraph = { adjacency: Map<string, Neighbor[]>; coordinates: Map<string, [number, number]> };
+export type RoutePoint = Pick<Place, 'coordinates' | 'shortName'>;
 const EARTH_RADIUS = 6_371_000;
 // A stop can only join the walking graph when its sourced point is close to a
 // mapped path. Longer straight connectors can cut across blocks or waterways.
@@ -105,7 +106,7 @@ class MinHeap {
   }
 }
 
-function closestNode(graph: WalkingGraph, coordinate: [number, number]): { id: string; gap: number } {
+function closestNode(graph: WalkingGraph, coordinate: [number, number], maxDistanceMeters = MAX_SNAP_DISTANCE_METERS): { id: string; gap: number } {
   let nearestId = '';
   let nearestGap = Infinity;
   for (const [id, nodeCoordinate] of graph.coordinates) {
@@ -115,7 +116,7 @@ function closestNode(graph: WalkingGraph, coordinate: [number, number]): { id: s
       nearestId = id;
     }
   }
-  if (!nearestId || nearestGap > MAX_SNAP_DISTANCE_METERS) {
+  if (!nearestId || nearestGap > maxDistanceMeters) {
     throw new Error('Bu durak yaya ağı kapsamının dışında; burada güvenilir bir sokak rotası çizilemiyor.');
   }
   return { id: nearestId, gap: nearestGap };
@@ -159,7 +160,7 @@ function aStar(graph: WalkingGraph, start: string, goal: string): string[] {
   throw new Error('Yaya ağı üzerinde bu iki durak arasında bağlantı bulunamadı.');
 }
 
-export function calculateWalkingRoute(network: WalkingNetwork, stops: Place[]): RouteResult {
+export function calculateWalkingRoute(network: WalkingNetwork, stops: RoutePoint[], hasLiveLocationStart = false): RouteResult {
   if (stops.length < 2) throw new Error('Yürüyüş rotası için en az iki durak seçin.');
   const graph = buildGraph(network);
   if (!graph.coordinates.size) throw new Error('Yaya ağı verisi kullanılamıyor.');
@@ -172,7 +173,7 @@ export function calculateWalkingRoute(network: WalkingNetwork, stops: Place[]): 
     if (!startPlace || !endPlace) continue;
     const startCoordinate: [number, number] = [startPlace.coordinates[1], startPlace.coordinates[0]];
     const endCoordinate: [number, number] = [endPlace.coordinates[1], endPlace.coordinates[0]];
-    const start = closestNode(graph, startCoordinate);
+    const start = closestNode(graph, startCoordinate, i === 0 && hasLiveLocationStart ? 40 : MAX_SNAP_DISTANCE_METERS);
     const end = closestNode(graph, endCoordinate);
     const path = aStar(graph, start.id, end.id);
     const leg = path.map((id) => graph.coordinates.get(id)).filter((point): point is [number, number] => Boolean(point));
@@ -201,7 +202,7 @@ type OsrmRouteResponse = {
   waypoints?: { distance?: number }[];
 };
 
-export async function calculateDrivingRoute(stops: Place[], signal: AbortSignal): Promise<RouteResult> {
+export async function calculateDrivingRoute(stops: RoutePoint[], signal: AbortSignal): Promise<RouteResult> {
   if (stops.length < 2) throw new Error('Otomobil rotası için en az iki durak seçin.');
   if (stops.length > 10) throw new Error('Otomobil rotasına en fazla 10 durak eklenebilir.');
   const coordinates = stops.map((place) => `${place.coordinates[1]},${place.coordinates[0]}`).join(';');
@@ -220,8 +221,8 @@ export async function calculateDrivingRoute(stops: Place[], signal: AbortSignal)
     throw new Error('Seçilen duraklar arasında OpenStreetMap yol ağı üzerinde otomobil rotası bulunamadı.');
   }
   const farthestSnap = Math.max(0, ...(data.waypoints ?? []).map((waypoint) => waypoint.distance ?? 0));
-  if (farthestSnap > 500) {
-    throw new Error('Bir durak araç yolundan 500 metreden daha uzakta kalıyor. Yanlış güzergâh çizmemek için rota oluşturulmadı.');
+  if (farthestSnap > 150) {
+    throw new Error('Bir durak araç yolundan 150 metreden daha uzakta kalıyor. Yanlış güzergâh çizmemek için rota oluşturulmadı.');
   }
   return {
     coordinates: route.geometry.coordinates,

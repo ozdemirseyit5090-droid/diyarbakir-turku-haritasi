@@ -8,7 +8,7 @@ Bu metin, sitede yer alan seçili türkü, durak, rota ve kaynak kayıtlarını 
 
 ## İçindekiler ve seçki
 
-Toplam 15 türkü ve 12 bağlantılı durak.
+Toplam 16 türkü ve 13 bağlantılı durak.
 Sağlanan tez ve repertuvar dosyalarındaki kayıtlar önceliklidir. Karacadağ ile türkü arasındaki bölgesel ilişki, kaynaklarda doğrulanan bilginin sınırlarıyla açıklanır.
 
 Türküler:
@@ -20,27 +20,29 @@ Türküler:
 06. Kırklar Dağı’nın Düzü (Suzan Suzi)
 07. Oğul Bugün Duman Almış Hevseli (Ay Dıl Ay Dıl)
 08. Diyarbekir Şad Akar (Hele Yâr Zalim Yâr)
-09. Diyarbekir Küçeleri
-10. Yeni Kapının Yokuşu
-11. Mardin Kapısında Kelek Bağlanmış
-12. Suyumuz Hamravattır
-13. Haram Sudan Atladım (Haramsu’dan Atladım)
-14. Hangi Bağın Bağbanısan Gülüsen
-15. Makaram Sarı Bağlar
+09. Diyarbekir ile Bağlar Arası (Çavuş Türküsü)
+10. Diyarbekir Küçeleri
+11. Yeni Kapının Yokuşu
+12. Mardin Kapısında Kelek Bağlanmış
+13. Suyumuz Hamravattır
+14. Haram Sudan Atladım (Haramsu’dan Atladım)
+15. Hangi Bağın Bağbanısan Gülüsen
+16. Makaram Sarı Bağlar
 
 Tarihî duraklar:
 01. Mardin Kapı
 02. Yeni Kapı · Su Kapısı ve Doğu Surları
-03. Kırklar Dağı
-04. Ben û Sen · Ulu Beden Burcu
-05. Hevsel Bahçeleri
-06. On Gözlü Köprü
-07. Karacadağ
-08. Suriçi Sokakları · Hançepek
-09. Dicle Nehri
-10. Hamravat Su Yolu · Gözeli kaynak bölgesi
-11. Bağlar İlçesi · eski bağ kültürü
-12. Gazi Köşkü · Samanoğlu
+03. Şeyh Mutahhar Camii · Dört Ayaklı Minare
+04. Kırklar Dağı
+05. Ben û Sen · Ulu Beden Burcu
+06. Hevsel Bahçeleri
+07. On Gözlü Köprü
+08. Karacadağ
+09. Suriçi Sokakları · Hançepek
+10. Dicle Nehri
+11. Hamravat Su Yolu · Gözeli kaynak bölgesi
+12. Bağlar İlçesi · eski bağ kültürü
+13. Gazi Köşkü · Samanoğlu
 
 ## Türkü kayıtları
 
@@ -59,7 +61,6 @@ Varyantlar, diller ve sözlü anlatı:
 Recep Serttaş ile Güle’ye ilişkin anlatıda, Hançepek’te kunduracılık yapan Recep’in müşterisinin kızı Güle’ye tutulduğu, ayakkabısını evlerine teslim ederken onunla göz göze geldiği ve yaşadığı karşılıksız sevdayı türküye dönüştürdüğü söylenir. Arkadaşlarının türküyü Celal Güzelses’e tanıttığı, Recep’in daha sonra Diyarbakır’dan ayrılıp geri döndüğü ve öldüğü de bu sözlü öyküde yer alır. Vedat Güldoğan’ın aktardığı 2001 derlemesinde bu hikâye Ferman ve Hüsnü İpekçi’den alınmıştır. Türkü adı, Mardin Kapı ve diğer kent kapılarını anarak bu sevda anlatısını Diyarbakır’ın tarihî kent dokusuna bağlar.
 
 Ana anlatı kaynakları:
-- Mahir Mak · Müziğin Çokkültürlü Kodları; Mardin Kapı, s. 167–168 · https://polen.itu.edu.tr/server/api/core/bitstreams/24e8f952-a23c-421d-b327-9a630f949bc1/content#page=192
 - Repertükül · Mardin Kapı Şen Olur, repertuvar no. 2200; Vedat Güldoğan’ın “Diyarbakır Kültürü”nden aktardığı 2001 sözlü anlatı · https://www.repertukul.com/MARDIN-KAPI-SEN-OLUR-2200
 
 Türkü–mekân bağlantıları:
@@ -89,28 +90,26 @@ Görseller (en çok 3; kaynak ve lisans bilgisi):
   Proje içindeki dosya: /assets/mardin-kapi-genis-acidan.jpg
   Üreten: Ziegler175 · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:OTDiyarbakirMardinKapisiS%C3%BCdtor.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
   Not: 1990 tarihli, kapının cephe ve sur ilişkisini gösteren geniş açı; tarihî olayları belgeleme iddiası taşımaz.
 - Fotoğraf: Mardin Kapı’nın kemer ve geçiş alanından ayrıntılı görünümü
   Proje içindeki dosya: /assets/mardin-kapi.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_At_Mardin_Kap%C4%B1_in_2024_7117.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
 - Fotoğraf: Mardin Kapı kemerinin iç yüzünden taş örgü ve geçiş alanı
   Proje içindeki dosya: /assets/mardin-kapi-03.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_At_Mardin_Kap%C4%B1_in_2024_7118.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
 
 Tarihî anlatı kaynakları:
 - UNESCO Dünya Mirası Merkezi · Diyarbakır Kalesi ve Hevsel Bahçeleri — https://whc.unesco.org/en/list/1488/
 - Kültür Portalı · Diyarbakır Surları — https://www.kulturportali.gov.tr/turkiye/diyarbakir/kulturenvanteri/diyarbakir-surlari
-- Mahir Mak · Müziğin Çokkültürlü Kodları; Mardin Kapı, s. 167–168 — https://polen.itu.edu.tr/server/api/core/bitstreams/24e8f952-a23c-421d-b327-9a630f949bc1/content#page=192
 - Abdullah Uğur · “Müzik Coğrafyası: Türkülerdeki Coğrafya”, bilig, sayı 74, 2015, s. 239–260 · Mardin Kapı ve Diyarbakır kapıları, s. 250 — https://dergipark.org.tr/tr/pub/bilig/article/267615
 
 Türkü, repertuvar ve icra kaynakları:
 - Çimen Kaçmaz · Diyarbakır Türkülerinin İçerik Analizi, Dicle Üniversitesi yüksek lisans tezi, 2025 · YÖK tez no. 984869 (resmî YÖK PDF) — https://tez.yok.gov.tr/UlusalTezMerkezi/TezGoster?key=CtwiQkYvArAb95Ufpfs_vu8JpKbm4Acq5RCRSEd4sW2q3JwTBmLadVuzTie7r5xL
-- Mahir Mak · Müziğin Çokkültürlü Kodları; Mardin Kapı, s. 167–168 — https://polen.itu.edu.tr/server/api/core/bitstreams/24e8f952-a23c-421d-b327-9a630f949bc1/content#page=192
 - Repertükül · Mardin Kapı Şen Olur, repertuvar no. 2200; Vedat Güldoğan’ın “Diyarbakır Kültürü”nden aktardığı 2001 sözlü anlatı — https://www.repertukul.com/MARDIN-KAPI-SEN-OLUR-2200
 - Necdet Erdağ · TRT repertuvarındaki Diyarbakır kırık havaları üzerine yüksek lisans tezi, Atatürk Üniversitesi, 2015 · tez no. 397659 — https://tezara.org/theses/397659
 - TRT Radyo · Arzu Kuş, Radyo Sanatçıları Türk Halk Müziği Konseri (30.12.2015) — https://www.youtube.com/watch?v=0gnfulgFbng
@@ -130,7 +129,7 @@ Repertükül’de Vedat Güldoğan’a atfedilen derleme anlatısına göre, Diy
 
 Ana anlatı kaynakları:
 - Repertükül · Üç Kardeştik Gettik Geyik Avına, repertuvar no. 2194 · Diyarbakır · kaynak kişi Celal Güzelses; hikâye Vedat Güldoğan derlemesi olarak aktarılır · https://www.repertukul.com/UC-KARDESTIK-GETTIK-GEYIK-AVINA-2194
-- Vedat Güldoğan · Diyarbakır musikî folklorunda Karacadağ motifli türküler, s. 180–185 · https://www.researchgate.net/profile/Yusuf-Haspolat/publication/351437033_Diyarbakir_Karacadaged/links/60a7fc4892851ca9dcd6c152/Diyarbakir-Karacadaged.pdf#page=182
+- Çimen Kaçmaz · Diyarbakır Türkülerinin İçerik Analizi, Dicle Üniversitesi yüksek lisans tezi, 2025 · YÖK tez no. 984869 (resmî YÖK PDF) · https://tez.yok.gov.tr/UlusalTezMerkezi/TezGoster?key=CtwiQkYvArAb95Ufpfs_vu8JpKbm4Acq5RCRSEd4sW2q3JwTBmLadVuzTie7r5xL
 
 Akademik içerik çözümlemesi:
 İçerik analizi çalışması av ve yaralanma imgelerini sevda ile etkilenme duygusunun mecazlı anlatımı olarak yorumlar. Bu okuma, Repertükül’de aktarılan kardeş acısı anlatısından ayrıdır.
@@ -163,19 +162,19 @@ Görseller (en çok 3; kaynak ve lisans bilgisi):
   Proje içindeki dosya: /assets/karacadag-zanga.jpg
   Üreten: MikaelF · Lisans: Public domain
   Kaynak: https://commons.wikimedia.org/wiki/File:Zanga_Qerejdax%C3%AA.jpg
-  Lisans bilgisi: https://commons.wikimedia.org/wiki/Commons:Licensing
+  Kullanım koşulu bağlantısı: https://commons.wikimedia.org/wiki/Commons:Licensing
   Not: Wikimedia Commons dosya sayfası fotoğrafı Karacadağ kategorisinde listeler.
 - Fotoğraf: Karacadağ’daki volkanik taşlı doğal peyzaj
   Proje içindeki dosya: /assets/karacadag-nature-wall.jpg
   Üreten: Mahmud2182 · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Nature_stone_wall.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
   Not: Commons açıklamasında Karaca Dağ, Diyarbakır olarak tanımlanır.
 - Fotoğraf: Karapınar yönünden Karacadağ volkanik sırtlarına bakış
   Proje içindeki dosya: /assets/karacadag-blick-nach-osten.jpg
   Üreten: Christian1311 · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Karap%C4%B1nar;_Blick_nach_Osten_auf_Karacada%C4%9F-Berge.JPG
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
   Not: Dosya başlığı Karacadağ dağlarını ve volkanik krater sırtını tanımlar.
 
 Tarihî anlatı kaynakları:
@@ -185,7 +184,6 @@ Tarihî anlatı kaynakları:
 Türkü, repertuvar ve icra kaynakları:
 - Repertükül · Üç Kardeştik Gettik Geyik Avına, repertuvar no. 2194 · Diyarbakır · kaynak kişi Celal Güzelses; hikâye Vedat Güldoğan derlemesi olarak aktarılır — https://www.repertukul.com/UC-KARDESTIK-GETTIK-GEYIK-AVINA-2194
 - Çimen Kaçmaz · Diyarbakır Türkülerinin İçerik Analizi, Dicle Üniversitesi yüksek lisans tezi, 2025 · YÖK tez no. 984869 (resmî YÖK PDF) — https://tez.yok.gov.tr/UlusalTezMerkezi/TezGoster?key=CtwiQkYvArAb95Ufpfs_vu8JpKbm4Acq5RCRSEd4sW2q3JwTBmLadVuzTie7r5xL
-- Vedat Güldoğan · Diyarbakır musikî folklorunda Karacadağ motifli türküler, s. 180–185 — https://www.researchgate.net/profile/Yusuf-Haspolat/publication/351437033_Diyarbakir_Karacadaged/links/60a7fc4892851ca9dcd6c152/Diyarbakir-Karacadaged.pdf#page=182
 - TRT 1 · Ertekin Şikar, Sen Türkülerini Söyle, 35. bölüm · resmî yayın — https://www.youtube.com/watch?v=XpkrhedkcpE
 - Necdet Erdağ · TRT repertuvarındaki Diyarbakır kırık havaları üzerine yüksek lisans tezi, Atatürk Üniversitesi, 2015 · tez no. 397659 — https://tezara.org/theses/397659
 
@@ -247,13 +245,13 @@ Görseller (en çok 3; kaynak ve lisans bilgisi):
   Proje içindeki dosya: /assets/yeni-kapi.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_East_side_2638_in_2005.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
   Not: 2005 tarihli dış sur görünümü; kapı ile aynı doğu sur kesiminde çekilmiştir.
 - Fotoğraf: Yeni Kapı çevresindeki doğu surlarının ikinci açısı, 2005
   Proje içindeki dosya: /assets/yeni-kapi-02.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_East_side_2637_in_2005.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
   Not: Commons’ta Yeni Kapı kategorisinde arşivlenmiş dış sur görünümü.
 
 Tarihî anlatı kaynakları:
@@ -324,13 +322,13 @@ Görseller (en çok 3; kaynak ve lisans bilgisi):
   Proje içindeki dosya: /assets/yeni-kapi.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_East_side_2638_in_2005.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
   Not: 2005 tarihli dış sur görünümü; kapı ile aynı doğu sur kesiminde çekilmiştir.
 - Fotoğraf: Yeni Kapı çevresindeki doğu surlarının ikinci açısı, 2005
   Proje içindeki dosya: /assets/yeni-kapi-02.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_East_side_2637_in_2005.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
   Not: Commons’ta Yeni Kapı kategorisinde arşivlenmiş dış sur görünümü.
 
 Tarihî anlatı kaynakları:
@@ -359,18 +357,18 @@ Görseller (en çok 3; kaynak ve lisans bilgisi):
   Proje içindeki dosya: /assets/surici-sokak-01.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_0037_in_2007.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
   Not: Suriçi içinde bir sokak sahnesi; repertuvarda adı geçen kesin sokak olarak tanımlanmıyor.
 - Fotoğraf: Suriçi’nde dar sokak ve geleneksel kent dokusu
   Proje içindeki dosya: /assets/surici-sokak-02.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_2739_in_2005.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
 - Fotoğraf: Akşam ışığında Suriçi taş sokaklarından bir görünüm
   Proje içindeki dosya: /assets/surici-sokak-03.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_in_2025_1538.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
 
 Tarihî anlatı kaynakları:
 - UNESCO Dünya Mirası Merkezi · Diyarbakır tarihî suriçi ve kültürel peyzajı — https://whc.unesco.org/en/list/1488/
@@ -440,18 +438,18 @@ Görseller (en çok 3; kaynak ve lisans bilgisi):
   Proje içindeki dosya: /assets/ben-u-sen.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Evli_Beden_Burcu_in_2024_7233.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
   Not: Fotoğraf doğrudan burcu gösterir; Wikimedia Commons künyesi CC BY-SA 4.0 lisansını ve fotoğrafçı bilgisini verir.
 - Fotoğraf: Ben û Sen (Ulu Beden) Burcu’nun sur hattıyla birlikte panoramik görünümü
   Proje içindeki dosya: /assets/ben-u-sen-02.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Evli_Beden_Burcu_in_2024_7238_Panorama.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
 - Fotoğraf: Ulu Beden Burcu’nun taş örgüsünü gösteren yakın açı
   Proje içindeki dosya: /assets/ben-u-sen-03.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Evli_Beden_Burcu_in_2024_7243b.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
 
 Tarihî anlatı kaynakları:
 - Diyarbakır Kent ve Tanıtım Portalı · Ulu Beden (Ben û Sen) Burcu — https://diyarbakir.org.tr/mekan/ulu-beden-burcu-ben-u-sen-burcu/
@@ -521,24 +519,12 @@ Rivayet kaynakları:
 - Merdan Güven · Türkiye Sahasındaki Hikâyeli Türküler Üzerine Bir Araştırma · Atatürk Üniversitesi doktora tezi, Suzan Suzi bölümü s. 437–438 (PDF s. 453–454) — https://atauni.edu.tr/yuklemeler/c6ca0865468e185cd8e5c0891fe3aa76.pdf#page=453
 
 Görseller (en çok 3; kaynak ve lisans bilgisi):
-- Fotoğraf: Gazi Köşkü yönünden Hevsel ve Kırklar Dağı doğrultusuna geniş açı
-  Proje içindeki dosya: /assets/kirklar-dagi-01.jpg
-  Üreten: Ramazan B. · Lisans: CC BY 3.0
-  Kaynak: https://commons.wikimedia.org/wiki/File:Dicle,_21200_Sur-Diyarbak%C4%B1r,_Turkey_-_panoramio_(1).jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by/3.0/
-  Not: Kırklar Dağı yakın çekimi değildir; Gazi Köşkü’nden Hevsel vadisi ve karşıdaki yükseltilere bakış.
-- Fotoğraf: Gazi Köşkü’nden Hevsel bahçeleri ve Kırklar Dağı yönündeki vadi
-  Proje içindeki dosya: /assets/kirklar-dagi-02.jpg
-  Üreten: Ramazan B. · Lisans: CC BY 3.0
-  Kaynak: https://commons.wikimedia.org/wiki/File:Dicle,_21200_Sur-Diyarbak%C4%B1r,_Turkey_-_panoramio_(2).jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by/3.0/
-  Not: Geniş peyzaj görünümüdür; dağ uzakta kalır ve ayrı bir yakın çekim olarak sunulmaz.
-- Fotoğraf: Dicle vadisinin ve Kırklar Dağı yönündeki yükseltilerin farklı açıdan görünümü
-  Proje içindeki dosya: /assets/kirklar-dagi-03.jpg
-  Üreten: Ramazan B. · Lisans: CC BY 3.0
-  Kaynak: https://commons.wikimedia.org/wiki/File:Dicle,_21200_Sur-Diyarbak%C4%B1r,_Turkey_-_panoramio_(4).jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by/3.0/
-  Not: Fotoğraf Gazi Köşkü çevresindeki seyir noktasından çekilmiştir; Kırklar Dağı uzaktaki peyzajın parçasıdır.
+- Çizim: Kırklar Dağı ve Dicle Vadisi için ölçekli olmayan şematik atlas çizimi
+  Proje içindeki dosya: /assets/kirklar-dagi-cizim.svg
+  Üreten: DİTÜRKAT · özgün şema · Lisans: CC BY 4.0
+  Kaynak: Proje çizimi
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by/4.0/
+  Not: Bu bir fotoğraf değildir. Kırklar Dağı’nın doğrulanmış, yeniden kullanımına izin verilen fotoğrafı bulunamadığı için yanlış yer fotoğrafı kullanılmadı.
 
 Tarihî anlatı kaynakları:
 - Çimen Kaçmaz · Diyarbakır Türkülerinin İçerik Analizi (2025), Kırklar Dağı efsanesi ve türkü yorumu, s. 108–109 (PDF s. 118–119) — https://tez.yok.gov.tr/UlusalTezMerkezi/TezGoster?key=CtwiQkYvArAb95Ufpfs_vu8JpKbm4Acq5RCRSEd4sW2q3JwTBmLadVuzTie7r5xL#page=118
@@ -565,22 +551,12 @@ Rivayet kaynakları:
 - Merdan Güven · Türkiye Sahasındaki Hikâyeli Türküler Üzerine Bir Araştırma · Atatürk Üniversitesi doktora tezi, Suzan Suzi bölümü s. 437–438 (PDF s. 453–454) — https://atauni.edu.tr/yuklemeler/c6ca0865468e185cd8e5c0891fe3aa76.pdf#page=453
 
 Görseller (en çok 3; kaynak ve lisans bilgisi):
-- Fotoğraf: Akşam ışığında Dicle üzerindeki On Gözlü Köprü
-  Proje içindeki dosya: /assets/on-gozlu-kopru.jpg
-  Üreten: Vincent Vega · Lisans: CC BY-SA 4.0
-  Kaynak: https://commons.wikimedia.org/wiki/File:OnGozluKopruAksam.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
-- Fotoğraf: On Gözlü Köprü’nün kemerlerini ve Dicle kıyısını gösteren gündüz görünümü
-  Proje içindeki dosya: /assets/on-gozlu-02.jpg
-  Üreten: ToprakM · Lisans: CC BY-SA 4.0
-  Kaynak: https://commons.wikimedia.org/wiki/File:On_G%C3%B6zl%C3%BC_K%C3%B6pr%C3%BC_2.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
-  Not: Köprüye ait ikinci bir açı; çevredeki güncel yapılaşma kadraja dahildir.
-- Fotoğraf: On Gözlü Köprü’nün Dicle üzerinden görülen üçüncü açısı
-  Proje içindeki dosya: /assets/on-gozlu-03.jpg
-  Üreten: ToprakM · Lisans: CC BY-SA 4.0
-  Kaynak: https://commons.wikimedia.org/wiki/File:On_G%C3%B6zl%C3%BC_K%C3%B6pr%C3%BC_3.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+- Fotoğraf: On Gözlü Köprü’nün Dicle üzerindeki kemerlerini gösteren, kullanıcı tarafından sağlanan fotoğraf
+  Proje içindeki dosya: /assets/on-gozlu-user-crop-v2.jpg
+  Üreten: Fotoğrafçı belirtilmedi · Lisans: Kullanıcı çekim veya yazılı izin beyanı
+  Kaynak: Kullanıcı tarafından sağlandı
+  Kullanım koşulu bağlantısı: Ayrı bir lisans bağlantısı yok; yukarıdaki kullanım beyanı geçerlidir.
+  Not: Köprü ve nehre odaklanan kırpma yapıldı; kullanıcı çekim veya yazılı kullanım izni beyan etti.
 
 Tarihî anlatı kaynakları:
 - Diyarbakır Kent Portalı · On Gözlü Köprü — https://diyarbakir.org.tr/mekan/on-gozlu-kopru/
@@ -655,17 +631,17 @@ Görseller (en çok 3; kaynak ve lisans bilgisi):
   Proje içindeki dosya: /assets/hevsel-bahceleri.jpg
   Üreten: Radosław Botev · Lisans: CC BY 3.0 PL
   Kaynak: https://commons.wikimedia.org/wiki/File:Hevsel_Gardens,_Diyarbak%C4%B1r_(1).jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by/3.0/pl/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by/3.0/pl/
 - Fotoğraf: Dicle ile sulanan Hevsel Bahçeleri’nin geniş görünümü
   Proje içindeki dosya: /assets/hevsel-02.jpg
   Üreten: Cemallamec · Lisans: CC BY-SA 3.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Hevsel_Bah%C3%A7eleri.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/3.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/3.0/
 - Fotoğraf: Hevsel Bahçeleri’nin Dicle vadisi boyunca uzanan görünümü
   Proje içindeki dosya: /assets/hevsel-03.jpg
   Üreten: Radosław Botev · Lisans: CC BY 3.0 PL
   Kaynak: https://commons.wikimedia.org/wiki/File:Hevsel_Gardens,_Diyarbak%C4%B1r_(2).jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by/3.0/pl/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by/3.0/pl/
 
 Tarihî anlatı kaynakları:
 - UNESCO Dünya Mirası Merkezi · Diyarbakır Kalesi ve Hevsel Bahçeleri — https://whc.unesco.org/en/list/1488/
@@ -726,17 +702,17 @@ Görseller (en çok 3; kaynak ve lisans bilgisi):
   Proje içindeki dosya: /assets/dicle-01-commons.jpg
   Üreten: David Stanley · Lisans: CC BY 2.0
   Kaynak: https://commons.wikimedia.org/wiki/File:The_Tigris_River_(6526105001).jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by/2.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by/2.0/
 - Fotoğraf: Diyarbakır yakınındaki Dicle vadisinin geniş görünümü
   Proje içindeki dosya: /assets/dicle-02-commons.jpg
   Üreten: Bjørn Christian Tørrissen · Lisans: CC BY-SA 3.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Tigris_River_At_Diyarbakir.JPG
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/3.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/3.0/
 - Fotoğraf: Dicle Nehri’nin köprü karşısından gün batımına yakın görünümü
   Proje içindeki dosya: /assets/dicle-03-commons.jpg
   Üreten: Kaya Elifnur 72 · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Dicle_Nehri_(_Diyarbak%C4%B1r_).jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
 
 Tarihî anlatı kaynakları:
 - UNESCO Dünya Mirası Merkezi · Dicle Vadisi, surlar ve Hevsel peyzajı — https://whc.unesco.org/en/list/1488/
@@ -749,7 +725,73 @@ Türkü, repertuvar ve icra kaynakları:
 - Diyarbakır yöresi için repertuvar dizini · ikincil başlık/no. kontrolü — https://www.turkuler.com/nota/tumyoreler.asp?s=8&yoresi=D
 - Diyarbakır Valiliği · Diyarbekir Şad Akar (TRT Arşiv korosu) — https://www.youtube.com/watch?v=90z8aaUHW4w
 
-### 09. Diyarbekir Küçeleri
+### 09. Diyarbekir ile Bağlar Arası
+
+Varyant / diğer ad: Çavuş Türküsü
+Yöre ve repertuvar: Diyarbakır folklor derlemesi · Şevket Beysanoğlu, Diyarbakır Folkloru 1. Kitap, 1943, s. 122
+Seslendiren: Kebapçı Cemil Şallı
+Kayıt künyesi: 1943’te yayımlanan folklor derlemesindeki metin; doğrulanmış resmî ses kaydı bulunamadı
+Yayın bağlantısı: https://edebiyatvesanatakademisi.com/post/diyarbekir-ile-baglar-arasi/129381
+Oynatma durumu: Bu eser için eşleşen, gömülebilir YouTube kaydı doğrulanmadı; repertuvar ve anlatı kaynakları listelenmiştir.
+
+Şeyh Matar adını taşıyan şehir türküsü:
+Beysanoğlu’nun Diyarbakır folkloru derlemesinde “Çavuş Türküsü” adıyla yer alan metin, Diyarbekir ile çevresindeki bağları anarak açılır; sevda, kıskançlık ve askerî hitaplar aynı anlatı içinde ilerler. Bir bölümünde anlatıcı Şeyh Matar’dan mum alıp yârinin yolunu gözlediğini söyler. Serap Tanyıldız’ın Dicle Üniversitesi dergisindeki incelemesi, bu Şeyh Matar adını halk arasında Dört Ayaklı Minare olarak bilinen Şeyh Mutahhar Camii veya çevresindeki mahalleyle açıkça ilişkilendirir. Kaynaklarda belirli bir âşık, olay tarihi veya kişisel yaşam öyküsü doğrulanmadığından, türkü burada sözlerindeki kent ve sevda anlatısı olarak sunulur.
+
+Ana anlatı kaynakları:
+- Serap Tanyıldız · Diyarbakır Folklor Metinlerindeki İnanç Unsurları · Dicle Üniversitesi Sosyal Bilimler Enstitüsü Dergisi, 32, 2023, s. 628 · Şeyh Matar türküsü ve Beysanoğlu derlemesi s. 122 · https://dergipark.org.tr/tr/download/article-file/2772374#page=17
+- Diyarbekir ile Bağlar Arası (Çavuş Türküsü) · Şevket Beysanoğlu, Diyarbakır Folkloru 1. Kitap, 1943, s. 122; kaynak kişi Kebapçı Cemil Şallı · eser kaydı · https://edebiyatvesanatakademisi.com/post/diyarbekir-ile-baglar-arasi/129381
+
+Türkü–mekân bağlantıları:
+- Şeyh Mutahhar Camii · Dört Ayaklı Minare · sözlerinde doğrudan geçiyor · güven yüksek
+  Kanıt: Derleme metninde “Şekh Matar’dan bir mum aldım” dizesi bulunur; akademik inceleme Şeyh Matar adını Dört Ayaklı Minare olarak bilinen cami/mahalleyle tanımlar.
+
+#### Şeyh Mutahhar Camii · Dört Ayaklı Minare — tarihî durak hikâyesi
+
+Konum: 37.9106967, 40.2377818 · OpenStreetMap anıt işareti. Minare cami avlusundadır; harita noktası yaklaşma koordinatıdır.
+Koordinat kaynağı: OpenStreetMap · node 3350765397 konum verisi — https://www.openstreetmap.org/node/3350765397
+Türkü bağlantı durumu: sözlerinde doğrudan geçiyor · güven yüksek
+Bağlantı kanıtı: Derleme metninde “Şekh Matar’dan bir mum aldım” dizesi bulunur; akademik inceleme Şeyh Matar adını Dört Ayaklı Minare olarak bilinen cami/mahalleyle tanımlar.
+
+Dört sütun üzerinde yükselen minare:
+Şeyh Mutahhar Camii, Akkoyunlu hükümdarı Kasım Bey’in emriyle 1500’de yaptırılmıştır. Yapının en tanınan unsuru, dört ayrı taş sütun üzerinde yükselen kare gövdeli minaresidir; halk arasında “Dört Ayaklı Minare” adı bu biçimden gelir. Minare ile caminin cephelerinde siyah bazalt ve açık renkli taşın birlikte kullanımı, Suriçi’ndeki taş işçiliğinin güçlü örneklerinden birini oluşturur.
+
+Yapının adı ve tarihi, kitabeye dayalı envanter bilgileriyle aktarılır. Minarenin dört sütununu dört mezhebe bağlayan yorumlar ve altından geçme dilekleri bugün halk arasında anlatılsa da bunlar inşa kitabesinin verdiği tarihî bilgi değildir. “Diyarbekir ile Bağlar Arası” (Çavuş Türküsü) derlemesindeki “Şekh Matar’dan bir mum aldım” dizesi, Serap Tanyıldız’ın akademik incelemesinde Dört Ayaklı Minare olarak bilinen Şeyh Mutahhar Camii veya mahallesiyle eşleştirilir.
+
+Halk rivayeti — Dört sütun ve dilek anlatısı:
+Minarenin dört sütununun dört İslam mezhebini simgelediği ve sütunların arasından belirli sayıda geçmenin dilekleri kabul ettireceği günümüzde halk arasında anlatılır. Yerel bir yazıda bu inanışın son yıllarda sosyal medya ve ziyaretçi ritüelleriyle yaygınlaştığı, dört mezhep yorumunun tarihî kaynaklarla doğrulanmadığı özellikle belirtilir. Bu nedenle yapının tarihini anlatan kitabe bilgisi ile güncel halk inanışını birbirinden ayırıyoruz.
+
+Rivayet kaynakları:
+- Amida Haber · Dört Ayaklı Minare çevresindeki güncel halk inanışı ve tarihî kanıt ayrımı — https://amidahaber.com/yazarlar/enver-yilmaz/taslarin-hafizasi-insanlarin-inanci-1376
+- Kültür Portalı · Şeyh Mutahhar Camii (Dört Ayaklı Minare) — https://kulturportali.gov.tr/turkiye/diyarbakir/gezilecekyer/seyh-mutahhar-cam-dort-ayakli-mnare
+
+Görseller (en çok 3; kaynak ve lisans bilgisi):
+- Fotoğraf: Diyarbakır Şeyh Mutahhar Camii avlusundaki Dört Ayaklı Minare, kullanıcı tarafından sağlanan fotoğraf
+  Proje içindeki dosya: /assets/dort-ayakli-kullanici.jpg
+  Üreten: Fotoğrafçı belirtilmedi · Lisans: Kullanıcı çekim veya yazılı izin beyanı
+  Kaynak: Kullanıcı tarafından sağlandı
+  Kullanım koşulu bağlantısı: Ayrı bir lisans bağlantısı yok; yukarıdaki kullanım beyanı geçerlidir.
+  Not: Kullanıcı çekim veya yazılı kullanım izni beyan etti; fotoğrafçı adı belirtilmedi.
+- Fotoğraf: Dört Ayaklı Minare’nin sokak seviyesinden görünümü
+  Proje içindeki dosya: /assets/dort-ayakli-02.jpg
+  Üreten: H.H. ALMAS · Lisans: CC BY-SA 4.0
+  Kaynak: https://commons.wikimedia.org/wiki/File:D%C3%B6rt_Ayakl%C4%B1_Minare.jpg
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
+- Fotoğraf: Şeyh Mutahhar Camii ile Dört Ayaklı Minare’nin birlikte görünümü
+  Proje içindeki dosya: /assets/dort-ayakli-03.jpg
+  Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
+  Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Sheikh_Matar_Mosque_2811.jpg
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
+
+Tarihî anlatı kaynakları:
+- Kültür Portalı · Şeyh Mutahhar Camii (Dört Ayaklı Minare) — https://kulturportali.gov.tr/turkiye/diyarbakir/gezilecekyer/seyh-mutahhar-cam-dort-ayakli-mnare
+- Serap Tanyıldız · Diyarbakır Folklor Metinlerindeki İnanç Unsurları · Dicle Üniversitesi Sosyal Bilimler Enstitüsü Dergisi, 32, 2023, s. 628 · Şeyh Matar türküsü ve Beysanoğlu derlemesi s. 122 — https://dergipark.org.tr/tr/download/article-file/2772374#page=17
+- Diyarbekir ile Bağlar Arası (Çavuş Türküsü) · Şevket Beysanoğlu, Diyarbakır Folkloru 1. Kitap, 1943, s. 122; kaynak kişi Kebapçı Cemil Şallı · eser kaydı — https://edebiyatvesanatakademisi.com/post/diyarbekir-ile-baglar-arasi/129381
+
+Türkü, repertuvar ve icra kaynakları:
+- Serap Tanyıldız · Diyarbakır Folklor Metinlerindeki İnanç Unsurları · Dicle Üniversitesi Sosyal Bilimler Enstitüsü Dergisi, 32, 2023, s. 628 · Şeyh Matar türküsü ve Beysanoğlu derlemesi s. 122 — https://dergipark.org.tr/tr/download/article-file/2772374#page=17
+- Diyarbekir ile Bağlar Arası (Çavuş Türküsü) · Şevket Beysanoğlu, Diyarbakır Folkloru 1. Kitap, 1943, s. 122; kaynak kişi Kebapçı Cemil Şallı · eser kaydı — https://edebiyatvesanatakademisi.com/post/diyarbekir-ile-baglar-arasi/129381
+
+### 10. Diyarbekir Küçeleri
 
 Yöre ve repertuvar: TRT repertuvarı · no. 3732 · Diyarbakır · kaynak kişi: Gıyas Coşkun
 Seslendiren: TRT Diyarbakır Mahallî İcra Topluluğu
@@ -801,18 +843,18 @@ Görseller (en çok 3; kaynak ve lisans bilgisi):
   Proje içindeki dosya: /assets/surici-sokak-01.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_0037_in_2007.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
   Not: Suriçi içinde bir sokak sahnesi; repertuvarda adı geçen kesin sokak olarak tanımlanmıyor.
 - Fotoğraf: Suriçi’nde dar sokak ve geleneksel kent dokusu
   Proje içindeki dosya: /assets/surici-sokak-02.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_2739_in_2005.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
 - Fotoğraf: Akşam ışığında Suriçi taş sokaklarından bir görünüm
   Proje içindeki dosya: /assets/surici-sokak-03.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_in_2025_1538.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
 
 Tarihî anlatı kaynakları:
 - UNESCO Dünya Mirası Merkezi · Diyarbakır tarihî suriçi ve kültürel peyzajı — https://whc.unesco.org/en/list/1488/
@@ -823,7 +865,7 @@ Türkü, repertuvar ve icra kaynakları:
 - Repertükül · Diyarbekir Küçeleri, TRT repertuvar no. 3732 — https://www.repertukul.com/DIYARBEKIR-KUCELERI-3732
 - TRT Diyarbakır Mahallî İcra Topluluğu · Diyarbekir Küçeleri (TRT GAP kaydı) — https://www.youtube.com/watch?v=BUdEdweBZok
 
-### 10. Yeni Kapının Yokuşu
+### 11. Yeni Kapının Yokuşu
 
 Yöre ve repertuvar: TRT repertuvarı · no. 2220 · Diyarbakır · kaynak kişi: Selahattin Mazlumoğlu
 Seslendiren: Muzaffer Ertürk
@@ -880,13 +922,13 @@ Görseller (en çok 3; kaynak ve lisans bilgisi):
   Proje içindeki dosya: /assets/yeni-kapi.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_East_side_2638_in_2005.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
   Not: 2005 tarihli dış sur görünümü; kapı ile aynı doğu sur kesiminde çekilmiştir.
 - Fotoğraf: Yeni Kapı çevresindeki doğu surlarının ikinci açısı, 2005
   Proje içindeki dosya: /assets/yeni-kapi-02.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_East_side_2637_in_2005.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
   Not: Commons’ta Yeni Kapı kategorisinde arşivlenmiş dış sur görünümü.
 
 Tarihî anlatı kaynakları:
@@ -899,7 +941,7 @@ Türkü, repertuvar ve icra kaynakları:
 - Türkü Arşivi · Yeni Kapının Yokuşu, TRT repertuvar no. 2220 — https://turkuarsivi.com/turku/yeni-kapinin-yokusu
 - TRT Dinle · Muzaffer Ertürk, Yeni Kapının Yokuşu (resmî katalog) — https://www.trtdinle.com/playlist/bulbulun-kanadi-sari-1855980?id=1610249
 
-### 11. Mardin Kapısında Kelek Bağlanmış
+### 12. Mardin Kapısında Kelek Bağlanmış
 
 Yöre ve repertuvar: Diyarbakır varyantı · Çiğdem Erdoğan’ın Yemen türküleri incelemesi, 2016 · s. 93–94
 Seslendiren: Hayri Yoldaş · derleyen; Hüsnü İpekçi · kaynak kişi
@@ -940,30 +982,28 @@ Görseller (en çok 3; kaynak ve lisans bilgisi):
   Proje içindeki dosya: /assets/mardin-kapi-genis-acidan.jpg
   Üreten: Ziegler175 · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:OTDiyarbakirMardinKapisiS%C3%BCdtor.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
   Not: 1990 tarihli, kapının cephe ve sur ilişkisini gösteren geniş açı; tarihî olayları belgeleme iddiası taşımaz.
 - Fotoğraf: Mardin Kapı’nın kemer ve geçiş alanından ayrıntılı görünümü
   Proje içindeki dosya: /assets/mardin-kapi.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_At_Mardin_Kap%C4%B1_in_2024_7117.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
 - Fotoğraf: Mardin Kapı kemerinin iç yüzünden taş örgü ve geçiş alanı
   Proje içindeki dosya: /assets/mardin-kapi-03.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_At_Mardin_Kap%C4%B1_in_2024_7118.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
 
 Tarihî anlatı kaynakları:
 - UNESCO Dünya Mirası Merkezi · Diyarbakır Kalesi ve Hevsel Bahçeleri — https://whc.unesco.org/en/list/1488/
 - Kültür Portalı · Diyarbakır Surları — https://www.kulturportali.gov.tr/turkiye/diyarbakir/kulturenvanteri/diyarbakir-surlari
-- Mahir Mak · Müziğin Çokkültürlü Kodları; Mardin Kapı, s. 167–168 — https://polen.itu.edu.tr/server/api/core/bitstreams/24e8f952-a23c-421d-b327-9a630f949bc1/content#page=192
 - Abdullah Uğur · “Müzik Coğrafyası: Türkülerdeki Coğrafya”, bilig, sayı 74, 2015, s. 239–260 · Mardin Kapı ve Diyarbakır kapıları, s. 250 — https://dergipark.org.tr/tr/pub/bilig/article/267615
 
 Türkü, repertuvar ve icra kaynakları:
 - Çiğdem Erdoğan · Osmanlı Son Döneminde Yemen İsyanlarının Türkü Metinleri Üzerine Etkileri, Ankara Yıldırım Beyazıt Üniversitesi yüksek lisans tezi, 2016 · s. 93–94 · Tez no. 471878 — https://tezara.org/theses/471878
-- Ankara Yıldırım Beyazıt Üniversitesi AVESİS · Çiğdem Erdoğan, Yemen türkülerine ilişkin yüksek lisans tezi — https://avesis.aybu.edu.tr/scalik/dokumanlar
 
-### 12. Suyumuz Hamravattır
+### 13. Suyumuz Hamravattır
 
 Yöre ve repertuvar: Diyarbakır yöresi · Şamil Yeşilyurt’un türkü incelemesi ve repertuvar kaydı
 Seslendiren: Şevket Beysanoğlu · kaynak kişi
@@ -971,24 +1011,23 @@ Kayıt künyesi: Diyarbakır yöresi repertuvar kaydı
 Yayın bağlantısı: https://turkulerim.com/turkuler/suyumuz-hamravattir-8173.html
 Oynatma durumu: Bu eser için eşleşen, gömülebilir YouTube kaydı doğrulanmadı; repertuvar ve anlatı kaynakları listelenmiştir.
 
-Suyun adıyla anlatılan sevda ve şehir belleği:
-Şamil Yeşilyurt’un Diyarbakır türkülerinde suyu ele alan incelemesi, Hamravat’ı kentin tarihî su kaynaklarından biri olarak anlatır. Türküde “Suyumuz Hamravattır” sözü ortak bir şehir belleğini çağırır; Ofis, Bağlar, Dağ Kapı ve Saray Kapı adları bu belleği kentin farklı yönlerine taşır. Ardından anlatıcı, sevdiğine kavuşmak için atına biner ve ona yaptığı yapıyı anlatır. Su, mahalle ve kapı adları böylece sevda anlatısının Diyarbakır’a özgü sahnesini kurar. DİSKİ’nin tarihçesi, Hamravat suyunun kente taşınmasını sağlayan su yapılarının uzun geçmişini aktarır.
+Hamravat adı ve şehir belleği:
+Diyarbakır yöresi repertuvar kaydı, Hamravat adını taşıyan bu türküyü şehirdeki başka yer adlarıyla birlikte kaydeder. Eserin başlığı tarihî Hamravat suyuyla açık bir ad bağı kurar; ancak kaynaklar türkünün belirli bir olayını, kişisini veya tarihî bir su yolu güzergâhında yaşandığını doğrulamaz. DİSKİ’nin kurumsal tarihçesi Hamravat suyunun Gözeli ve Serapgüzeli çevresinden Diyarbakır’a taşınmasını anlatır. Bu nedenle türkü anlatısı burada bir sevda metninin yer adlarıyla kurduğu şehir sahnesi olarak okunur; tarihî su yolunun kanıtı gibi sunulmaz.
 
 Ana anlatı kaynakları:
-- Şamil Yeşilyurt · “Düşlere Açılan Kapı: Diyarbakır Türkülerinde Suyun Anlam Evreni”, Diyarbakır’da Sözün Serüveni, Ensar Neşriyat, 2024 · s. 285–297 (Hamravat: s. 288–289) · https://www.academia.edu/129970703/D%C3%BC%C5%9Flere_A%C3%A7%C4%B1lan_Kap%C4%B1_Diyarbak%C4%B1r_T%C3%BCrk%C3%BClerinde_Suyun_Anlam_Evreni
 - Türkülerim.com · Suyumuz Hamravattır, Diyarbakır yöresi repertuvar kaydı · https://turkulerim.com/turkuler/suyumuz-hamravattir-8173.html
 - DİSKİ · Diyarbakır’da suyun tarihçesi ve Hamravat su hattı · https://diski.gov.tr/wp-content/uploads/2016-Yili-Faaliyet-Raporu.pdf#page=38
 
 Türkü–mekân bağlantıları:
 - Hamravat Su Yolu · Gözeli kaynak bölgesi · türkü varyantında geçiyor · güven yüksek
-  Kanıt: Hamravat adı türkü başlığında yer alır ve akademik inceleme bu adı tarihî Diyarbakır su kaynağıyla ilişkilendirir; olay yeri ya da eski su hattının güzergâhı olarak gösterilmez.
+  Kanıt: Hamravat adı türkü başlığında yer alır; DİSKİ’nin su tarihi kaydı tarihî kaynağı Gözeli/Serapgüzeli çevresine yerleştirir. Bu, olay yeri veya eski hattın güzergâhını kanıtlamaz.
 
 #### Hamravat Su Yolu · Gözeli kaynak bölgesi — tarihî durak hikâyesi
 
 Konum: 37.9057878, 40.0816011 · OpenStreetMap’teki Serapgüzeli yerleşim noktasıdır; tarihî su kaynağının kesin çıkışını veya güzergâhını göstermez.
 Koordinat kaynağı: OpenStreetMap · node 9897556599 konum verisi — https://www.openstreetmap.org/node/9897556599
 Türkü bağlantı durumu: türkü varyantında geçiyor · güven yüksek
-Bağlantı kanıtı: Hamravat adı türkü başlığında yer alır ve akademik inceleme bu adı tarihî Diyarbakır su kaynağıyla ilişkilendirir; olay yeri ya da eski su hattının güzergâhı olarak gösterilmez.
+Bağlantı kanıtı: Hamravat adı türkü başlığında yer alır; DİSKİ’nin su tarihi kaydı tarihî kaynağı Gözeli/Serapgüzeli çevresine yerleştirir. Bu, olay yeri veya eski hattın güzergâhını kanıtlamaz.
 
 Gözeli’den şehre taşınan tarihî su:
 DİSKİ’nin kurumsal tarihçesi Hamravat suyunun kaynağını, Diyarbakır’dan yaklaşık 14 kilometre uzaktaki Serapgüzeli ve Gözeli çevresinde gösterir. Tarihî su, kapalı kanallar ve kemerlerle şehre taşınarak sur içindeki çeşme, cami, hamam ve evlerin kullanımına ulaştırılmıştır. Koç ve Kejanlı’nın akademik incelemesi, 1867’de Diyarbakır’ı gezen R. J. Garden’ın aktardığı su kemeri tarifini ve şehre yaklaşan bölümdeki 27 taş ayağı kaydeder; aynı çalışma, 1930’da dağıtımın demir borularla yapılmaya başladığını bildirir. DİSKİ’nin kurumsal tarihçesi hattın yapımını 1535 yılına tarihler. Harita işareti Gözeli kaynak çevresini gösterir.
@@ -1000,7 +1039,7 @@ Görseller (en çok 3; kaynak ve lisans bilgisi):
   Proje içindeki dosya: /assets/hamravat-schematic.svg
   Üreten: DİTÜRKAT · özgün şema · Lisans: CC BY 4.0
   Kaynak: https://diski.gov.tr/wp-content/uploads/2016-Yili-Faaliyet-Raporu.pdf#page=38
-  Lisans bilgisi: https://creativecommons.org/licenses/by/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by/4.0/
   Not: Şematik çizimdir; tarihî su kemerlerinin fotoğrafı veya kesin güzergâh haritası değildir.
 
 Tarihî anlatı kaynakları:
@@ -1009,11 +1048,10 @@ Tarihî anlatı kaynakları:
 - Canan Koç ve D. Türkan Kejanlı · Geçmişten günümüze Diyarbakır’da su yapılarının gelişimi · DÜMF Mühendislik Dergisi, 9(2), 2018, s. 986–987 — https://dergipark.org.tr/tr/download/article-file/532634#page=6
 
 Türkü, repertuvar ve icra kaynakları:
-- Şamil Yeşilyurt · “Düşlere Açılan Kapı: Diyarbakır Türkülerinde Suyun Anlam Evreni”, Diyarbakır’da Sözün Serüveni, Ensar Neşriyat, 2024 · s. 285–297 (Hamravat: s. 288–289) — https://www.academia.edu/129970703/D%C3%BC%C5%9Flere_A%C3%A7%C4%B1lan_Kap%C4%B1_Diyarbak%C4%B1r_T%C3%BCrk%C3%BClerinde_Suyun_Anlam_Evreni
 - Türkülerim.com · Suyumuz Hamravattır, Diyarbakır yöresi repertuvar kaydı — https://turkulerim.com/turkuler/suyumuz-hamravattir-8173.html
 - DİSKİ · Diyarbakır’da suyun tarihçesi ve Hamravat su hattı — https://diski.gov.tr/wp-content/uploads/2016-Yili-Faaliyet-Raporu.pdf#page=38
 
-### 13. Haram Sudan Atladım
+### 14. Haram Sudan Atladım
 
 Varyant / diğer ad: Haramsu’dan Atladım
 Yöre ve repertuvar: TRT repertuvarı · no. 2225 · Diyarbakır · kaynak kişi: Cemil Değer · derleyen: Recep Kaymak · notaya alan: Mehmet Özbek
@@ -1064,23 +1102,22 @@ Görseller (en çok 3; kaynak ve lisans bilgisi):
   Proje içindeki dosya: /assets/mardin-kapi-genis-acidan.jpg
   Üreten: Ziegler175 · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:OTDiyarbakirMardinKapisiS%C3%BCdtor.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
   Not: 1990 tarihli, kapının cephe ve sur ilişkisini gösteren geniş açı; tarihî olayları belgeleme iddiası taşımaz.
 - Fotoğraf: Mardin Kapı’nın kemer ve geçiş alanından ayrıntılı görünümü
   Proje içindeki dosya: /assets/mardin-kapi.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_At_Mardin_Kap%C4%B1_in_2024_7117.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
 - Fotoğraf: Mardin Kapı kemerinin iç yüzünden taş örgü ve geçiş alanı
   Proje içindeki dosya: /assets/mardin-kapi-03.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_At_Mardin_Kap%C4%B1_in_2024_7118.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
 
 Tarihî anlatı kaynakları:
 - UNESCO Dünya Mirası Merkezi · Diyarbakır Kalesi ve Hevsel Bahçeleri — https://whc.unesco.org/en/list/1488/
 - Kültür Portalı · Diyarbakır Surları — https://www.kulturportali.gov.tr/turkiye/diyarbakir/kulturenvanteri/diyarbakir-surlari
-- Mahir Mak · Müziğin Çokkültürlü Kodları; Mardin Kapı, s. 167–168 — https://polen.itu.edu.tr/server/api/core/bitstreams/24e8f952-a23c-421d-b327-9a630f949bc1/content#page=192
 - Abdullah Uğur · “Müzik Coğrafyası: Türkülerdeki Coğrafya”, bilig, sayı 74, 2015, s. 239–260 · Mardin Kapı ve Diyarbakır kapıları, s. 250 — https://dergipark.org.tr/tr/pub/bilig/article/267615
 
 Türkü, repertuvar ve icra kaynakları:
@@ -1090,7 +1127,7 @@ Türkü, repertuvar ve icra kaynakları:
 - T.C. Tarım ve Orman Bakanlığı, Diyarbakır Tarım Dergisi · Hevsel’de Nergizleme ve Haramsu anlatıları, 2021 — https://diyarbakir.tarimorman.gov.tr/Belgeler/Diyarbak%C4%B1rda%20Tar%C4%B1m%20Dergisi/EYL%C3%9CL-ARALIK-2021-36.SAYI.pdf#page=43
 - Diyarbakır Valiliği · Recep Kaymak, Haram Sudan Atladım (TRT Arşiv) — https://www.youtube.com/watch?v=idOdcWB1Awk
 
-### 14. Hangi Bağın Bağbanısan Gülüsen
+### 15. Hangi Bağın Bağbanısan Gülüsen
 
 Yöre ve repertuvar: TRT repertuvarı · no. 2846 · Diyarbakır · kaynak kişi: Ramazan Şenses · derleyen/notaya alan: Ahmet Yamacı
 Seslendiren: Gökhan Taş
@@ -1129,19 +1166,19 @@ Görseller (en çok 3; kaynak ve lisans bilgisi):
   Proje içindeki dosya: /assets/baglar-panoramio.jpg
   Üreten: Necim · Lisans: CC BY-SA 3.0
   Kaynak: https://commons.wikimedia.org/wiki/File:BA%C4%9ELAR_-_panoramio.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/3.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/3.0/
   Not: Bağlar ilçesinin günümüz kent görünümüdür.
 - Fotoğraf: Bağlar ilçesindeki Sento Caddesi, 2016
   Proje içindeki dosya: /assets/baglar-sento.jpg
   Üreten: Necim · Lisans: CC BY-SA 3.0
   Kaynak: https://commons.wikimedia.org/wiki/File:SENTO_CADDES%C4%B0_-_panoramio.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/3.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/3.0/
   Not: Bağlar’ın günümüz kent dokusundan görünüm.
 - Fotoğraf: Bağlar ilçesindeki Göletli Park ve gölet
   Proje içindeki dosya: /assets/baglar-goletli.jpg
   Üreten: Cemallamec · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Goletli_Park,_Diyarbakir.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
   Not: Bağlar ilçesindeki güncel yeşil alan.
 
 Tarihî anlatı kaynakları:
@@ -1160,7 +1197,7 @@ Türkü, repertuvar ve icra kaynakları:
 - Mehmet Emin Yakut · Şehir Coğrafyası Açısından Diyarbakır · Marmara Üniversitesi doktora tezi, 2020 · bağ evleri s. 320–321 — https://katalog.marmara.edu.tr/veriler/yordambt/cokluortam/1B/5e4bebff6d29f.pdf#page=345
 - Dicle Üniversitesi · Bağ Köşkü restorasyonu ve yerleşkedeki tarihî yapı — https://www.dicle.edu.tr/haberler/_dicle-universitesi-kampusunde-bulunan-bag-kosku-restorasyonunda-sona-gelindi-1020
 
-### 15. Makaram Sarı Bağlar
+### 16. Makaram Sarı Bağlar
 
 Yöre ve repertuvar: Diyarbakır yöresi · kaynak kişi: Selahattin Mazlumoğlu · tezde incelenen repertuvar eseri
 Seslendiren: Hasan Yıldırım
@@ -1196,17 +1233,17 @@ Görseller (en çok 3; kaynak ve lisans bilgisi):
   Proje içindeki dosya: /assets/gazi-kosku-dis.jpg
   Üreten: Cemallamec · Lisans: CC BY-SA 3.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Gazi_Pavillion.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/3.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/3.0/
 - Fotoğraf: Gazi Köşkü bahçesi ve çevresindeki taş duvar
   Proje içindeki dosya: /assets/gazi-kosku.jpg
   Üreten: Vincent Vega · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:GaziKoskuBahcesi.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/4.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
 - Fotoğraf: Gazi Köşkü’nün geleneksel oturma düzeni sergilenen iç mekânı
   Proje içindeki dosya: /assets/gazi-kosku-ic.jpg
   Üreten: Cemallamec · Lisans: CC BY-SA 3.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Gazi_Pavillion_2.jpg
-  Lisans bilgisi: https://creativecommons.org/licenses/by-sa/3.0/
+  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/3.0/
 
 Tarihî anlatı kaynakları:
 - Kültür Portalı · Gazi Köşkü (Samanoğlu Köşkü) — https://kulturportali.gov.tr/turkiye/diyarbakir/gezilecekyer/gaz-koskusamanoglu-kosku
@@ -1259,8 +1296,11 @@ Yöntem ve genel bibliyografya:
 - Kültür ve Turizm Bakanlığı · Diyarbakır Kalesi ve Hevsel Bahçeleri — https://kvmgm.ktb.gov.tr/TR-44403/diyarbakir-kalesi-ve-hevsel-bahceleri-kulturel-peyzaji-diyarbakir.html
 - TRT Dinle · Diyarbakır türküleri resmî katalog seçkisi — https://www.trtdinle.com/playlist/bulbulun-kanadi-sari-1855980
 - Project OSRM · Route API documentation — https://project-osrm.org/docs/v26.6.1/http.html
-- Esri World Imagery · uydu haritası ve katman bilgisi — https://www.arcgis.com/home/item.html?id=2a060171c43e44888911e0d89145fd0c
-- Esri · web sitesi ve hizmet kullanım koşulları — https://www.esri.com/en-us/legal/terms/web-site-service
+- OSRM demo server · makul ticari olmayan kullanım, hizmet garantisi yok — https://github.com/Project-OSRM/osrm-backend/wiki/Demo-server
+- NASA GIBS · açık WMTS hizmet erişimi ve MODIS uydu katmanı belgeleri — https://nasa-gibs.github.io/gibs-api-docs/access-basics/
+- NASA GIBS · uydu katmanı çözünürlük tablosu — https://nasa-gibs.github.io/gibs-api-docs/access-advanced-topics/
 - OpenStreetMap · veri lisansı ve atıf koşulları — https://www.openstreetmap.org/copyright
+- OpenStreetMap Foundation · standart raster kutucukları kullanım politikası — https://operations.osmfoundation.org/policies/tiles/
+- YouTube Help · videoları gömme ve oynatıcı koşulları — https://support.google.com/youtube/answer/171780?hl=tr
 
 Veri güncelleme notu: İçerikler sitenin mevcut src/data.ts kaydından üretildi. Yeni içerik eklendiğinde node scripts/export-content.cjs komutuyla bu dosya yenilenebilir.

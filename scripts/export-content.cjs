@@ -40,8 +40,8 @@ function photosFor(place) {
     add(`- ${photo.mediaType === 'illustration' ? 'Çizim' : 'Fotoğraf'}: ${photo.alt}`);
   add(`  Proje içindeki dosya: ${photo.src}`);
     add(`  Üreten: ${photo.author} · Lisans: ${photo.license}`);
-    add(`  Kaynak: ${photo.sourceUrl}`);
-    add(`  Lisans bilgisi: ${photo.licenseUrl}`);
+    add(`  Kaynak: ${photo.sourceUrl ?? photo.sourceLabel ?? 'Kaynak künyesi belirtilmedi.'}`);
+    add(`  Kullanım koşulu bağlantısı: ${photo.licenseUrl ?? 'Ayrı bir lisans bağlantısı yok; yukarıdaki kullanım beyanı geçerlidir.'}`);
     if (photo.note) add(`  Not: ${photo.note}`);
   }
   add('');

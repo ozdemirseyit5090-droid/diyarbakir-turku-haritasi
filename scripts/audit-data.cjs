@@ -19,6 +19,9 @@ async function main() {
     if (!place.story?.body?.trim()) issues.push(`${place.name}: tarihî/coğrafi anlatı eksik.`);
     if (!place.story?.sources?.length) issues.push(`${place.name}: hikâye kaynağı eksik.`);
     if (!place.coordinateSource?.url) issues.push(`${place.name}: koordinat kaynağı eksik.`);
+    if (!Array.isArray(place.coordinates) || place.coordinates.length !== 2 || Math.abs(place.coordinates[0]) > 90 || Math.abs(place.coordinates[1]) > 180) issues.push(`${place.name}: geçersiz enlem/boylam.`);
+    else if (!/^https:\/\//i.test(place.coordinateSource.url)) issues.push(`${place.name}: koordinat kaynağı HTTPS değil.`);
+    if (!songs.some((song) => song.placeLinks.some((link) => link.placeId === place.id))) issues.push(`${place.name}: kaynaklı türkü bağlantısı bulunmuyor.`);
     const photos = [place.photo, ...(place.photos ?? [])].filter(Boolean);
     if (!photos.length) issues.push(`${place.name}: görsel yok.`);
     if (photos.length > 3) issues.push(`${place.name}: üçten fazla görsel var.`);
@@ -41,6 +44,8 @@ async function main() {
     if (!song.sources?.length) issues.push(`${song.title}: repertuvar/kayıt kaynağı eksik.`);
     if (!song.placeLinks?.length) issues.push(`${song.title}: ilişkili durak yok.`);
     if (song.audioId && !song.audioUrl) issues.push(`${song.title}: gömülü kayıt kaynağı eksik.`);
+    if (song.audioId && !/^[\w-]{11}$/.test(song.audioId)) issues.push(`${song.title}: YouTube video kimliği biçimi geçersiz.`);
+    if (!/^https:\/\//i.test(song.audioUrl)) issues.push(`${song.title}: dinleme/künye bağlantısı HTTPS değil.`);
     for (const link of song.placeLinks ?? []) {
       const place = places.find((item) => item.id === link.placeId);
       if (!place) issues.push(`${song.title}: ${link.placeId} adlı durak bulunamadı.`);
@@ -68,7 +73,9 @@ async function main() {
   }
 
   const embedded = songs.filter((song) => song.audioId).length;
-  process.stdout.write(`İçerik kontrolü temiz: ${songs.length} türkü, ${places.length} fotoğraflı durak, ${routes.length} rota; ${embedded} gömülü yayın kaydı.\n`);
+  const photoPlaces = places.filter((place) => [place.photo, ...(place.photos ?? [])].some((photo) => photo && photo.mediaType !== 'illustration')).length;
+  const illustratedPlaces = places.filter((place) => [place.photo, ...(place.photos ?? [])].some((photo) => photo?.mediaType === 'illustration')).length;
+  process.stdout.write(`İçerik kontrolü temiz: ${songs.length} türkü, ${places.length} durak (${photoPlaces} fotoğraflı, ${illustratedPlaces} çizimli), ${routes.length} rota; ${embedded} gömülü YouTube kaydı.\n`);
 }
 
 main().catch((error) => {

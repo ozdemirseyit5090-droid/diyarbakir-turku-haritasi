@@ -18,7 +18,7 @@ export function YouTubePlayer({
   sourceUrl: string;
 }) {
   const origin = typeof window === 'undefined' ? '' : `&origin=${encodeURIComponent(window.location.origin)}`;
-  const embedUrl = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&playsinline=1&rel=0${origin}`;
+  const embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&playsinline=1&rel=0${origin}`;
 
   return (
     <div className="song-player-frame" role="group" aria-label={`${title} YouTube oynatıcısı`}>
@@ -32,7 +32,7 @@ export function YouTubePlayer({
         />
       </div>
       <p className="youtube-player-status" aria-live="polite">
-        <a href={sourceUrl} target="_blank" rel="noopener noreferrer">Yayın kaynağı <ExternalLink size={11} /></a>
+        Oynatıcı açılmazsa <a href={sourceUrl} target="_blank" rel="noopener noreferrer">YouTube’da dinle <ExternalLink size={11} /></a>
       </p>
     </div>
   );

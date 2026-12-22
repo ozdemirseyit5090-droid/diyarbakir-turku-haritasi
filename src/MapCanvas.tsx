@@ -26,6 +26,7 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
   const userMarkerRef = useRef<L.CircleMarker | null>(null);
   const callbackRef = useRef(onSelect);
   const [mapStatus, setMapStatus] = useState<'loading' | 'online' | 'fallback'>('loading');
+  const [showSatelliteNote, setShowSatelliteNote] = useState(false);
 
   useEffect(() => { callbackRef.current = onSelect; }, [onSelect]);
 
@@ -46,14 +47,15 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap katkıda bulunanları</a> · ODbL',
       updateWhenIdle: true,
     }).addTo(map);
-    const imagery = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    const imagery = L.tileLayer('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg', {
+      maxNativeZoom: 9,
       maxZoom: 19,
-      attribution: 'Imagery &copy; <a href="https://www.esri.com/en-us/legal/terms/web-site-service">Esri</a>, Vantor, Earthstar Geographics, and the GIS User Community',
+      attribution: 'Imagery: <a href="https://nasa-gibs.github.io/gibs-api-docs/">NASA GIBS / ESDIS</a> · MODIS Terra True Color',
       updateWhenIdle: true,
     });
     L.control.layers({
       'Sokak haritası · OpenStreetMap': tiles,
-      'Uydu görüntüsü · Esri World Imagery': imagery,
+      'Uydu · NASA GIBS (bölgesel görünüm)': imagery,
     }, undefined, { position: 'topright', collapsed: true }).addTo(map);
 
     let activeLayer: L.TileLayer = tiles;
@@ -83,6 +85,7 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
     map.on('baselayerchange', (event: L.LayersControlEvent) => {
       if (!(event.layer instanceof L.TileLayer)) return;
       activeLayer = event.layer;
+      setShowSatelliteNote(event.layer === imagery);
       errors = 0;
       hasLoadedTile = false;
       setMapStatus('loading');
@@ -149,6 +152,7 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
     marker.bindTooltip('Konumunuz · yalnızca bu oturumda gösteriliyor', { direction: 'top', className: 'map-tooltip' });
     marker.addTo(map);
     userMarkerRef.current = marker;
+    map.panTo(userPosition, { animate: true, duration: 0.35 });
     return () => { marker.remove(); };
   }, [userPosition]);
 
@@ -195,11 +199,12 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
 
   return (
     <div className="map-frame" aria-label="Diyarbakır etkileşimli kültür atlası">
-      <div ref={hostRef} className="map-canvas" role="region" aria-label="Diyarbakır haritası. Haritaya alternatif olarak yer listesi de kullanılabilir." />
+      <div ref={hostRef} className={`map-canvas ${showSatelliteNote ? 'satellite-active' : ''}`} role="region" aria-label="Diyarbakır haritası. Haritaya alternatif olarak yer listesi de kullanılabilir." />
       <div className={`map-network-badge ${mapStatus === 'fallback' ? 'is-fallback' : ''}`} aria-live="polite">
         <span className="network-dot" />
         {mapStatus === 'fallback' ? 'Yerel rota verisi görünümü' : mapStatus === 'loading' ? 'Harita hazırlanıyor' : 'Canlı harita · Diyarbakır'}
       </div>
+      {showSatelliteNote && <p className="map-layer-note">NASA MODIS görüntüsü yaklaşık 300 m/piksel düzeyindedir; şehir içi ayrıntı, mülk sınırı veya yol tarifi için kullanılamaz. Görüntü: NASA GIBS / ESDIS.</p>}
       {mapStatus === 'fallback' && <p className="map-offline-note">Harita altlığı yüklenemedi. Yerel yaya rotası çizgileri, duraklar ve kaynaklar kullanılabilir.</p>}
     </div>
   );
