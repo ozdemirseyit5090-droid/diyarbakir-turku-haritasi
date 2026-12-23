@@ -24,11 +24,11 @@ npm run preview
 - Bağlar ilçesi ve Hamravat atlas durağı olarak yer almaz. “Makaram Sarı Bağlar” repertuvar başlıklı türküdür; kaynaklı hikâye bağı Gazi Köşkü’ne kuruludur.
 - Türkü anlatısı, tarihî mekân anlatısı ve halk rivayeti ayrı gösterilir. Kanıtlanmamış rivayetler tarihî olay gibi sunulmaz.
 - Görünen her türkü YouTube kimliğiyle site içindeki oynatıcıya bağlanır. `npm run audit:youtube` video başlığını, gömme iznini ve YouTube’un anlık oynatılabilirlik durumunu kontrol eder. Kontrol, her tarayıcıda oynatım garantisi vermez; YouTube/ağ kısıtında video bağlantısı da sunulur.
-- Fotoğraflarda kaynak ve lisans künyesi bulunur. Kırklar Dağı için UNESCO sayfasındaki görsel birincil seçenektir; yüklenemezse CC BY 3.0 geniş peyzaj görsellerine geçilir. Bu yedekler yakın plan dağ çekimi değildir.
+- Fotoğraflarda kaynak ve lisans künyesi bulunur. Kırklar Dağı kartında UNESCO adaylık dosyasındaki fotoğraf gösterilir; kaynak yanıt vermezse başka bir yere ait fotoğrafla değiştirilmez. MEB PDF’sinde bulunan başka bir Kırklar fotoğrafının yeniden kullanım lisansı belirtilmediğinden o görsel siteye alınmadı.
 
 ## Harita ve rotalar
 
-Atlas, OpenStreetMap sokak haritası ile NASA GIBS üzerindeki 15 Haziran 2025 tarihli MODIS Terra True Color görüntüsü arasında geçiş sunar. Uydu katmanı yaklaşık 300 m/piksel çözünürlüktedir ve sokak ayrıntısı vermez. Yürüyüş çizgileri yerel OSM yaya ağı kesitinden hesaplanır; kapsam dışındaki yerlere uydurma yol eklenmez. Otomobil rotası OSRM demo hizmetini kullanır; canlı trafik veya saha erişilebilirliği garantisi vermez.
+Atlas, OpenStreetMap sokak haritası ile EOxCloudless Sentinel-2 2024 yıllık bulutsuz mozaik arasında geçiş sunar. Görüntü anlık uydu yayını değildir. EOxCloudless hizmeti 2018–2025 verileri için CC BY-NC-SA 4.0 koşullarına tabidir; ticari olmayan kullanım ve harita üzerindeki atıf gerekir. Yürüyüş çizgileri yerel OSM yaya ağı kesitinden hesaplanır; kapsam dışındaki yerlere uydurma yol eklenmez. Otomobil rotası OSRM demo hizmetini kullanır; canlı trafik veya saha erişilebilirliği garantisi vermez.
 
 ## Kontroller
 

@@ -402,19 +402,7 @@ Görseller (en çok 3; kaynak ve lisans bilgisi):
   Üreten: Zeynep Sıla Akıncı · © Diyarbakır Büyükşehir Belediyesi, Alan Yönetim Birimi · Lisans: Atıf gerekli · Türev eser yok
   Kaynak: https://whc.unesco.org/en/documents/136336/
   Kullanım koşulu bağlantısı: Ayrı bir lisans bağlantısı yok; yukarıdaki kullanım beyanı geçerlidir.
-  Not: UNESCO dosyasında kullanım koşulu atıf ve türev eser yasağı olarak belirtilir; görsel kaynak URL’sinden değiştirilmeden gösterilir. Kaynak yanıt vermezse galerideki Commons fotoğraflarına geçilir.
-- Fotoğraf: Gazi Köşkü yönünden Hevsel bahçeleri ve Kırklar Dağı doğrultusundaki vadi
-  Proje içindeki dosya: /assets/kirklar-dagi-02.jpg
-  Üreten: Ramazan B. · Lisans: CC BY 3.0
-  Kaynak: https://commons.wikimedia.org/wiki/File:Dicle,_21200_Sur-Diyarbak%C4%B1r,_Turkey_-_panoramio_(2).jpg
-  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by/3.0/
-  Not: Geniş peyzaj görünümü; dağın yakın planı değildir.
-- Fotoğraf: Dicle vadisinin Kırklar Dağı yönünden başka bir geniş görünümü
-  Proje içindeki dosya: /assets/kirklar-dagi-03.jpg
-  Üreten: Ramazan B. · Lisans: CC BY 3.0
-  Kaynak: https://commons.wikimedia.org/wiki/File:Dicle,_21200_Sur-Diyarbak%C4%B1r,_Turkey_-_panoramio_(4).jpg
-  Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by/3.0/
-  Not: Kaynak fotoğrafın konumu Gazi Köşkü çevresidir; Kırklar Dağı uzaktaki peyzajın parçasıdır.
+  Not: UNESCO dosyasındaki görsel kaynak adresinden değiştirilmeden gösterilir. Kaynak şu an HTTP 403 döndürürse sayfa başka bir yere ait fotoğrafı yedek olarak göstermez. Diyarbakır MEB PDF’sindeki Kırklar fotoğrafının yeniden kullanım lisansı belirtilmediği için o görsel siteye kopyalanmadı.
 
 Tarihî anlatı kaynakları:
 - Çimen Kaçmaz · Diyarbakır Türkülerinin İçerik Analizi (2025), Kırklar Dağı efsanesi ve türkü yorumu, s. 108–109 (PDF s. 118–119) — https://tez.yok.gov.tr/UlusalTezMerkezi/TezGoster?key=CtwiQkYvArAb95Ufpfs_vu8JpKbm4Acq5RCRSEd4sW2q3JwTBmLadVuzTie7r5xL#page=118
@@ -945,8 +933,9 @@ Yöntem ve genel bibliyografya:
 - TRT Dinle · Diyarbakır türküleri resmî katalog seçkisi — https://www.trtdinle.com/playlist/bulbulun-kanadi-sari-1855980
 - Project OSRM · Route API documentation — https://project-osrm.org/docs/v26.6.1/http.html
 - OSRM demo server · makul ticari olmayan kullanım, hizmet garantisi yok — https://github.com/Project-OSRM/osrm-backend/wiki/Demo-server
-- NASA GIBS · açık WMTS hizmet erişimi ve MODIS uydu katmanı belgeleri — https://nasa-gibs.github.io/gibs-api-docs/access-basics/
-- NASA GIBS · uydu katmanı çözünürlük tablosu — https://nasa-gibs.github.io/gibs-api-docs/access-advanced-topics/
+- EOxCloudless · Sentinel-2 Cloudless 2024 mozaik bilgisi — https://www.eox.at/2025/03/sentinel-2-cloudless-2024/
+- EOxCloudless · hizmet uçları ve CC BY-NC-SA 4.0 kullanım koşulları — https://cloudless.eox.at/license-non-commercial
+- Diyarbakır MEB · Kırklar Dağı fotoğrafı (yeniden kullanım lisansı belirtilmediği için siteye alınmadı) — https://diyarbakir.meb.gov.tr/meb_iys_dosyalar/2020_02/13115346_lise.pdf#page=96
 - OpenStreetMap · veri lisansı ve atıf koşulları — https://www.openstreetmap.org/copyright
 - OpenStreetMap Foundation · standart raster kutucukları kullanım politikası — https://operations.osmfoundation.org/policies/tiles/
 - YouTube Help · videoları gömme ve oynatıcı koşulları — https://support.google.com/youtube/answer/171780?hl=tr

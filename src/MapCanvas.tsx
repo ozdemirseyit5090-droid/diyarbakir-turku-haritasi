@@ -47,15 +47,15 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap katkıda bulunanları</a> · ODbL',
       updateWhenIdle: true,
     }).addTo(map);
-    const imagery = L.tileLayer('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-06-15/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg', {
-      maxNativeZoom: 9,
+    const imagery = L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg', {
+      maxNativeZoom: 14,
       maxZoom: 19,
-      attribution: 'Imagery: <a href="https://nasa-gibs.github.io/gibs-api-docs/">NASA GIBS / ESDIS</a> · MODIS Terra True Color · 2025-06-15',
+      attribution: '<a href="https://cloudless.eox.at">EOxCloudless</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2024) · <a href="https://cloudless.eox.at/license-non-commercial">CC BY-NC-SA 4.0</a>',
       updateWhenIdle: true,
     });
     L.control.layers({
       'Sokak haritası · OpenStreetMap': tiles,
-      'Uydu · NASA GIBS (bölgesel görünüm)': imagery,
+      'Uydu · Sentinel-2 Cloudless 2024': imagery,
     }, undefined, { position: 'topright', collapsed: true }).addTo(map);
 
     let activeLayer: L.TileLayer = tiles;
@@ -202,10 +202,10 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       <div ref={hostRef} className={`map-canvas ${showSatelliteNote ? 'satellite-active' : ''}`} role="region" aria-label="Diyarbakır haritası. Haritaya alternatif olarak yer listesi de kullanılabilir." />
       <div className={`map-network-badge ${mapStatus === 'fallback' ? 'is-fallback' : ''}`} aria-live="polite">
         <span className="network-dot" />
-        {mapStatus === 'fallback' ? 'Yerel rota verisi görünümü' : mapStatus === 'loading' ? 'Harita hazırlanıyor' : 'Canlı harita · Diyarbakır'}
+        {mapStatus === 'fallback' ? 'Harita altlığı yüklenemedi · duraklar açık' : mapStatus === 'loading' ? 'Harita hazırlanıyor' : 'Canlı harita · Diyarbakır'}
       </div>
-      {showSatelliteNote && <p className="map-layer-note">NASA MODIS True Color arşiv görüntüsü: 15 Haziran 2025; yaklaşık 300 m/piksel. Şehir içi ayrıntı, mülk sınırı veya yol tarifi için kullanılamaz. Görüntü: NASA GIBS / ESDIS.</p>}
-      {mapStatus === 'fallback' && <p className="map-offline-note">Harita altlığı yüklenemedi. Yerel yaya rotası çizgileri, duraklar ve kaynaklar kullanılabilir.</p>}
+      {showSatelliteNote && <p className="map-layer-note">Uydu: Sentinel-2 Cloudless 2024 yıllık bulutsuz mozaik; anlık görüntü değildir. CC BY-NC-SA 4.0 koşulları geçerlidir; atıf harita üzerinde gösterilir. Yol ve rota için sokak haritasına geçin.</p>}
+      {mapStatus === 'fallback' && <p className="map-offline-note">Harita altlığı yüklenemedi. Sokak veya uydu katmanını yeniden seçin; duraklar, yerel rota çizgileri ve kaynaklar kullanılabilir.</p>}
     </div>
   );
 }
