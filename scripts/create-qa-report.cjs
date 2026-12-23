@@ -15,9 +15,9 @@ async function main() {
     '',
     '## Doğrulama sınırları',
     '',
-    '- Haritadaki her durakta kaynaklı en az bir koordinat bağlantısı var; veri modelinde tek koordinat kaynağı tutuluyor. Her koordinat ikinci bağımsız kaynaktan doğrulanmış değildir. Geniş alan ve ilçe pinleri yaklaşık/temsilî olarak açıklanır.',
+    '- Durakların koordinat kaynakları aşağıdaki tabloda listelenir. İki bağlantı bulunması saha ölçümü anlamına gelmez; geniş alan ve ilçe pinleri yaklaşık/temsilî olarak açıklanır.',
     '- YouTube kimliği bulunan kayıtlar için YouTube oEmbed başlık ve yayıncı eşleşmesi kontrol edildi. Bu rapor her kaydın her bölgede ve tarayıcıda çalacağını garanti etmez. Tarayıcı içindeki görsel oynatma kontrolü Mardin Kapı Şen Olur ile yapıldı; diğer kayıtların tamamı bu oturumda tek tek çalınarak dinlenmedi.',
-    '- Kullanıcının sağladığı Dört Ayaklı Minare ve On Gözlü Köprü fotoğraflarında kullanıcı çekim veya yazılı kullanım izni olduğunu beyan etti. Bu izin beyanı bağımsız şekilde incelenmiş bir belge değildir.',
+    '- On Gözlü Köprü’nün ana fotoğrafı Vincent Vega’nın Wikimedia Commons’ta CC BY-SA 4.0 ile yayımladığı 25 Haziran 2021 tarihli görseldir. Galeride ayrıca kullanıcı tarafından sağlanan, kullanım izni beyan edilmiş ikinci görsel vardır; bu beyan bağımsız şekilde incelenmiş bir belge değildir. Dört Ayaklı Minare fotoğrafındaki kullanıcı izin beyanı da bağımsız incelenmemiştir.',
     '- Bağlar için bulunan üç fotoğraf bugünkü ilçe/kent dokusunu gösterir; tarihî üzüm bağlarını gösteren, yeniden kullanım izni doğrulanmış arşiv fotoğrafı bulunamadı.',
     '- Hamravat için fotoğraf değil, kaynaklı ve ölçeksiz özgün şema kullanılır. Kırklar Dağı için görseller konumu peyzaj düzeyinde gösterir; kadrajların tam dağ sınırıyla örtüşmesi haritaya dayalı kesin saha doğrulaması değildir.',
     '- Uydu tabanı NASA GIBS MODIS Terra True Color arşivinden 15 Haziran 2025 tarihli görüntüdür; yaklaşık 300 m/piksel çözünürlüğü nedeniyle sokak düzeyinde ayrıntı vermez.',
@@ -47,7 +47,7 @@ async function main() {
         ...(song.storyVariants ?? []).flatMap((variant) => (variant.sources ?? []).map((source) => sourceText(source, `${song.title} · ${variant.heading}`))),
       ]),
     ].join('<br>') || 'Kaynak yok';
-    const coordinate = `${place.coordinateSource.label}${place.coordinateSource.url ? ` ([bağlantı](${place.coordinateSource.url}))` : ''}`;
+    const coordinate = (place.coordinateSources ?? [place.coordinateSource]).map((source) => `${source.label}${source.url ? ` ([bağlantı](${source.url}))` : ''}`).join('<br>');
     const cell = (value) => String(value).replaceAll('|', '\\|').replaceAll('\n', ' ');
     lines.push(`| ${cell(place.name)} | ${cell(photoText)} | ${cell(related)} | ${cell(storySources)} | ${cell(coordinate)} |`);
   }
@@ -62,7 +62,7 @@ async function main() {
     '- Dört yerel `/kaynak/.../` sayfası HTTP 200 döndürdü.',
     '- Tarayıcıda OSM katmanından NASA GIBS katmanına geçildi; tarihli MODIS görüntüsü ve düşük çözünürlük uyarısı ekranda kontrol edildi.',
     '- Canlı sayfa içindeki YouTube iframe’i Mardin Kapı kaydıyla açıldı; durdurma düğmesi kontrol edildi.',
-    '- OSM yürüyüş ağı kapsamı dışındaki Karacadağ geçişi için uydurma yaya rotası çizilmedi. OSRM otomobil ve kapsam içi yaya rotaları istek/yanıt düzeyinde kontrol edildi; bu, saha erişilebilirliği veya trafik garantisi değildir.',
+    '- OSM yürüyüş ağı kapsamı dışındaki Karacadağ geçişi için uydurma yaya rotası çizilmedi. On Gözlü Köprü içeren Kırklar–On Gözlü–Dicle yaya rotası ve On Gözlü’ye erişim yürüyüş/otomobil istekleri hesaplandı; bu, saha erişilebilirliği veya trafik garantisi değildir.',
     '',
     'Bu rapor, kontrol edilmeyen bir maddeyi tamamlandı olarak işaretlemez.'
   );

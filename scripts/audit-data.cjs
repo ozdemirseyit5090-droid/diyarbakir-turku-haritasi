@@ -6,6 +6,7 @@ const root = path.resolve(__dirname, '..');
 
 async function main() {
   const { places, songs, routes } = await import(pathToFileURL(path.join(root, 'src/data.ts')).href);
+  const { calculateWalkingRoute } = await import(pathToFileURL(path.join(root, 'src/routes.ts')).href);
   const issues = [];
   const placeIds = new Set(places.map((place) => place.id));
   const songIds = new Set(songs.map((song) => song.id));
@@ -62,7 +63,20 @@ async function main() {
     for (const id of route.stops ?? []) if (!placeIds.has(id)) issues.push(`${route.title}: ${id} durağı bulunamadı.`);
   }
 
-  if (!fs.existsSync(path.join(root, 'public/data/walking-network.geojson'))) issues.push('Yerel yaya ağı GeoJSON dosyası yok.');
+  const networkPath = path.join(root, 'public/data/walking-network.geojson');
+  if (!fs.existsSync(networkPath)) issues.push('Yerel yaya ağı GeoJSON dosyası yok.');
+  else {
+    const network = JSON.parse(fs.readFileSync(networkPath, 'utf8'));
+    for (const route of routes.filter((item) => item.recommendedMode === 'walking')) {
+      const stops = route.stops.map((id) => places.find((place) => place.id === id)).filter(Boolean);
+      try {
+        const result = calculateWalkingRoute(network, stops);
+        if (result.coordinates.length < 2 || result.distanceMeters <= 0) issues.push(`${route.title}: yaya rota geometrisi boş/geçersiz.`);
+      } catch (error) {
+        issues.push(`${route.title}: yerel yaya rotası hesaplanamıyor (${error.message}).`);
+      }
+    }
+  }
   const publicText = fs.readFileSync(path.join(root, 'src/data.ts'), 'utf8');
   if (/malabadi/i.test(publicText)) issues.push('Dahil edilen içerikte çıkarılmış Malabadi durağına ait kayıt kaldı.');
 
@@ -75,7 +89,8 @@ async function main() {
   const embedded = songs.filter((song) => song.audioId).length;
   const photoPlaces = places.filter((place) => [place.photo, ...(place.photos ?? [])].some((photo) => photo && photo.mediaType !== 'illustration')).length;
   const illustratedPlaces = places.filter((place) => [place.photo, ...(place.photos ?? [])].some((photo) => photo?.mediaType === 'illustration')).length;
-  process.stdout.write(`İçerik kontrolü temiz: ${songs.length} türkü, ${places.length} durak (${photoPlaces} fotoğraflı, ${illustratedPlaces} çizimli), ${routes.length} rota; ${embedded} gömülü YouTube kaydı.\n`);
+  const checkedWalking = routes.filter((route) => route.recommendedMode === 'walking').length;
+  process.stdout.write(`İçerik kontrolü temiz: ${songs.length} türkü, ${places.length} durak (${photoPlaces} fotoğraflı, ${illustratedPlaces} çizimli), ${routes.length} rota; ${checkedWalking} yerel yaya rotası hesaplandı; ${embedded} YouTube gömme kaydı.\n`);
 }
 
 main().catch((error) => {

@@ -207,7 +207,7 @@ function PlaceDetail({
           )) : <p className="no-evidence">Bu yer için sağlanan kaynaklarda doğrulanmış tekil bir türkü bağı bulunmadı. Yer hikâyesi müzik kaydından ayrı gösteriliyor.</p>}
         </div>
 
-        <div className="coordinate-note"><LocateFixed size={14} /><span>{place.coordinateNote} <a href={mapLink.url} target="_blank" rel="noopener noreferrer">Koordinat kaynağı <ExternalLink size={10} /></a></span></div>
+        <div className="coordinate-note"><LocateFixed size={14} /><span>{place.coordinateNote}<span className="coordinate-sources">Konum kaynakları: {(place.coordinateSources ?? [mapLink]).map((source, index) => <span key={`${source.label}-${index}`}>{index > 0 && ' · '}{source.url ? <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}<ExternalLink size={10} /></a> : source.label}</span>)}</span></span></div>
         <a className="button button-outline button-full directions-link" href={directionsUrl} target="_blank" rel="noopener noreferrer"><MapPinned size={15} /> Telefon harita uygulamasında yol tarifi al</a>
         <QRCodeShare kind="durak" id={place.id} title={place.shortName} />
         <button className="button button-outline button-full" onClick={() => onAddStop(place)}><Plus size={15} /> Rotama durak olarak ekle</button>
@@ -752,9 +752,9 @@ export default function App() {
             <div className="hero-proof"><span className="proof-stamp"><ShieldCheck size={14} /> EĞİTİM · KÜLTÜREL MİRAS · MÜZİK TURİZMİ</span></div>
           </div>
           <div className="hero-visual">
-            <img src={publicAsset('/assets/on-gozlu-user-crop-v2.jpg')} alt="Dicle Nehri üzerindeki On Gözlü Köprü; kullanıcı tarafından sağlanan fotoğraf" />
+            <img src={publicAsset('/assets/on-gozlu-kopru.jpg')} alt="On Gözlü Köprü üzerinde yürüyen ziyaretçiler ve Dicle Nehri; Vincent Vega, CC BY-SA 4.0" />
             <div className="hero-image-shade" />
-            <div className="hero-photo-caption"><strong>On Gözlü Köprü</strong><small>Fotoğraf: kullanıcı tarafından sağlandı · kullanım hakkı beyan edildi</small></div>
+            <div className="hero-photo-caption"><strong>On Gözlü Köprü</strong><small>Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:OnGozluKopruAksam.jpg" target="_blank" rel="noopener noreferrer">Vincent Vega · Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></small></div>
           </div>
           <div className="hero-side-note">TARİHÎ MERKEZDEN DİCLE VADİSİNE <ArrowDown size={13} /></div>
         </section>

@@ -30,6 +30,7 @@ export type Place = {
   district: string;
   coordinates: [number, number];
   coordinateSource: LinkSource;
+  coordinateSources?: LinkSource[];
   coordinateNote: string;
   category: CategoryCode;
   tags: string[];
@@ -79,6 +80,10 @@ export const sources = {
   bridge: {
     label: 'Diyarbakır Kent Portalı · On Gözlü Köprü',
     url: 'https://diyarbakir.org.tr/mekan/on-gozlu-kopru/',
+  },
+  onGozluCoordinates: {
+    label: 'TürkAta · Dicle Köprüsü koordinat kaydı',
+    url: 'https://turkatav.org/ansiklopedi/dicle-koprusu',
   },
   dicle: {
     label: 'UNESCO Dünya Mirası Merkezi · Dicle Vadisi, surlar ve Hevsel peyzajı',
@@ -752,9 +757,13 @@ const allPlaces: Place[] = [
     name: 'On Gözlü Köprü',
     shortName: 'On Gözlü Köprü',
     district: 'Sur · Dicle Nehri',
-    coordinates: [37.88719, 40.22882],
-    coordinateSource: osmCoordinate([37.88719, 40.22882]),
-    coordinateNote: 'Köprünün yaklaşık orta noktasıdır; nehir kıyısı erişimi ve ziyaret koşulları değişebilir.',
+    coordinates: [37.887178, 40.228893],
+    coordinateSource: osmCoordinate([37.887178, 40.228893], { type: 'way', id: 109232995 }),
+    coordinateSources: [
+      osmCoordinate([37.887178, 40.228893], { type: 'way', id: 109232995 }),
+      sources.onGozluCoordinates,
+    ],
+    coordinateNote: 'Harita işareti köprünün yaklaşık orta noktasını gösterir. OpenStreetMap köprü geometrisi ile TürkAta kaydı aynı yaklaşık koordinatı verir; kıyı erişimi ve ziyaret koşulları değişebilir.',
     category: 'BES',
     tags: ['köprü', 'Dicle', 'taş mimari'],
     summary: 'Dicle üzerindeki tarihî taş geçit; nehir, sur ve Hevsel peyzajını birbirine bağlar.',
@@ -768,14 +777,22 @@ const allPlaces: Place[] = [
       body: 'Suzan Suzi rivayetinin yaygın kolunda, çocuk sahibi olamayan varlıklı bir Süryani aile Kırklar Ziyareti’nde adak adar; doğan kız çocuklarına Suzi adı verilir ve aile her yıl onu ziyarete götürür. Suzi büyüdüğünde komşularının oğlu Adil’le birbirine âşık olur. Bir ziyaret sırasında birlikte kaçtıkları, ardından Dicle’de trajik biçimde ayrıldıkları anlatılır. Bazı söyleyişlerde Suzi’nin boğulduğu yer On Gözlü Köprü çevresidir; başka varyantlarda olay Dicle kıyısında geçer. İstanbul Üniversitesi tezinde aktarılan 1947 anlatısında ise Gazi Köşkü’nden Kırklar Dağı’na giden yedi kişilik grup, dönüşte yükselen Dicle sularında On Gözlü Köprü’den nehre düşer.',
       sources: [sources.kirklarThesis, sources.guvenThesis],
     },
-    photo: {
+    photo: photo(
+      '/assets/on-gozlu-kopru.jpg',
+      'On Gözlü Köprü üzerinde yürüyen ziyaretçiler ve Dicle Nehri; akşam görünümü',
+      'Vincent Vega',
+      'CC BY-SA 4.0',
+      'https://commons.wikimedia.org/wiki/File:OnGozluKopruAksam.jpg',
+      'Wikimedia Commons dosya kaydı fotoğrafı 25 Haziran 2021 tarihine ve köprü üzerindeki çekim noktasına bağlıyor.',
+    ),
+    photos: [{
       src: '/assets/on-gozlu-user-crop-v2.jpg',
       alt: 'On Gözlü Köprü’nün Dicle üzerindeki kemerlerini gösteren, kullanıcı tarafından sağlanan fotoğraf',
       author: 'Fotoğrafçı belirtilmedi',
       license: 'Kullanıcı çekim veya yazılı izin beyanı',
       sourceLabel: 'Kullanıcı tarafından sağlandı',
-      note: 'Köprü ve nehre odaklanan kırpma yapıldı; kullanıcı çekim veya yazılı kullanım izni beyan etti.',
-    },
+      note: 'Kullanıcı çekim veya yazılı kullanım izni olduğunu beyan etti; izin belgesi bağımsız olarak incelenmedi.',
+    }],
   },
   {
     id: 'dicle',

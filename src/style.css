@@ -837,6 +837,8 @@ body { background: var(--paper); color: var(--ink); }
 .gallery-next { right: 18px; }
 .gallery-counter { position: absolute; right: 17px; top: 17px; z-index: 2; padding: 7px 10px; border: 1px solid rgba(255, 255, 255, .6); border-radius: 99px; background: rgba(31, 42, 35, .78); color: white; font-size: 12px; font-variant-numeric: tabular-nums; backdrop-filter: blur(6px); }
 .photo-gallery figcaption { display: flex; min-height: 72px; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; }
+.coordinate-sources { display: block; margin-top: 5px; font-size: 11px; line-height: 1.55; }
+.coordinate-sources a { display: inline-flex; align-items: center; gap: 3px; text-underline-offset: 3px; }
 .gallery-credit { display: block; min-width: 0; color: #576258; font-size: 12px; line-height: 1.5; }
 .gallery-credit > strong { color: #34453a; font-weight: 650; }
 .gallery-credit > span { display: inline; }
