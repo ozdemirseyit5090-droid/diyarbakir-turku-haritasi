@@ -933,7 +933,7 @@ Yöntem ve genel bibliyografya:
 - TRT Dinle · Diyarbakır türküleri resmî katalog seçkisi — https://www.trtdinle.com/playlist/bulbulun-kanadi-sari-1855980
 - Project OSRM · Route API documentation — https://project-osrm.org/docs/v26.6.1/http.html
 - OSRM demo server · makul ticari olmayan kullanım, hizmet garantisi yok — https://github.com/Project-OSRM/osrm-backend/wiki/Demo-server
-- EOxCloudless · Sentinel-2 Cloudless 2024 mozaik bilgisi — https://www.eox.at/2025/03/sentinel-2-cloudless-2024/
+- EOxCloudless · Sentinel-2 Cloudless 2025 mozaik bilgisi — https://new.eox.at/2026/06/eoxcloudless-2025/
 - EOxCloudless · hizmet uçları ve CC BY-NC-SA 4.0 kullanım koşulları — https://cloudless.eox.at/license-non-commercial
 - Diyarbakır MEB · Kırklar Dağı fotoğrafı (yeniden kullanım lisansı belirtilmediği için siteye alınmadı) — https://diyarbakir.meb.gov.tr/meb_iys_dosyalar/2020_02/13115346_lise.pdf#page=96
 - OpenStreetMap · veri lisansı ve atıf koşulları — https://www.openstreetmap.org/copyright

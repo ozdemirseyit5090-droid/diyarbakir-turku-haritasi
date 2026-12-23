@@ -28,7 +28,7 @@ npm run preview
 
 ## Harita ve rotalar
 
-Atlas, OpenStreetMap sokak haritası ile EOxCloudless Sentinel-2 2024 yıllık bulutsuz mozaik arasında geçiş sunar. Görüntü anlık uydu yayını değildir. EOxCloudless hizmeti 2018–2025 verileri için CC BY-NC-SA 4.0 koşullarına tabidir; ticari olmayan kullanım ve harita üzerindeki atıf gerekir. Yürüyüş çizgileri yerel OSM yaya ağı kesitinden hesaplanır; kapsam dışındaki yerlere uydurma yol eklenmez. Otomobil rotası OSRM demo hizmetini kullanır; canlı trafik veya saha erişilebilirliği garantisi vermez.
+Atlas, OpenStreetMap sokak haritası ile EOxCloudless Sentinel-2 2025 yıllık bulutsuz mozaik arasında geçiş sunar. Görüntü anlık uydu yayını değildir. EOxCloudless hizmeti 2018–2025 verileri için CC BY-NC-SA 4.0 koşullarına tabidir; ticari olmayan kullanım ve harita üzerindeki atıf gerekir. Yürüyüş çizgileri yerel OSM yaya ağı kesitinden hesaplanır; kapsam dışındaki yerlere uydurma yol eklenmez. Otomobil rotası OSRM demo hizmetini kullanır; canlı trafik veya saha erişilebilirliği garantisi vermez.
 
 ## Kontroller
 

@@ -1468,7 +1468,7 @@ export const methodologySources: LinkSource[] = [
   sources.trtDiyarbakirPlaylist,
   { label: 'Project OSRM · Route API documentation', url: 'https://project-osrm.org/docs/v26.6.1/http.html' },
   { label: 'OSRM demo server · makul ticari olmayan kullanım, hizmet garantisi yok', url: 'https://github.com/Project-OSRM/osrm-backend/wiki/Demo-server' },
-  { label: 'EOxCloudless · Sentinel-2 Cloudless 2024 mozaik bilgisi', url: 'https://www.eox.at/2025/03/sentinel-2-cloudless-2024/' },
+  { label: 'EOxCloudless · Sentinel-2 Cloudless 2025 mozaik bilgisi', url: 'https://new.eox.at/2026/06/eoxcloudless-2025/' },
   { label: 'EOxCloudless · hizmet uçları ve CC BY-NC-SA 4.0 kullanım koşulları', url: 'https://cloudless.eox.at/license-non-commercial' },
   { label: 'Diyarbakır MEB · Kırklar Dağı fotoğrafı (yeniden kullanım lisansı belirtilmediği için siteye alınmadı)', url: 'https://diyarbakir.meb.gov.tr/meb_iys_dosyalar/2020_02/13115346_lise.pdf#page=96' },
   { label: 'OpenStreetMap · veri lisansı ve atıf koşulları', url: 'https://www.openstreetmap.org/copyright' },

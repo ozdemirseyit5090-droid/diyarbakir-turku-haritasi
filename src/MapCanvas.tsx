@@ -47,15 +47,15 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap katkıda bulunanları</a> · ODbL',
       updateWhenIdle: true,
     }).addTo(map);
-    const imagery = L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg', {
+    const imagery = L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg', {
       maxNativeZoom: 14,
       maxZoom: 19,
-      attribution: '<a href="https://cloudless.eox.at">EOxCloudless</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2024) · <a href="https://cloudless.eox.at/license-non-commercial">CC BY-NC-SA 4.0</a>',
+      attribution: '<a href="https://cloudless.eox.at">EOxCloudless</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2025) · <a href="https://cloudless.eox.at/license-non-commercial">CC BY-NC-SA 4.0</a>',
       updateWhenIdle: true,
     });
     L.control.layers({
       'Sokak haritası · OpenStreetMap': tiles,
-      'Uydu · Sentinel-2 Cloudless 2024': imagery,
+      'Uydu · Sentinel-2 Cloudless 2025': imagery,
     }, undefined, { position: 'topright', collapsed: true }).addTo(map);
 
     let activeLayer: L.TileLayer = tiles;
@@ -204,7 +204,7 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
         <span className="network-dot" />
         {mapStatus === 'fallback' ? 'Harita altlığı yüklenemedi · duraklar açık' : mapStatus === 'loading' ? 'Harita hazırlanıyor' : 'Canlı harita · Diyarbakır'}
       </div>
-      {showSatelliteNote && <p className="map-layer-note">Uydu: Sentinel-2 Cloudless 2024 yıllık bulutsuz mozaik; anlık görüntü değildir. CC BY-NC-SA 4.0 koşulları geçerlidir; atıf harita üzerinde gösterilir. Yol ve rota için sokak haritasına geçin.</p>}
+      {showSatelliteNote && <p className="map-layer-note">Uydu: Sentinel-2 Cloudless 2025 yıllık bulutsuz mozaik; anlık görüntü değildir. CC BY-NC-SA 4.0 koşulları geçerlidir; atıf harita üzerinde gösterilir. Yol ve rota için sokak haritasına geçin.</p>}
       {mapStatus === 'fallback' && <p className="map-offline-note">Harita altlığı yüklenemedi. Sokak veya uydu katmanını yeniden seçin; duraklar, yerel rota çizgileri ve kaynaklar kullanılabilir.</p>}
     </div>
   );
