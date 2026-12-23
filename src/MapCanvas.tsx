@@ -47,10 +47,10 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap katkıda bulunanları</a> · ODbL',
       updateWhenIdle: true,
     }).addTo(map);
-    const imagery = L.tileLayer('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg', {
+    const imagery = L.tileLayer('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2025-06-15/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg', {
       maxNativeZoom: 9,
       maxZoom: 19,
-      attribution: 'Imagery: <a href="https://nasa-gibs.github.io/gibs-api-docs/">NASA GIBS / ESDIS</a> · MODIS Terra True Color',
+      attribution: 'Imagery: <a href="https://nasa-gibs.github.io/gibs-api-docs/">NASA GIBS / ESDIS</a> · MODIS Terra True Color · 2025-06-15',
       updateWhenIdle: true,
     });
     L.control.layers({
@@ -204,7 +204,7 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
         <span className="network-dot" />
         {mapStatus === 'fallback' ? 'Yerel rota verisi görünümü' : mapStatus === 'loading' ? 'Harita hazırlanıyor' : 'Canlı harita · Diyarbakır'}
       </div>
-      {showSatelliteNote && <p className="map-layer-note">NASA MODIS görüntüsü yaklaşık 300 m/piksel düzeyindedir; şehir içi ayrıntı, mülk sınırı veya yol tarifi için kullanılamaz. Görüntü: NASA GIBS / ESDIS.</p>}
+      {showSatelliteNote && <p className="map-layer-note">NASA MODIS True Color arşiv görüntüsü: 15 Haziran 2025; yaklaşık 300 m/piksel. Şehir içi ayrıntı, mülk sınırı veya yol tarifi için kullanılamaz. Görüntü: NASA GIBS / ESDIS.</p>}
       {mapStatus === 'fallback' && <p className="map-offline-note">Harita altlığı yüklenemedi. Yerel yaya rotası çizgileri, duraklar ve kaynaklar kullanılabilir.</p>}
     </div>
   );

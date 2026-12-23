@@ -35,7 +35,7 @@ npm run report:qa
 
 ## Harita ve rotalar
 
-Atlas, OpenStreetMap sokak haritası ile NASA GIBS üzerindeki MODIS Terra True Color uydu görünümü arasında geçiş sunar. Bu NASA katmanı yaklaşık 300 m/piksel çözünürlüktedir; şehir içi ayrıntı veya yol tarifi için uygun değildir. Harita üzerinde NASA GIBS / ESDIS atfı ve katman seçilince çözünürlük uyarısı görünür. Durak araması ve kültürel, beşerî, doğal sınıf filtreleri birlikte çalışır. Seçilen duraklar rota görünümünde mavi işaretlenir.
+Atlas, OpenStreetMap sokak haritası ile NASA GIBS üzerindeki 15 Haziran 2025 tarihli MODIS Terra True Color arşiv görüntüsü arasında geçiş sunar. Bu NASA katmanı yaklaşık 300 m/piksel çözünürlüktedir; şehir içi ayrıntı veya yol tarifi için uygun değildir. Harita üzerinde NASA GIBS / ESDIS atfı ve katman seçilince çözünürlük/tarih bilgisi görünür. Durak araması ve kültürel, beşerî, doğal sınıf filtreleri birlikte çalışır. Seçilen duraklar rota görünümünde mavi işaretlenir.
 
 Yürüyüş rotaları `public/data/walking-network.geojson` içindeki OSM yaya ağı üzerinde yerelde hesaplanır. Bu veri Sur merkezi ile Dicle kıyısındaki belirli koridorları kapsar; il genelini kapsamaz. Veri dışında kalan noktalar için düz çizgiyle yanlış yaya rotası üretilmez. Otomobil rotası, kullanıcı rota istediğinde OSRM demo hizmetinden alınır; paylaşımlı hizmettir, makul ticari olmayan kullanıma yöneliktir ve çalışma süresi/yanıt garantisi vermez. Harita ve yol ağı üzerinde olmayan kısımlar için patika uydurulmaz.
 

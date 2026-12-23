@@ -1,6 +1,6 @@
 # Diyarbakır’ın Türkü Haritası · Kontrol raporu
 
-Güncelleme: 2026-12-22 · Kaynak kayıtları src/data.ts üzerinden üretildi.
+Güncelleme: 2026-12-23 · Kaynak kayıtları src/data.ts üzerinden üretildi.
 
 Kapsam: 13 durak, 16 türkü, 3 rota.
 
@@ -11,6 +11,7 @@ Kapsam: 13 durak, 16 türkü, 3 rota.
 - Kullanıcının sağladığı Dört Ayaklı Minare ve On Gözlü Köprü fotoğraflarında kullanıcı çekim veya yazılı kullanım izni olduğunu beyan etti. Bu izin beyanı bağımsız şekilde incelenmiş bir belge değildir.
 - Bağlar için bulunan üç fotoğraf bugünkü ilçe/kent dokusunu gösterir; tarihî üzüm bağlarını gösteren, yeniden kullanım izni doğrulanmış arşiv fotoğrafı bulunamadı.
 - Hamravat için fotoğraf değil, kaynaklı ve ölçeksiz özgün şema kullanılır. Kırklar Dağı için görseller konumu peyzaj düzeyinde gösterir; kadrajların tam dağ sınırıyla örtüşmesi haritaya dayalı kesin saha doğrulaması değildir.
+- Uydu tabanı NASA GIBS MODIS Terra True Color arşivinden 15 Haziran 2025 tarihli görüntüdür; yaklaşık 300 m/piksel çözünürlüğü nedeniyle sokak düzeyinde ayrıntı vermez.
 - GitHub deposu, özel domain veya HTTPS yayın adresi bağlı değil. Bu nedenle canlı QR kodlar ve herkese açık doğrudan bağlantılar henüz üretilemez.
 
 ## Durak bazında kayıt
@@ -37,6 +38,7 @@ Kapsam: 13 durak, 16 türkü, 3 rota.
 - `npm run build`: TypeScript ve üretim derlemesi başarıyla tamamlandı.
 - GitHub Pages depo alt dizini için üretim derlemesi ve kaynak sayfaları kontrol edildi.
 - Dört yerel `/kaynak/.../` sayfası HTTP 200 döndürdü.
+- Tarayıcıda OSM katmanından NASA GIBS katmanına geçildi; tarihli MODIS görüntüsü ve düşük çözünürlük uyarısı ekranda kontrol edildi.
 - Canlı sayfa içindeki YouTube iframe’i Mardin Kapı kaydıyla açıldı; durdurma düğmesi kontrol edildi.
 - OSM yürüyüş ağı kapsamı dışındaki Karacadağ geçişi için uydurma yaya rotası çizilmedi. OSRM otomobil ve kapsam içi yaya rotaları istek/yanıt düzeyinde kontrol edildi; bu, saha erişilebilirliği veya trafik garantisi değildir.
 
