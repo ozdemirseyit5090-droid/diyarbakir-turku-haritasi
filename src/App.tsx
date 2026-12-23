@@ -131,10 +131,18 @@ function PhotoGallery({ title, photos, song = false }: { title: string; photos: 
   const current = gallery[safeIndex];
   if (!current) return null;
   const move = (delta: number) => { setActiveIndex((index) => (index + delta + gallery.length) % gallery.length); setImageFailed(false); };
+  const handleImageError = () => {
+    if (safeIndex < gallery.length - 1) {
+      setActiveIndex(safeIndex + 1);
+      setImageFailed(false);
+      return;
+    }
+    setImageFailed(true);
+  };
   return (
     <figure className={`detail-photo photo-gallery ${song ? 'song-photo' : ''}`} aria-label={`${title} fotoğraf galerisi`}>
       <div className="gallery-image-wrap">
-        {imageFailed ? <div className="gallery-image-fallback" role="img" aria-label={`${title} fotoğrafı yüklenemedi`}><ImageOff size={30} /><strong>Fotoğraf şu an yüklenemedi</strong><span>Kaynak ve lisans künyesi aşağıda duruyor.</span></div> : <img src={current.src.startsWith('http') ? current.src : publicAsset(current.src)} alt={current.alt} onError={() => setImageFailed(true)} />}
+        {imageFailed ? <div className="gallery-image-fallback" role="img" aria-label={`${title} fotoğrafı yüklenemedi`}><ImageOff size={30} /><strong>Fotoğraf şu an yüklenemedi</strong><span>Kaynak ve lisans künyesi aşağıda duruyor.</span></div> : <img src={current.src.startsWith('http') ? current.src : publicAsset(current.src)} alt={current.alt} onError={handleImageError} />}
         {gallery.length > 1 && <>
           <button className="gallery-arrow gallery-previous" onClick={() => move(-1)} aria-label={`${title}: önceki fotoğraf`}><SkipBack size={17} /></button>
           <button className="gallery-arrow gallery-next" onClick={() => move(1)} aria-label={`${title}: sonraki fotoğraf`}><SkipForward size={17} /></button>

@@ -89,22 +89,6 @@ export const sources = {
     label: 'UNESCO Dünya Mirası Merkezi · Dicle Vadisi, surlar ve Hevsel peyzajı',
     url: 'https://whc.unesco.org/en/list/1488/',
   },
-  hamravatDiski: {
-    label: 'DİSKİ · Diyarbakır’da suyun tarihçesi ve Hamravat su hattı',
-    url: 'https://diski.gov.tr/wp-content/uploads/2016-Yili-Faaliyet-Raporu.pdf#page=38',
-  },
-  hamravatHistory: {
-    label: 'Canan Koç ve D. Türkan Kejanlı · Geçmişten günümüze Diyarbakır’da su yapılarının gelişimi · DÜMF Mühendislik Dergisi, 9(2), 2018, s. 986–987',
-    url: 'https://dergipark.org.tr/tr/download/article-file/532634#page=6',
-  },
-  hamravatStudy: {
-    label: 'Dicle Üniversitesi Açık Erişim · Diyarbakır’ın kuruluşunda su ve Hamravat kaynakları',
-    url: 'https://acikerisim.dicle.edu.tr/items/81c3b69a-4e51-4f43-bdb5-afca0eb82941/full',
-  },
-  hamravatSong: {
-    label: 'Türkülerim.com · Suyumuz Hamravattır, Diyarbakır yöresi repertuvar kaydı',
-    url: 'https://turkulerim.com/turkuler/suyumuz-hamravattir-8173.html',
-  },
   haramsuSong: {
     label: 'Repertükül · Haram Sudan Atladım, TRT repertuvar no. 2225 · Diyarbakır · kaynak kişi Cemil Değer',
     url: 'https://www.repertukul.com/HARAM-SUDAN-ATLADIM-2225',
@@ -117,45 +101,9 @@ export const sources = {
     label: 'Nuran Elmacı ve Ahmet Taşgın · “Haram Sudan Atladım; Diyarbakır’da Haram Su ile İlgili İnançlar”, Acta Turcica, II/2, 2010, s. 35–40',
     url: 'https://actaturcica.wordpress.com/wp-content/uploads/2020/01/ii_2_4.pdf#page=1',
   },
-  baglarDistrict: {
-    label: 'Diyarbakır Kent ve Tanıtım Portalı · Bağlar İlçesi',
-    url: 'https://diyarbakir.org.tr/mekan/baglar-ilcesi/',
-  },
-  baglarPlan: {
-    label: 'Bağlar İlçe Millî Eğitim Müdürlüğü · Bağlar 2024–2028 stratejik planı · ilçe coğrafyası ve sınırları, s. 16',
-    url: 'https://baglar.meb.gov.tr/meb_iys_dosyalar/2024_09/27134122_20242028stratejikplan.pdf#page=16',
-  },
-  baglarHistoricHomes: {
-    label: 'Mehmet Emin Yakut · Şehir Coğrafyası Açısından Diyarbakır · Marmara Üniversitesi doktora tezi, 2020 · bağ evleri s. 320–321',
-    url: 'https://katalog.marmara.edu.tr/veriler/yordambt/cokluortam/1B/5e4bebff6d29f.pdf#page=345',
-  },
-  baglarVineyards: {
-    label: 'Sabri Mengirkaon · 19. Yüzyılda Diyarbekir’de Kıtlık · Mardin Artuklu Üniversitesi doktora tezi, 2021 · s. 72',
-    url: 'https://gcris.artuklu.edu.tr/bitstreams/422c2bfa-34c9-49b8-8334-d109fa420410/download#page=85',
-  },
-  baglarInventory: {
-    label: 'Ahmet Sümbül · Diyarbakır kültür envanteri yazı dizisi: Bağlar’daki tarihî bağ evleri',
-    url: 'https://www.guneydoguekspres.com/tarihten-gunumuze-kultur-envanterimiz-23',
-  },
-  baglarUniversity: {
-    label: 'Dicle Üniversitesi · Bağ Köşkü restorasyonu ve yerleşkedeki tarihî yapı',
-    url: 'https://www.dicle.edu.tr/haberler/_dicle-universitesi-kampusunde-bulunan-bag-kosku-restorasyonunda-sona-gelindi-1020',
-  },
   makaramFolklore: {
     label: 'Repertükül · Makaram Sarı Bağlar, TRT repertuvar no. 1179; 1999 sözlü derleme, Vedat Güldoğan aktarımı',
     url: 'https://www.repertukul.com/MAKARAM-SARI-BAGLAR-1179',
-  },
-  baglarPhoto: {
-    label: 'Wikimedia Commons · BAĞLAR – panoramio.jpg · Necim · CC BY-SA 3.0',
-    url: 'https://commons.wikimedia.org/wiki/File:BA%C4%9ELAR_-_panoramio.jpg',
-  },
-  baglarStreetPhoto: {
-    label: 'Wikimedia Commons · SENTO CADDESİ – panoramio.jpg · Necim · CC BY-SA 3.0',
-    url: 'https://commons.wikimedia.org/wiki/File:SENTO_CADDES%C4%B0_-_panoramio.jpg',
-  },
-  baglarParkPhoto: {
-    label: 'Wikimedia Commons · Göletli Park, Diyarbakır · Cemallamec · CC BY-SA 4.0',
-    url: 'https://commons.wikimedia.org/wiki/File:Goletli_Park,_Diyarbakir.jpg',
   },
   yemenThesis: {
     label: 'Çiğdem Erdoğan · Osmanlı Son Döneminde Yemen İsyanlarının Türkü Metinleri Üzerine Etkileri, Ankara Yıldırım Beyazıt Üniversitesi yüksek lisans tezi, 2016 · s. 93–94 · Tez no. 471878',
@@ -248,18 +196,6 @@ export const sources = {
   suleymanMosque: {
     label: 'Kültür Portalı · Hazreti Süleyman Camii',
     url: 'https://www.kulturportali.gov.tr/turkiye/diyarbakir/gezilecekyer/hazret-suleyman-cam',
-  },
-  fourFootMinaret: {
-    label: 'Kültür Portalı · Şeyh Mutahhar Camii (Dört Ayaklı Minare)',
-    url: 'https://kulturportali.gov.tr/turkiye/diyarbakir/gezilecekyer/seyh-mutahhar-cam-dort-ayakli-mnare',
-  },
-  fourFootSong: {
-    label: 'Serap Tanyıldız · Diyarbakır Folklor Metinlerindeki İnanç Unsurları · Dicle Üniversitesi Sosyal Bilimler Enstitüsü Dergisi, 32, 2023, s. 628 · Şeyh Matar türküsü ve Beysanoğlu derlemesi s. 122',
-    url: 'https://dergipark.org.tr/tr/download/article-file/2772374#page=17',
-  },
-  diyarbekirBaglarSong: {
-    label: 'Diyarbekir ile Bağlar Arası (Çavuş Türküsü) · Şevket Beysanoğlu, Diyarbakır Folkloru 1. Kitap, 1943, s. 122; kaynak kişi Kebapçı Cemil Şallı · eser kaydı',
-    url: 'https://edebiyatvesanatakademisi.com/post/diyarbekir-ile-baglar-arasi/129381',
   },
   hasanPasa: {
     label: 'Kültür Portalı · Hasan Paşa Hanı',
@@ -384,6 +320,10 @@ export const sources = {
   newGateSlopeMusic: {
     label: 'TRT Dinle · Muzaffer Ertürk, Yeni Kapının Yokuşu (resmî katalog)',
     url: 'https://www.trtdinle.com/playlist/bulbulun-kanadi-sari-1855980?id=1610249',
+  },
+  newGateSlopeVideo: {
+    label: 'Celal Güzelses · “Yenide Kapının Yokuşu” icrası · YouTube yayın kaydı',
+    url: 'https://www.youtube.com/watch?v=SQvkDyzro2w',
   },
   benuseneMusic: {
     label: 'Bedri Ayseli · Benusen’e Gideyim · YouTube Music sanatçı kataloğu',
@@ -870,15 +810,17 @@ const allPlaces: Place[] = [
       sources: [sources.kirklarLegendAnalysis, sources.kirklarFolkloreStudy, sources.kirklarThesis, sources.guvenThesis],
     },
     photo: {
-      src: '/assets/kirklar-dagi-cizim.svg',
-      alt: 'Kırklar Dağı ve Dicle Vadisi için ölçekli olmayan şematik atlas çizimi',
-      author: 'DİTÜRKAT · özgün şema',
-      license: 'CC BY 4.0',
-      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-      sourceLabel: 'Proje çizimi',
-      note: 'Bu bir fotoğraf değildir. Kırklar Dağı’nın doğrulanmış, yeniden kullanımına izin verilen fotoğrafı bulunamadığı için yanlış yer fotoğrafı kullanılmadı.',
-      mediaType: 'illustration',
+      src: 'https://whc.unesco.org/document/136336',
+      alt: 'UNESCO adaylık dosyasında “Hevsel Gardens and Kırklar Hill” başlığıyla yayımlanan Kırklar Dağı ve Hevsel peyzajı fotoğrafı',
+      author: 'Zeynep Sıla Akıncı · © Diyarbakır Büyükşehir Belediyesi, Alan Yönetim Birimi',
+      license: 'Atıf gerekli · Türev eser yok',
+      sourceUrl: 'https://whc.unesco.org/en/documents/136336/',
+      note: 'UNESCO dosyasında kullanım koşulu atıf ve türev eser yasağı olarak belirtilir; görsel kaynak URL’sinden değiştirilmeden gösterilir. Kaynak yanıt vermezse galerideki Commons fotoğraflarına geçilir.',
     },
+    photos: [
+      photo('/assets/kirklar-dagi-02.jpg', 'Gazi Köşkü yönünden Hevsel bahçeleri ve Kırklar Dağı doğrultusundaki vadi', 'Ramazan B.', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Dicle,_21200_Sur-Diyarbak%C4%B1r,_Turkey_-_panoramio_(2).jpg', 'Geniş peyzaj görünümü; dağın yakın planı değildir.'),
+      photo('/assets/kirklar-dagi-03.jpg', 'Dicle vadisinin Kırklar Dağı yönünden başka bir geniş görünümü', 'Ramazan B.', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Dicle,_21200_Sur-Diyarbak%C4%B1r,_Turkey_-_panoramio_(4).jpg', 'Kaynak fotoğrafın konumu Gazi Köşkü çevresidir; Kırklar Dağı uzaktaki peyzajın parçasıdır.'),
+    ],
   },
   {
     id: 'ic-kale', name: 'İçkale · Amida Höyük', shortName: 'İçkale', district: 'Sur · İçkale',
@@ -906,35 +848,6 @@ const allPlaces: Place[] = [
       sources: [sources.suleymanMosque, sources.innerCitadel],
     },
     photo: photo('/assets/hz-suleyman.jpg', 'Diyarbakır İçkale’deki Hazreti Süleyman Camii', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Hazreti_S%C3%BCleyman_Mosque_2703.jpg'),
-  },
-  {
-    id: 'dort-ayakli', name: 'Şeyh Mutahhar Camii · Dört Ayaklı Minare', shortName: 'Dört Ayaklı Minare', district: 'Sur · Savaş Mahallesi',
-    coordinates: [37.9106967, 40.2377818], coordinateSource: osmCoordinate([37.9106967, 40.2377818], { type: 'node', id: 3350765397 }),
-    coordinateNote: 'OpenStreetMap anıt işareti. Minare cami avlusundadır; harita noktası yaklaşma koordinatıdır.',
-    category: 'KUL', tags: ['Akkoyunlu', 'cami', 'taş mimari'],
-    summary: 'Dört sütun üzerinde yükselen minaresiyle Suriçi’nin ayırt edici taş yapılarından biri.',
-    story: {
-      heading: 'Dört sütun üzerinde yükselen minare',
-      body: 'Şeyh Mutahhar Camii, Akkoyunlu hükümdarı Kasım Bey’in emriyle 1500’de yaptırılmıştır. Yapının en tanınan unsuru, dört ayrı taş sütun üzerinde yükselen kare gövdeli minaresidir; halk arasında “Dört Ayaklı Minare” adı bu biçimden gelir. Minare ile caminin cephelerinde siyah bazalt ve açık renkli taşın birlikte kullanımı, Suriçi’ndeki taş işçiliğinin güçlü örneklerinden birini oluşturur.\n\nYapının adı ve tarihi, kitabeye dayalı envanter bilgileriyle aktarılır. Minarenin dört sütununu dört mezhebe bağlayan yorumlar ve altından geçme dilekleri bugün halk arasında anlatılsa da bunlar inşa kitabesinin verdiği tarihî bilgi değildir. “Diyarbekir ile Bağlar Arası” (Çavuş Türküsü) derlemesindeki “Şekh Matar’dan bir mum aldım” dizesi, Serap Tanyıldız’ın akademik incelemesinde Dört Ayaklı Minare olarak bilinen Şeyh Mutahhar Camii veya mahallesiyle eşleştirilir.',
-      sources: [sources.fourFootMinaret, sources.fourFootSong, sources.diyarbekirBaglarSong],
-    },
-    photo: {
-      src: '/assets/dort-ayakli-kullanici.jpg',
-      alt: 'Diyarbakır Şeyh Mutahhar Camii avlusundaki Dört Ayaklı Minare, kullanıcı tarafından sağlanan fotoğraf',
-      author: 'Fotoğrafçı belirtilmedi',
-      license: 'Kullanıcı çekim veya yazılı izin beyanı',
-      sourceLabel: 'Kullanıcı tarafından sağlandı',
-      note: 'Kullanıcı çekim veya yazılı kullanım izni beyan etti; fotoğrafçı adı belirtilmedi.',
-    },
-    photos: [
-      photo('/assets/dort-ayakli-02.jpg', 'Dört Ayaklı Minare’nin sokak seviyesinden görünümü', 'H.H. ALMAS', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:D%C3%B6rt_Ayakl%C4%B1_Minare.jpg'),
-      photo('/assets/dort-ayakli-03.jpg', 'Şeyh Mutahhar Camii ile Dört Ayaklı Minare’nin birlikte görünümü', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Sheikh_Matar_Mosque_2811.jpg'),
-    ],
-    folkStory: {
-      heading: 'Dört sütun ve dilek anlatısı',
-      body: 'Minarenin dört sütununun dört İslam mezhebini simgelediği ve sütunların arasından belirli sayıda geçmenin dilekleri kabul ettireceği günümüzde halk arasında anlatılır. Yerel bir yazıda bu inanışın son yıllarda sosyal medya ve ziyaretçi ritüelleriyle yaygınlaştığı, dört mezhep yorumunun tarihî kaynaklarla doğrulanmadığı özellikle belirtilir. Bu nedenle yapının tarihini anlatan kitabe bilgisi ile güncel halk inanışını birbirinden ayırıyoruz.',
-      sources: [{ label: 'Amida Haber · Dört Ayaklı Minare çevresindeki güncel halk inanışı ve tarihî kanıt ayrımı', url: 'https://amidahaber.com/yazarlar/enver-yilmaz/taslarin-hafizasi-insanlarin-inanci-1376' }, sources.fourFootMinaret],
-    },
   },
   {
     id: 'hasan-pasa-hani', name: 'Hasan Paşa Hanı', shortName: 'Hasan Paşa Hanı', district: 'Sur · Dabanoğlu Mahallesi',
@@ -1044,55 +957,6 @@ const allPlaces: Place[] = [
     ],
   },
   {
-    id: 'hamravat',
-    name: 'Hamravat Su Yolu · Gözeli kaynak bölgesi',
-    shortName: 'Hamravat',
-    district: 'Kayapınar · Serapgüzeli / Gözeli',
-    coordinates: [37.9057878, 40.0816011],
-    coordinateSource: osmCoordinate([37.9057878, 40.0816011], { type: 'node', id: 9897556599 }),
-    coordinateNote: 'OpenStreetMap’teki Serapgüzeli yerleşim noktasıdır; tarihî su kaynağının kesin çıkışını veya güzergâhını göstermez.',
-    category: 'BES',
-    tags: ['tarihî su yolu', 'Gözeli', 'Hamravat', 'su kültürü'],
-    summary: 'Diyarbakır’a su taşıyan tarihî Hamravat sisteminin kaynak çevresi.',
-    story: {
-      heading: 'Gözeli’den şehre taşınan tarihî su',
-      body: 'DİSKİ’nin kurumsal tarihçesi Hamravat suyunun kaynağını, Diyarbakır’dan yaklaşık 14 kilometre uzaktaki Serapgüzeli ve Gözeli çevresinde gösterir. Tarihî su, kapalı kanallar ve kemerlerle şehre taşınarak sur içindeki çeşme, cami, hamam ve evlerin kullanımına ulaştırılmıştır. Koç ve Kejanlı’nın akademik incelemesi, 1867’de Diyarbakır’ı gezen R. J. Garden’ın aktardığı su kemeri tarifini ve şehre yaklaşan bölümdeki 27 taş ayağı kaydeder; aynı çalışma, 1930’da dağıtımın demir borularla yapılmaya başladığını bildirir. DİSKİ’nin kurumsal tarihçesi hattın yapımını 1535 yılına tarihler. Harita işareti Gözeli kaynak çevresini gösterir.',
-      sources: [sources.hamravatDiski, sources.hamravatStudy, sources.hamravatHistory],
-    },
-    photo: {
-      src: '/assets/hamravat-schematic.svg',
-      alt: 'Gözeli kaynak bölgesinden Diyarbakır’a uzanan Hamravat su yolunu şematik olarak anlatan özgün çizim',
-      author: 'DİTÜRKAT · özgün şema',
-      license: 'CC BY 4.0',
-      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-      sourceUrl: 'https://diski.gov.tr/wp-content/uploads/2016-Yili-Faaliyet-Raporu.pdf#page=38',
-      note: 'Şematik çizimdir; tarihî su kemerlerinin fotoğrafı veya kesin güzergâh haritası değildir.',
-      mediaType: 'illustration',
-    },
-  },
-  {
-    id: 'baglar',
-    name: 'Bağlar İlçesi · eski bağ kültürü',
-    shortName: 'Bağlar',
-    district: 'Bağlar · Diyarbakır',
-    coordinates: [37.92279, 40.19564],
-    coordinateSource: osmCoordinate([37.92279, 40.19564], { type: 'relation', id: 1665230 }),
-    coordinateNote: 'Harita işareti Bağlar ilçesinin merkezini gösterir.',
-    category: 'BES',
-    tags: ['ilçe', 'bağ kültürü', 'kentleşme', 'üzüm bağları'],
-    summary: 'Adını tarihî üzüm bağlarından alan, Diyarbakır’ın güneybatısındaki ilçe ve kent belleği alanı.',
-    story: {
-      heading: 'Bağlardan kent ilçesine',
-      body: 'Diyarbakır’ın batısındaki, bugün Bağlar ilçesinin bulunduğu alan 19. yüzyılda üzüm bağları ve bağ evleriyle tanınıyordu. Mardin Artuklu Üniversitesi tarih doktora tezi, bağcılığın Diyarbekir tarımındaki önemini ve bugünkü Bağlar bölgesindeki büyük bağları kaydeder. Mehmet Emin Yakut’un şehir coğrafyası çalışması ise eski bağ evlerinin yazın bağ tarımını yürütmek ve dinlenmek için kullanıldığını; evlerin 5 Nisan, Ali Pınar ve Kaynartepe çevresinde bulunduğunu, 1960’lardan sonra yoğun göçle bağların yapılaşmaya açıldığını aktarır. Çalışmada altı bağ evi örneği ve bir yapının Dicle Üniversitesi yerleşkesine taşınması da belirtilir. Günümüzdeki ilçe, bu tarımsal ve sayfiye peyzajının zaman içinde kent dokusuna dönüşmesiyle gelişmiştir.',
-      sources: [sources.baglarVineyards, sources.baglarHistoricHomes, sources.baglarInventory, sources.baglarUniversity, sources.baglarDistrict],
-    },
-    photo: photo('/assets/baglar-panoramio.jpg', 'Bağlar ilçesinden geniş kent görünümü', 'Necim', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:BA%C4%9ELAR_-_panoramio.jpg', 'Bağlar ilçesinin günümüz kent görünümüdür.'),
-    photos: [
-      photo('/assets/baglar-sento.jpg', 'Bağlar ilçesindeki Sento Caddesi, 2016', 'Necim', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:SENTO_CADDES%C4%B0_-_panoramio.jpg', 'Bağlar’ın günümüz kent dokusundan görünüm.'),
-      photo('/assets/baglar-goletli.jpg', 'Bağlar ilçesindeki Göletli Park ve gölet', 'Cemallamec', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Goletli_Park,_Diyarbakir.jpg', 'Bağlar ilçesindeki güncel yeşil alan.'),
-    ],
-  },
-  {
     id: 'cahit-sitki-muzesi', name: 'Cahit Sıtkı Tarancı Müzesi', shortName: 'Tarancı Müzesi', district: 'Sur · Cami Nebi',
     coordinates: [37.9132281, 40.2356595], coordinateSource: osmCoordinate([37.9132281, 40.2356595], { type: 'node', id: 8250864317 }),
     coordinateNote: 'OpenStreetMap’te adlandırılmış müze noktası; tarihi adres ve envanter kaynağıyla birlikte kontrol edilmiştir.',
@@ -1192,38 +1056,6 @@ const allSongs: Song[] = [
       { placeId: 'karacadag', status: 'sözlü anlatı bağı', confidence: 'yüksek', evidence: 'Repertükül no. 2194 için aktarılan derleme anlatısı avcı grubunun Karacadağ’a gittiğini açıkça söyler; bu, türkü hikâyesidir.' },
     ],
     sources: [sources.geyikAvinaRecord, sources.contentAnalysisThesis, sources.geyikAvinaMusic, sources.erdag],
-  },
-  {
-    id: 'mardin-kapisinda-kelek',
-    title: 'Mardin Kapısında Kelek Bağlanmış',
-    repertory: 'Diyarbakır varyantı · Çiğdem Erdoğan’ın Yemen türküleri incelemesi, 2016 · s. 93–94',
-    performer: 'Hayri Yoldaş · derleyen; Hüsnü İpekçi · kaynak kişi',
-    recording: 'Repertuvar varyantı · Yemen Türküsü',
-    audioUrl: sources.yemenThesis.url!,
-    storyHeading: 'Mardin Kapısı’ndan Yemen yoluna bağlanan ağıt',
-    story: 'Çiğdem Erdoğan’ın Yemen türküleri üzerine çalışması, “Mardin Kapısında Kelek Bağlanmış” eserini Diyarbakır yöresine ait Yemen Türküsü varyantı olarak kaydeder. Tez künyesinde Hayri Yoldaş derleyen, Hüsnü İpekçi kaynak kişi olarak yer alır. Türkünün sözlerinde Mardin Kapısı ile Yemen’e giden askerler yan yana anılır; geride kalan anaların, babaların ve genç kadınların ayrılık acısı dile gelir. “Ano Yemen’dir, gülü çimendir” nakaratı, Diyarbakır kapısından başlayan kent anlatısını Yemen’e uzanan gurbet ve askerlik belleğine bağlar.',
-    storySources: [sources.yemenThesis],
-    storyVariants: [],
-    placeLinks: [
-      { placeId: 'mardin-kapi', status: 'başlıkta açıkça geçiyor', confidence: 'yüksek', evidence: 'Mardin Kapısı adı Yemen’e gidişi ve askerlerin vedasını anlatan varyantın başlığında yer alır.' },
-    ],
-    sources: [sources.yemenThesis],
-  },
-  {
-    id: 'suyumuz-hamravattir',
-    title: 'Suyumuz Hamravattır',
-    repertory: 'Diyarbakır yöresi · Şamil Yeşilyurt’un türkü incelemesi ve repertuvar kaydı',
-    performer: 'Şevket Beysanoğlu · kaynak kişi',
-    recording: 'Diyarbakır yöresi repertuvar kaydı',
-    audioUrl: sources.hamravatSong.url!,
-    storyHeading: 'Hamravat adı ve şehir belleği',
-    story: 'Diyarbakır yöresi repertuvar kaydı, Hamravat adını taşıyan bu türküyü şehirdeki başka yer adlarıyla birlikte kaydeder. Eserin başlığı tarihî Hamravat suyuyla açık bir ad bağı kurar; ancak kaynaklar türkünün belirli bir olayını, kişisini veya tarihî bir su yolu güzergâhında yaşandığını doğrulamaz. DİSKİ’nin kurumsal tarihçesi Hamravat suyunun Gözeli ve Serapgüzeli çevresinden Diyarbakır’a taşınmasını anlatır. Bu nedenle türkü anlatısı burada bir sevda metninin yer adlarıyla kurduğu şehir sahnesi olarak okunur; tarihî su yolunun kanıtı gibi sunulmaz.',
-    storySources: [sources.hamravatSong, sources.hamravatDiski],
-    storyVariants: [],
-    placeLinks: [
-      { placeId: 'hamravat', status: 'türkü varyantında geçiyor', confidence: 'yüksek', evidence: 'Hamravat adı türkü başlığında yer alır; DİSKİ’nin su tarihi kaydı tarihî kaynağı Gözeli/Serapgüzeli çevresine yerleştirir. Bu, olay yeri veya eski hattın güzergâhını kanıtlamaz.' },
-    ],
-    sources: [sources.hamravatSong, sources.hamravatDiski],
   },
   {
     id: 'haram-sudan-atladim',
@@ -1376,21 +1208,23 @@ const allSongs: Song[] = [
   {
     id: 'yeni-kapinin-yokusu',
     title: 'Yeni Kapının Yokuşu',
+    alternateTitle: 'Yenide Kapının Yokuşu',
     repertory: 'TRT repertuvarı · no. 2220 · Diyarbakır · kaynak kişi: Selahattin Mazlumoğlu',
-    performer: 'Muzaffer Ertürk',
-    recording: 'TRT Dinle · resmî katalog kaydı',
-    audioUrl: sources.newGateSlopeMusic.url!,
+    performer: 'Celal Güzelses',
+    recording: 'YouTube · “Yenide Kapının Yokuşu” icrası',
+    audioId: 'SQvkDyzro2w',
+    audioUrl: sources.newGateSlopeVideo.url!,
     storyHeading: 'Yokuşta kalan bir sevda sesi',
     story: 'Dicle Üniversitesi tezindeki çözümlemede anlatıcı, sevdiğinin bakışına kapılmış fakat ona kavuşamamış bir âşıktır. Hayranlıkla başlayan sesleniş, karşılık bulmayan istekle siteme ve ayrılık kederine dönüşür. Gözyaşı ve yanma imgeleri, sevdanın yoğunluğunu artırır. “Yeni Kapının Yokuşu” adı, bu özlem ezgisini Yeni Kapı çevresinin kent belleğine yerleştirir.',
     storySources: [sources.contentAnalysisThesis, sources.newGateSlopeSong],
     storyVariants: [
       { heading: 'Kavuşamama ve yokuş imgesi', body: 'Anlatıcı sevdiğine kavuşamamayı ve bunun yarattığı kederi dile getirir; yokuş adı sevda anlatısının kent çerçevesidir.', certainty: 'İçerik çözümlemesi, s. 63–64.', sources: [sources.contentAnalysisThesis] },
-      { heading: 'Repertuvar ve kayıt', body: 'Türkü 2220 numarasıyla Diyarbakır yöresine kaydedilmiştir. TRT Dinle kataloğunda Muzaffer Ertürk icrası yer alır.', certainty: 'Repertuvar künyesi ve resmî yayın kataloğu.', sources: [sources.newGateSlopeSong, sources.newGateSlopeMusic] },
+      { heading: 'Repertuvar ve icra', body: 'Türkü 2220 numarasıyla Diyarbakır yöresine kaydedilmiştir. Celal Güzelses kanalındaki “Yenide Kapının Yokuşu” başlıklı video, repertuvar adının varyantıyla eşleşir.', certainty: 'Repertuvar kaydı ve YouTube başlık/yayıncı eşleşmesi; video TRT yayını olarak sunulmuyor.', sources: [sources.newGateSlopeSong, sources.newGateSlopeVideo, sources.newGateSlopeMusic] },
     ],
     placeLinks: [
       { placeId: 'yeni-kapi', status: 'başlıkta açıkça geçiyor', confidence: 'yüksek', evidence: 'Başlık Yeni Kapı’nın yokuşunu adlandırır.' },
     ],
-    sources: [sources.contentAnalysisThesis, sources.newGateSlopeSong, sources.newGateSlopeMusic],
+    sources: [sources.contentAnalysisThesis, sources.newGateSlopeSong, sources.newGateSlopeMusic, sources.newGateSlopeVideo],
   },
   {
     id: 'seyrantepe-bagliktir',
@@ -1427,22 +1261,6 @@ const allSongs: Song[] = [
       { placeId: 'surici-sokaklari', status: 'başlıkta açıkça geçiyor', confidence: 'orta', evidence: '“Küçeleri” Diyarbakır sokaklarını doğrudan anar; repertuvar tek bir sokak adı vermediği için atlas işareti Suriçi sokak ağının temsili odağıdır.' },
     ],
     sources: [sources.contentAnalysisThesis, sources.diyarbekirKuceleriSong, sources.diyarbekirKuceleriMusic],
-  },
-  {
-    id: 'diyarbekir-ile-baglar-arasi',
-    title: 'Diyarbekir ile Bağlar Arası',
-    alternateTitle: 'Çavuş Türküsü',
-    repertory: 'Diyarbakır folklor derlemesi · Şevket Beysanoğlu, Diyarbakır Folkloru 1. Kitap, 1943, s. 122',
-    performer: 'Kebapçı Cemil Şallı',
-    recording: '1943’te yayımlanan folklor derlemesindeki metin; doğrulanmış resmî ses kaydı bulunamadı',
-    audioUrl: sources.diyarbekirBaglarSong.url!,
-    storyHeading: 'Şeyh Matar adını taşıyan şehir türküsü',
-    story: 'Beysanoğlu’nun Diyarbakır folkloru derlemesinde “Çavuş Türküsü” adıyla yer alan metin, Diyarbekir ile çevresindeki bağları anarak açılır; sevda, kıskançlık ve askerî hitaplar aynı anlatı içinde ilerler. Bir bölümünde anlatıcı Şeyh Matar’dan mum alıp yârinin yolunu gözlediğini söyler. Serap Tanyıldız’ın Dicle Üniversitesi dergisindeki incelemesi, bu Şeyh Matar adını halk arasında Dört Ayaklı Minare olarak bilinen Şeyh Mutahhar Camii veya çevresindeki mahalleyle açıkça ilişkilendirir. Kaynaklarda belirli bir âşık, olay tarihi veya kişisel yaşam öyküsü doğrulanmadığından, türkü burada sözlerindeki kent ve sevda anlatısı olarak sunulur.',
-    storySources: [sources.fourFootSong, sources.diyarbekirBaglarSong],
-    placeLinks: [
-      { placeId: 'dort-ayakli', status: 'sözlerinde doğrudan geçiyor', confidence: 'yüksek', evidence: 'Derleme metninde “Şekh Matar’dan bir mum aldım” dizesi bulunur; akademik inceleme Şeyh Matar adını Dört Ayaklı Minare olarak bilinen cami/mahalleyle tanımlar.' },
-    ],
-    sources: [sources.fourFootSong, sources.diyarbekirBaglarSong],
   },
   {
     id: 'benusene-gideyim',
@@ -1539,24 +1357,6 @@ const allSongs: Song[] = [
     sources: [sources.ogulHevselThesis, sources.contentAnalysisThesis, sources.ogulHevselMusic, sources.ogulHevselVideo],
   },
   {
-    id: 'hangi-bagin-bagbanisan',
-    title: 'Hangi Bağın Bağbanısan Gülüsen',
-    repertory: 'TRT repertuvarı · no. 2846 · Diyarbakır · kaynak kişi: Ramazan Şenses · derleyen/notaya alan: Ahmet Yamacı',
-    performer: 'Gökhan Taş',
-    recording: 'Gökhan Taş resmî sanatçı kanalı · LiBeRecords · 2020',
-    audioId: 'qWZvIE76ytA',
-    audioUrl: sources.hangiBagAudio.url!,
-    storyHeading: 'Güzelliğe hayranlık ve kavuşma özlemi',
-    story: 'Çimen Kaçmaz’ın içerik analizi bu Diyarbakır türküsünü sevgiliye duyulan hayranlık ve kavuşma özlemi üzerinden yorumlar. Repertuvar metnindeki “Diyarbakır etrafında bağlar var” dizesi, sevda anlatısını kentin bağ peyzajına taşır. Tarih ve mimarlık araştırmaları, bugünkü Bağlar ilçesinin batı kesiminde üzüm bağları ve bazalt taşlı bağ evleri bulunduğunu; bağ evlerinin 5 Nisan, Alipınar ve Kaynartepe çevresinde yer aldığını kaydeder. 1960’lardan sonra yoğun göçle bağ alanlarının yerini yapılaşma almaya başlar. Bağ Köşkü, bu yazlık yaşam ve bağ evi mimarisinden günümüze ulaşan yapılardan biridir; Dicle Üniversitesi kayıtları yapının kampüse taşınıp onarıldığını belgelemektedir. Türkü bu durakta, Diyarbakır’ın eski bağ kültürüyle birlikte dinlenir.',
-    storySources: [sources.hangiBagRecord, sources.hangiBagThesis, sources.baglarVineyards, sources.baglarHistoricHomes, sources.baglarUniversity],
-    storyVariants: [
-    ],
-    placeLinks: [
-      { placeId: 'baglar', status: 'bağlamsal durak', confidence: 'orta', evidence: 'Türküde Diyarbakır çevresindeki bağlar anılır; tarih ve mimarlık kaynakları bugünkü Bağlar ilçesinin eski bağ kültürünü ve bağ evlerini belgeliyor.' },
-    ],
-    sources: [sources.hangiBagRecord, sources.hangiBagThesis, sources.repertoireIndex, sources.hangiBagAudio, sources.baglarVineyards, sources.baglarHistoricHomes, sources.baglarUniversity],
-  },
-  {
     id: 'makaram-sari-baglar',
     title: 'Makaram Sarı Bağlar',
     repertory: 'Diyarbakır yöresi · kaynak kişi: Selahattin Mazlumoğlu · tezde incelenen repertuvar eseri',
@@ -1571,23 +1371,6 @@ const allSongs: Song[] = [
       { placeId: 'gazi-kosku', status: 'sözlü anlatı bağı', confidence: 'yüksek', evidence: 'Repertükül’de aktarılan Aydın ile Asya hikâyesi, kaçış güzergâhını Gazi Köşkü’nün arkasından geçecek şekilde anlatır.' },
     ],
     sources: [sources.makaramFolklore, sources.makaramThesis, sources.contentAnalysisThesis, sources.makaramAudio],
-  },
-  {
-    id: 'yeni-kapi-hancepek',
-    title: 'Yeni Kapı Hançepek',
-    repertory: 'TRT Türk Halk Müziği repertuvarı · no. 2219 · Diyarbakır · kaynak kişi: Celal Güzelses',
-    performer: 'Celal Güzelses kaynaklı repertuvar kaydı',
-    recording: 'TRT repertuvarı · no. 2219',
-    audioUrl: sources.newGateHancepekArchive.url,
-    storyHeading: 'Üç yer adıyla kurulan bir sevda sahnesi',
-    story: 'TRT repertuvar incelemesi, Celal Güzelses’ten alınan “Yeni Kapı Hançepek” türküsünü 2219 numarayla kaydeder. Ezgi, Yeni Kapı, Hançepek ve Şeyh Matar adlarını aynı sevda sahnesinde buluşturur. Hançepek, Yeni Kapı çevresindeki tarihî mahalledir; Şeyh Matar da kapı yakınındaki türbe adıyla türküde geçer.\n\nAnlatıcı sevdiğine “gel gidelim” diye seslenir, ona çorap ve fistan almayı teklif eder. “Hayın yâr” ve “zalim yâr” karşılıklı seslenişleri sevdalıların atışmasını ve yakınlaşma isteğini ezgiye taşır. Repertuvar notunda aynı havanın “Karanfilli Mamiler” adıyla da okunduğu belirtilir.',
-    storySources: [sources.newGateHancepekThesis, sources.newGateHancepekThesisRecord],
-    storyVariants: [{ heading: 'Repertuvar ve varyant adı', body: 'İnönü Üniversitesi açık arşivindeki repertuvar incelemesi eseri 2219 numarasıyla verir; aynı notta bu havanın “Karanfilli Mamiler” adıyla da okunduğu belirtilir.', certainty: 'Repertuvar künyesi ve nota açıklaması.', sources: [sources.newGateHancepekThesis, sources.newGateHancepekArchive] }],
-    placeLinks: [
-      { placeId: 'yeni-kapi', status: 'başlıkta açıkça geçiyor', confidence: 'yüksek', evidence: 'Yeni Kapı adı repertuvar başlığında ve sözlerinde doğrudan geçer.' },
-      { placeId: 'surici-sokaklari', status: 'başlıkta açıkça geçiyor', confidence: 'yüksek', evidence: 'Türküde Hançepek adı geçer; repertuvar notu burayı Yeni Kapı çevresindeki tarihî mahalle olarak tanımlar.' },
-    ],
-    sources: [sources.contentAnalysisThesis, sources.newGateHancepekThesis, sources.newGateHancepekThesisRecord, sources.newGateHancepekArchive, sources.repertoireIndex],
   },
   {
     id: 'maden-dagi-dumandir',
@@ -1609,14 +1392,13 @@ const allSongs: Song[] = [
 
 // Keep only tracks with a source-backed link to a featured Diyarbakır place.
 const curatedPlaceIds = new Set([
-  'mardin-kapi', 'yeni-kapi', 'dort-ayakli', 'ben-u-sen', 'kirklar', 'hevsel',
-  'on-gozlu', 'karacadag', 'surici-sokaklari', 'dicle', 'hamravat', 'baglar', 'gazi-kosku',
+  'mardin-kapi', 'yeni-kapi', 'ben-u-sen', 'kirklar', 'hevsel',
+  'on-gozlu', 'karacadag', 'surici-sokaklari', 'dicle', 'gazi-kosku',
 ]);
 const curatedSongOrder = [
-  'mardin-kapi', 'uc-kardestik-geyik-avina', 'yeni-kapi', 'yeni-kapi-hancepek', 'benusene-gideyim',
-  'suzan-suzi', 'ogul-bugun-duman-almis-hevseli', 'diyarbekir-sad-akar', 'diyarbekir-ile-baglar-arasi',
-  'diyarbekir-kuceleri', 'yeni-kapinin-yokusu', 'mardin-kapisinda-kelek',
-  'suyumuz-hamravattir', 'haram-sudan-atladim', 'hangi-bagin-bagbanisan', 'makaram-sari-baglar',
+  'mardin-kapi', 'uc-kardestik-geyik-avina', 'yeni-kapi', 'benusene-gideyim',
+  'suzan-suzi', 'ogul-bugun-duman-almis-hevseli', 'diyarbekir-sad-akar',
+  'diyarbekir-kuceleri', 'yeni-kapinin-yokusu', 'haram-sudan-atladim', 'makaram-sari-baglar',
 ];
 const curatedSongIds = new Set(curatedSongOrder);
 const curatedSongRank = new Map(curatedSongOrder.map((id, index) => [id, index]));
@@ -1624,6 +1406,7 @@ export const songs: Song[] = allSongs
   .filter((song) => curatedSongIds.has(song.id))
   .sort((a, b) => (curatedSongRank.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (curatedSongRank.get(b.id) ?? Number.MAX_SAFE_INTEGER))
   .map((song) => ({ ...song, placeLinks: song.placeLinks.filter((link) => curatedPlaceIds.has(link.placeId)) }))
+  .filter((song) => Boolean(song.audioId))
   .filter((song) => song.placeLinks.length > 0);
 
 // Only places with an actual song-to-place record can enter the atlas. Curated
@@ -1631,8 +1414,8 @@ export const songs: Song[] = allSongs
 // accidentally return to the map or place index.
 const songPlaceIds = new Set(songs.flatMap((song) => song.placeLinks.map((link) => link.placeId)));
 const featuredPlaceCandidates = [
-  'mardin-kapi', 'yeni-kapi', 'dort-ayakli', 'kirklar', 'ben-u-sen', 'hevsel',
-  'on-gozlu', 'karacadag', 'surici-sokaklari', 'dicle', 'hamravat', 'baglar', 'gazi-kosku',
+  'mardin-kapi', 'yeni-kapi', 'kirklar', 'ben-u-sen', 'hevsel',
+  'on-gozlu', 'karacadag', 'surici-sokaklari', 'dicle', 'gazi-kosku',
 ];
 export const featuredPlaceIds = featuredPlaceCandidates.filter((id) => songPlaceIds.has(id));
 const featuredRank = new Map(featuredPlaceIds.map((id, index) => [id, index]));
@@ -1662,11 +1445,11 @@ export const routes: CultureRoute[] = [
     recommendedMode: 'walking',
   },
   {
-    id: 'hamravat-yeni-kapi-drive',
-    title: 'Hamravat’tan Yeni Kapı’ya',
-    subtitle: 'Hamravat kaynak bölgesi · Yeni Kapı',
-    description: 'Kaynak bölgesiyle tarihî kapıyı otomobil yol ağı üzerinde birleştiren yaklaşık kent rotası; tarihî Hamravat su kanalının güzergâhını göstermez.',
-    stops: ['hamravat', 'yeni-kapi'],
+    id: 'surdan-dicleye-drive',
+    title: 'Mardin Kapı’dan On Gözlü Köprü’ye',
+    subtitle: 'Mardin Kapı · On Gözlü Köprü',
+    description: 'Suriçi’nden Dicle kıyısındaki köprüye OSM araç yol ağı üzerinden hesaplanan yaklaşık erişim rotası.',
+    stops: ['mardin-kapi', 'on-gozlu'],
     color: '#3478c6',
     durationHint: 'Yaklaşık otomobil rotası · canlı trafik ve navigasyon değildir',
     recommendedMode: 'driving',
@@ -1682,11 +1465,6 @@ export const categoryInfo: Record<CategoryCode, { title: string; label: string; 
 };
 
 export const methodologySources: LinkSource[] = [
-  sources.hamravatDiski,
-  sources.hamravatStudy,
-  sources.hamravatHistory,
-  sources.baglarDistrict,
-  sources.baglarPlan,
   sources.karacadağGeography,
   sources.karacadağLegend,
   sources.unesco,
@@ -1708,9 +1486,6 @@ export const researchBaseSources: LinkSource[] = [
   sources.turkulerdeCografya,
   sources.guvenThesis,
   sources.erdag,
-  sources.newGateHancepekThesis,
-  sources.yemenThesis,
-  sources.hamravatSong,
   sources.haramsuSong,
   sources.haramsuFolkloreStudy,
   sources.repertukulDiyarbakir,

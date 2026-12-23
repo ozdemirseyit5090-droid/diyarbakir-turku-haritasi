@@ -16,10 +16,10 @@ async function main() {
     '## Doğrulama sınırları',
     '',
     '- Durakların koordinat kaynakları aşağıdaki tabloda listelenir. İki bağlantı bulunması saha ölçümü anlamına gelmez; geniş alan ve ilçe pinleri yaklaşık/temsilî olarak açıklanır.',
-    '- YouTube kimliği bulunan kayıtlar için YouTube oEmbed başlık ve yayıncı eşleşmesi kontrol edildi. Bu rapor her kaydın her bölgede ve tarayıcıda çalacağını garanti etmez. Tarayıcı içindeki görsel oynatma kontrolü Mardin Kapı Şen Olur ile yapıldı; diğer kayıtların tamamı bu oturumda tek tek çalınarak dinlenmedi.',
-    '- On Gözlü Köprü’nün ana fotoğrafı Vincent Vega’nın Wikimedia Commons’ta CC BY-SA 4.0 ile yayımladığı 25 Haziran 2021 tarihli görseldir. Galeride ayrıca kullanıcı tarafından sağlanan, kullanım izni beyan edilmiş ikinci görsel vardır; bu beyan bağımsız şekilde incelenmiş bir belge değildir. Dört Ayaklı Minare fotoğrafındaki kullanıcı izin beyanı da bağımsız incelenmemiştir.',
-    '- Bağlar için bulunan üç fotoğraf bugünkü ilçe/kent dokusunu gösterir; tarihî üzüm bağlarını gösteren, yeniden kullanım izni doğrulanmış arşiv fotoğrafı bulunamadı.',
-    '- Hamravat için fotoğraf değil, kaynaklı ve ölçeksiz özgün şema kullanılır. Kırklar Dağı için görseller konumu peyzaj düzeyinde gösterir; kadrajların tam dağ sınırıyla örtüşmesi haritaya dayalı kesin saha doğrulaması değildir.',
+    `- Görünen ${songs.length} türkü kartının tamamında kayıt kimliği var. Her kaydın YouTube oEmbed başlığı, izleme sayfasındaki oynatılabilirlik durumu ve gömülü oynatma izni kontrol edildi; denetim anında hepsi HTTP 200 ve playableInEmbed=true verdi. Bu ağ kontrolü, her tarayıcıda gerçek oynatımı veya dinlemeyi garanti etmez; YouTube, ağ, bölge ve tarayıcı kısıtları etkili olabilir. Oynatıcı açılamazsa kartta YouTube bağlantısı görünür.`,
+    '- On Gözlü Köprü’nün ana fotoğrafı Vincent Vega’nın Wikimedia Commons’ta CC BY-SA 4.0 ile yayımladığı 25 Haziran 2021 tarihli görseldir. Galeride ayrıca kullanıcı tarafından sağlanan, kullanım izni beyan edilmiş ikinci görsel vardır; bu beyan bağımsız şekilde incelenmiş bir belge değildir.',
+    '- Kırklar Dağı galerisi UNESCO adaylık dosyasındaki “Hevsel Gardens and Kırklar Hill” fotoğrafını atıf ve türev eser yasağı koşullarıyla, doğrudan kaynak URL’sinden gösterir. Dosya isteği bu denetim ortamında HTTP 403 verdi; tarayıcıdaki erişim doğrulanamadığı için galeri yükleme hatasında Commons CC BY 3.0 geniş peyzaj fotoğraflarına kendiliğinden geçer. Bu yedekler Gazi Köşkü yönünden Hevsel/Kırklar doğrultusunu gösterir; yakın plan dağ çekimi değildir.',
+    '- Bağlar ilçesi ve Hamravat atlas duraklarından, rota seçeneklerinden, kaynak sayfasından ve kullanılmayan görsel dosyalarından kaldırıldı. “Makaram Sarı Bağlar” adıyla bir repertuvar türküsü kalır; bu ad Bağlar ilçesi durağı değildir ve kaynaklı anlatı bağı Gazi Köşkü ile ilgilidir. Eşleşen gömülebilir kaydı doğrulanamayan eserler katalogdan çıkarıldı; Dört Ayaklı Minare de doğrulanmış oynatılabilir türkü bağı bulunmadığından durak listesinde yer almıyor.',
     '- Uydu tabanı NASA GIBS MODIS Terra True Color arşivinden 15 Haziran 2025 tarihli görüntüdür; yaklaşık 300 m/piksel çözünürlüğü nedeniyle sokak düzeyinde ayrıntı vermez.',
     '- GitHub deposu, özel domain veya HTTPS yayın adresi bağlı değil. Bu nedenle canlı QR kodlar ve herkese açık doğrudan bağlantılar henüz üretilemez.',
     '',
@@ -62,7 +62,7 @@ async function main() {
     '- Dört yerel `/kaynak/.../` sayfası HTTP 200 döndürdü.',
     '- Tarayıcıda OSM katmanından NASA GIBS katmanına geçildi; tarihli MODIS görüntüsü ve düşük çözünürlük uyarısı ekranda kontrol edildi.',
     '- Canlı sayfa içindeki YouTube iframe’i Mardin Kapı kaydıyla açıldı; durdurma düğmesi kontrol edildi.',
-    '- OSM yürüyüş ağı kapsamı dışındaki Karacadağ geçişi için uydurma yaya rotası çizilmedi. On Gözlü Köprü içeren Kırklar–On Gözlü–Dicle yaya rotası ve On Gözlü’ye erişim yürüyüş/otomobil istekleri hesaplandı; bu, saha erişilebilirliği veya trafik garantisi değildir.',
+    '- OSM yaya ağı üzerinde Kapılardan Suriçi’ne ve Kırklar–On Gözlü–Dicle yürüyüş rotaları hesaplandı. Otomobil rotası Mardin Kapı–On Gözlü Köprü arasındaki OSM yol ağı üzerinden OSRM ile denetlendi; bu, saha erişilebilirliği veya trafik garantisi değildir.',
     '',
     'Bu rapor, kontrol edilmeyen bir maddeyi tamamlandı olarak işaretlemez.'
   );

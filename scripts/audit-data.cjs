@@ -15,6 +15,8 @@ async function main() {
   if (placeIds.size !== places.length) issues.push('Mekân kimlikleri benzersiz değil.');
   if (songIds.size !== songs.length) issues.push('Türkü kimlikleri benzersiz değil.');
   if (routeIds.size !== routes.length) issues.push('Rota kimlikleri benzersiz değil.');
+  if (placeIds.has('baglar')) issues.push('Bağlar atlas durakları arasında kalmış.');
+  if (placeIds.has('hamravat')) issues.push('Hamravat atlas durakları arasında kalmış.');
 
   for (const place of places) {
     if (!place.story?.body?.trim()) issues.push(`${place.name}: tarihî/coğrafi anlatı eksik.`);
@@ -44,8 +46,10 @@ async function main() {
     if (!song.story?.trim()) issues.push(`${song.title}: türkü anlatısı eksik.`);
     if (!song.sources?.length) issues.push(`${song.title}: repertuvar/kayıt kaynağı eksik.`);
     if (!song.placeLinks?.length) issues.push(`${song.title}: ilişkili durak yok.`);
+    if (!song.audioId) issues.push(`${song.title}: site içi oynatıcı için doğrulanmış YouTube video kimliği yok.`);
     if (song.audioId && !song.audioUrl) issues.push(`${song.title}: gömülü kayıt kaynağı eksik.`);
     if (song.audioId && !/^[\w-]{11}$/.test(song.audioId)) issues.push(`${song.title}: YouTube video kimliği biçimi geçersiz.`);
+    if (song.audioId && !song.audioUrl.includes(`v=${song.audioId}`)) issues.push(`${song.title}: oynatma bağlantısı video kimliğiyle eşleşmiyor.`);
     if (!/^https:\/\//i.test(song.audioUrl)) issues.push(`${song.title}: dinleme/künye bağlantısı HTTPS değil.`);
     for (const link of song.placeLinks ?? []) {
       const place = places.find((item) => item.id === link.placeId);
