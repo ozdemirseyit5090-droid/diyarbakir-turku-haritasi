@@ -36,8 +36,17 @@ async function main() {
       const source = photo.sourceUrl ?? photo.sourceLabel ?? 'kaynak belirtilmedi';
       return `${kind}: ${photo.author}; ${photo.license}; ${source}`;
     }).join('<br>');
-    const related = songs.filter((song) => song.placeLinks.some((link) => link.placeId === place.id)).map((song) => `${song.title} (${song.audioId ? 'YouTube ID doğrulandı; tarayıcı oynatımı tek tek dinlenmedi' : 'eşleşen gömülü kayıt doğrulanmadı'})`).join('<br>');
-    const storySources = (place.story.sources ?? []).map((source) => source.url ? `[${source.label}](${source.url})` : source.label).join('<br>') || 'Kaynak yok';
+    const relatedSongs = songs.filter((song) => song.placeLinks.some((link) => link.placeId === place.id));
+    const related = relatedSongs.map((song) => `${song.title} (${song.audioId ? 'YouTube ID doğrulandı; tarayıcı oynatımı tek tek dinlenmedi' : 'eşleşen gömülü kayıt doğrulanmadı'})`).join('<br>');
+    const sourceText = (source, context) => `${context}: ${source.url ? `[${source.label}](${source.url})` : source.label}`;
+    const storySources = [
+      ...(place.story.sources ?? []).map((source) => sourceText(source, 'Mekân tarihçesi')),
+      ...(place.folkStory?.sources ?? []).map((source) => sourceText(source, 'Mekân rivayeti')),
+      ...relatedSongs.flatMap((song) => [
+        ...(song.storySources ?? []).map((source) => sourceText(source, `${song.title} türkü anlatısı`)),
+        ...(song.storyVariants ?? []).flatMap((variant) => (variant.sources ?? []).map((source) => sourceText(source, `${song.title} · ${variant.heading}`))),
+      ]),
+    ].join('<br>') || 'Kaynak yok';
     const coordinate = `${place.coordinateSource.label}${place.coordinateSource.url ? ` ([bağlantı](${place.coordinateSource.url}))` : ''}`;
     const cell = (value) => String(value).replaceAll('|', '\\|').replaceAll('\n', ' ');
     lines.push(`| ${cell(place.name)} | ${cell(photoText)} | ${cell(related)} | ${cell(storySources)} | ${cell(coordinate)} |`);
