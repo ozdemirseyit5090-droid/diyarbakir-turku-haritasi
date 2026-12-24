@@ -75,7 +75,7 @@ songs.forEach((song, index) => {
   add(`Kayıt künyesi: ${song.recording}`);
   if (song.compositionCredit) add(`Beste / söz bilgisi: ${song.compositionCredit}`);
   add(`Yayın bağlantısı: ${song.audioUrl}`);
-  add(`Oynatma durumu: ${song.audioId ? 'Kaynağı denetlenmiş YouTube kaydı site içindeki oynatıcıda açılır.' : 'Bu eser için eşleşen, gömülebilir YouTube kaydı doğrulanmadı; repertuvar ve anlatı kaynakları listelenmiştir.'}`);
+  add('Dinleme seçenekleri yayın bağlantısını sunar. Site içindeki oynatıcı cihazdan seçilen izinli ses dosyasını açar.');
   add('');
 
   add(`${song.storyHeading}:`);
@@ -139,7 +139,7 @@ for (const route of routes) {
 
 heading('Yöntem, telif ve genel kaynaklar', 2);
 add('Türkü ve mekân bağları; repertuvar künyesi, türkü başlığı/sözleri ve sağlanan tezlerdeki içerik çözümlemesi dikkate alınarak kurulur. Bağ kanıt düzeyi ayrıca yazılır. Benzer sözcükler tek başına kesin olay yeri kanıtı sayılmaz.');
-add('Tarihî yapı bilgileri kurumsal kültür mirası kaynaklarıyla, sözlü rivayetler ise onları aktaran kaynaklarla belirtilir. Kaynak göstermek tek başına bir görsel veya ses kaydını yeniden yayımlama izni vermez. Site ses dosyalarını kopyalamaz; yayıncı oynatıcısı veya resmî sayfasına yönlendirir.');
+add('Tarihî yapı bilgileri kurumsal kültür mirası kaynaklarıyla, sözlü rivayetler ise onları aktaran kaynaklarla belirtilir. Kaynak göstermek tek başına bir görsel veya ses kaydını yeniden yayımlama izni vermez. Site yayın bağlantısı sunar ve cihazdan seçilen izinli ses dosyasını yerel oynatıcıda açar.');
 add('Harita verisi OpenStreetMap katkıcılarından alınır ve ODbL koşullarıyla atıf yapılır.');
 add('');
 sourceList(methodologySources, 'Yöntem ve genel bibliyografya');

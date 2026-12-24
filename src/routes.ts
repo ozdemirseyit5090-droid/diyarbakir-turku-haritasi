@@ -17,6 +17,7 @@ export type RouteResult = {
   distanceMeters: number;
   durationMinutes: number;
   graphSourceTime?: string;
+  maxAccessGapMeters?: number;
 };
 
 export type RouteMode = 'walking' | 'driving';
@@ -166,6 +167,7 @@ export function calculateWalkingRoute(network: WalkingNetwork, stops: RoutePoint
   if (!graph.coordinates.size) throw new Error('Yaya ağı verisi kullanılamıyor.');
   const coordinates: Position[] = [];
   let totalMeters = 0;
+  let maxAccessGapMeters = 0;
 
   for (let i = 0; i < stops.length - 1; i++) {
     const startPlace = stops[i];
@@ -175,10 +177,13 @@ export function calculateWalkingRoute(network: WalkingNetwork, stops: RoutePoint
     const endCoordinate: [number, number] = [endPlace.coordinates[1], endPlace.coordinates[0]];
     const start = closestNode(graph, startCoordinate, i === 0 && hasLiveLocationStart ? 40 : MAX_SNAP_DISTANCE_METERS);
     const end = closestNode(graph, endCoordinate);
+    maxAccessGapMeters = Math.max(maxAccessGapMeters, start.gap, end.gap);
     const path = aStar(graph, start.id, end.id);
     const leg = path.map((id) => graph.coordinates.get(id)).filter((point): point is [number, number] => Boolean(point));
     if (leg.length < 2) throw new Error('Bu duraklar arasında çizilebilir bir yol bulunamadı.');
-    const line: Position[] = [startCoordinate, ...leg, endCoordinate];
+    // Draw only mapped edges. A straight connector to a stop may cross a
+    // building, river or private land.
+    const line: Position[] = leg;
     for (let j = 0; j < line.length - 1; j++) {
       const a = line[j];
       const b = line[j + 1];
@@ -192,6 +197,7 @@ export function calculateWalkingRoute(network: WalkingNetwork, stops: RoutePoint
     distanceMeters: totalMeters,
     durationMinutes: totalMeters / 1.2 / 60,
     graphSourceTime: network.metadata?.sourceTimestamp,
+    maxAccessGapMeters,
   };
 }
 

@@ -26,13 +26,12 @@ import {
   ShieldCheck,
   SkipBack,
   SkipForward,
-  Volume2,
   X,
 } from 'lucide-react';
 import { categoryInfo, featuredPlaceIds, methodologySources, places, researchBaseSources, routes, songs } from './data';
 import type { CategoryCode, CultureRoute, LinkSource, PhotoCredit, Place, Song } from './data';
 import { calculateDrivingRoute, calculateWalkingRoute } from './routes';
-import { YouTubePlayer } from './YouTubePlayer';
+import { SongAudioPlayer } from './SongAudioPlayer';
 import { QRCodeShare } from './QRCodeShare';
 import { ReadAloud } from './ReadAloud';
 import type { RouteMode, RoutePoint, RouteResult, WalkingNetwork } from './routes';
@@ -269,18 +268,12 @@ function SongDetail({ song, onPlay, isPlaying, onPlace }: { song: Song; onPlay: 
 
         <QRCodeShare kind="turku" id={song.id} title={song.title} />
 
-        {song.audioId ? (
-          <>
+        <>
             <button className={`button ${isPlaying ? 'button-playing' : 'button-primary'} button-full play-song-button`} onClick={() => onPlay(song)}>
-              {isPlaying ? <><Pause size={16} fill="currentColor" /> Çalmayı durdur</> : <><Play size={16} fill="currentColor" /> Türküyü dinle</>}
+              {isPlaying ? <><Pause size={16} fill="currentColor" /> Dinleme seçeneklerini kapat</> : <><Play size={16} fill="currentColor" /> Dinleme seçenekleri</>}
             </button>
-            {isPlaying && <YouTubePlayer videoId={song.audioId} title={song.title} performer={song.performer} sourceUrl={song.audioUrl} />}
-          </>
-        ) : <div className="song-unavailable" role="status">
-          <Headphones size={17} />
-          <div><strong>Bu eser için doğrulanmış, gömülebilir YouTube kaydı bulunamadı.</strong><p>Repertuvar ve yayın kaynağını buradan inceleyebilirsin.</p></div>
-          <a className="text-link" href={song.audioUrl} target="_blank" rel="noopener noreferrer">Kaynağı aç <ExternalLink size={12} /></a>
-        </div>}
+            {isPlaying && <SongAudioPlayer key={song.id} title={song.title} sourceUrl={song.audioUrl} />}
+        </>
 
         <div className="evidence-block">
           <div className="block-label"><MapPinned size={14} /> ATLASTAKİ İLİŞKİLİ DURAKLAR</div>
@@ -402,6 +395,7 @@ function RouteBuilder({
         {routeLoading && <p className="route-state info" role="status">{routeMode === 'walking' ? 'Yerel OpenStreetMap yaya ağı üzerinde rota hesaplanıyor…' : 'OpenStreetMap yol ağı üzerinden otomobil rotası hesaplanıyor…'}</p>}
         {routeError && <p className="route-state error" role="alert"><CircleHelp size={15} />{routeError}</p>}
         {routeResult && activeRoute && <div className="route-summary" aria-live="polite"><div><strong>{formatDistance(routeResult.distanceMeters)}</strong><small>yaklaşık mesafe</small></div><div><strong>{formatDuration(routeResult.durationMinutes)}</strong><small>{routeMode === 'walking' ? 'yürüyüş tahmini' : 'sürüş tahmini'}</small></div></div>}
+        {routeMode === 'walking' && (routeResult?.maxAccessGapMeters ?? 0) > 5 && <p className="route-disclaimer">Bazı duraklar çizilen yaya yolundan yaklaşık {Math.round(routeResult!.maxAccessGapMeters!)} m uzakta. Bu bağlantı çizgiye ve mesafeye dahil değildir.</p>}
         <p className="route-disclaimer"><ShieldCheck size={13} /> {routeMode === 'walking' ? 'Yürüyüş çizgisi yerel OSM verisinden hesaplanır; geçişler, merdivenler ve erişilebilirlik sahada doğrulanmamıştır.' : 'Otomobil çizgisi OSRM yol servisi ve OSM verisini kullanır; süre tahminidir, canlı trafik veya navigasyon değildir.'}</p>
         {routeMode === 'walking' && networkSource && <p className="network-source">Yaya ağı: {networkSource}. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap · ODbL</a></p>}
         {routeMode === 'driving' && <p className="network-source">Otomobil ağı: <a href="https://project-osrm.org/docs/v26.6.1/http.html" target="_blank" rel="noopener noreferrer">OSRM · OpenStreetMap</a>. Bu herkese açık demo hizmetinin sürekliliği garanti edilmez.</p>}
@@ -438,7 +432,7 @@ function SongCatalogue({ songsList, selectedSong, onPlay, isPlaying, onPlace }: 
           const option = <>
             <span className="song-order">{String(index + 1).padStart(2, '0')}</span>
             <span className="song-option-copy"><strong>{song.title}</strong><small>{song.repertory}</small><em>{song.performer}</em></span>
-            {song.audioId ? (selectedSong.id === song.id && isPlaying ? <Volume2 size={16} /> : <Play size={15} />) : <BookOpen size={15} />}
+            {selectedSong.id === song.id && isPlaying ? <AudioLines size={16} /> : <BookOpen size={15} />}
           </>;
           const className = `song-option ${selectedSong.id === song.id ? 'is-active' : ''}`;
           return <button type="button" className={className} key={song.id} onClick={() => onPlay(song)}>{option}</button>;
@@ -497,7 +491,6 @@ export default function App() {
 
   const selectedPlace = places.find((place) => place.id === selectedPlaceId) ?? places[0]!;
   const selectedSong = songs.find((song) => song.id === selectedSongId) ?? songs[0]!;
-  const activeSong = songs.find((song) => song.id === playingSongId) ?? null;
 
   useEffect(() => () => {
     if (locationWatchId.current !== null) navigator.geolocation?.clearWatch(locationWatchId.current);
@@ -627,8 +620,7 @@ export default function App() {
     setMobileMenuOpen(false);
     history.replaceState(null, '', '#turkuler');
     if (startPlaying) {
-      if (song.audioId) setPlayingSongId(song.id);
-      else setPlayingSongId(null);
+      setPlayingSongId(song.id);
     }
     window.setTimeout(() => document.querySelector('.catalogue-detail-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
   };
@@ -638,11 +630,6 @@ export default function App() {
     setMode('songs');
     setMobileMenuOpen(false);
     history.replaceState(null, '', '#turkuler');
-    if (!song.audioId) {
-      setPlayingSongId(null);
-      window.setTimeout(() => document.querySelector('.catalogue-detail-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
-      return;
-    }
     setPlayingSongId((current) => current === song.id ? null : song.id);
     window.setTimeout(() => document.querySelector('.catalogue-detail-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
   };
@@ -706,16 +693,6 @@ export default function App() {
 
   const clearRoute = () => { setActiveRoute(null); setRouteResult(null); setRouteError(''); setRouteLoading(false); setRouteFromLocation(false); };
 
-  const playAdjacentSong = (direction: -1 | 1) => {
-    if (!songs.length) return;
-    const playableSongs = songs.filter((song) => song.audioId);
-    const index = Math.max(0, playableSongs.findIndex((song) => song.id === playingSongId));
-    const next = playableSongs[(index + direction + playableSongs.length) % playableSongs.length]!;
-    setSelectedSongId(next.id);
-    setPlayingSongId(next.id);
-    setMode('songs');
-  };
-
   const navigateMethod = () => {
     setPlayingSongId(null);
     setMobileMenuOpen(false);
@@ -725,8 +702,10 @@ export default function App() {
 
   const routeMapResult = activeRoute ? routeResult : null;
   const routeStopIds = activeRoute?.stops ?? noRouteStops;
-  const mapPlaceIds = new Set([...visiblePlaces.map((place) => place.id), ...routeStopIds]);
-  const mapPlaces = places.filter((place) => mapPlaceIds.has(place.id));
+  const mapPlaces = useMemo(() => {
+    const ids = new Set([...visiblePlaces.map((place) => place.id), ...routeStopIds]);
+    return places.filter((place) => ids.has(place.id));
+  }, [visiblePlaces, routeStopIds]);
   const networkSource = network?.metadata?.sourceTimestamp ? `OpenStreetMap · ${network.metadata.sourceTimestamp}` : networkFailed ? 'yüklenemedi' : 'yükleniyor';
   const currentFilterLabel = filter === 'all' ? 'Tüm sınıflar' : categoryInfo[filter].title;
 
@@ -818,13 +797,6 @@ export default function App() {
         <div className="footer-links"><a href="#yontem" onClick={(event) => { event.preventDefault(); navigateMethod(); }}>Kaynakça</a><a href="kaynak/tez/">Tezler</a><a href="kaynak/pdf/">PDF künyeleri</a><a href="kaynak/repertuvar/">Repertuvar</a><a href="kaynak/ornek/">Yöntem</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Harita lisansı</a></div>
       </footer>
 
-      {activeSong && <div className="audio-dock" role="region" aria-label="Türkü ses oynatıcısı">
-        <div className="audio-dock-meta"><span className="audio-dock-icon"><AudioLines size={17} /></span><span><strong>{activeSong.title}</strong><small>{activeSong.performer} · yayın kaynağından</small></span></div>
-        <button className="audio-dock-skip" onClick={() => playAdjacentSong(-1)} aria-label="Önceki türküyü çal"><SkipBack size={17} /></button>
-        <button className="audio-dock-skip" onClick={() => playAdjacentSong(1)} aria-label="Sonraki türküyü çal"><SkipForward size={17} /></button>
-        <a className="audio-dock-source" href={activeSong.audioUrl} target="_blank" rel="noopener noreferrer">Kaynağı aç <ExternalLink size={12} /></a>
-        <button className="audio-dock-close" onClick={() => setPlayingSongId(null)} aria-label="Ses oynatıcısını kapat"><X size={17} /></button>
-      </div>}
     </div>
   );
 }

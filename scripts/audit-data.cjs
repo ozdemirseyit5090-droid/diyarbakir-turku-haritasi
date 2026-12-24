@@ -94,7 +94,7 @@ async function main() {
   const photoPlaces = places.filter((place) => [place.photo, ...(place.photos ?? [])].some((photo) => photo && photo.mediaType !== 'illustration')).length;
   const illustratedPlaces = places.filter((place) => [place.photo, ...(place.photos ?? [])].some((photo) => photo?.mediaType === 'illustration')).length;
   const checkedWalking = routes.filter((route) => route.recommendedMode === 'walking').length;
-  process.stdout.write(`İçerik kontrolü temiz: ${songs.length} türkü, ${places.length} durak (${photoPlaces} fotoğraflı, ${illustratedPlaces} çizimli), ${routes.length} rota; ${checkedWalking} yerel yaya rotası hesaplandı; ${embedded} YouTube gömme kaydı.\n`);
+  process.stdout.write(`İçerik kontrolü temiz: ${songs.length} türkü, ${places.length} durak (${photoPlaces} fotoğraflı, ${illustratedPlaces} çizimli), ${routes.length} rota; ${checkedWalking} yerel yaya rotası hesaplandı; ${embedded} YouTube kaynak kimliği.\n`);
 }
 
 main().catch((error) => {

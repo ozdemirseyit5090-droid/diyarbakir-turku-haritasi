@@ -23,7 +23,7 @@ npm run preview
 - Atlas: 10 kaynaklı durak, 11 ilişkili türkü ve 3 kültür rotası.
 - Bağlar ilçesi ve Hamravat atlas durağı olarak yer almaz. “Makaram Sarı Bağlar” repertuvar başlıklı türküdür; kaynaklı hikâye bağı Gazi Köşkü’ne kuruludur.
 - Türkü anlatısı, tarihî mekân anlatısı ve halk rivayeti ayrı gösterilir. Kanıtlanmamış rivayetler tarihî olay gibi sunulmaz.
-- Görünen her türkü YouTube kimliğiyle site içindeki oynatıcıya bağlanır. `npm run audit:youtube` video başlığını, gömme iznini ve YouTube’un anlık oynatılabilirlik durumunu kontrol eder. Kontrol, her tarayıcıda oynatım garantisi vermez; YouTube/ağ kısıtında video bağlantısı da sunulur.
+- Her türküde yayın kaynağına bağlantı ve cihazdan izinli ses dosyası seçerek dinleme seçeneği bulunur. Seçilen dosya sunucuya gönderilmez ve seçenek kapatıldığında bırakılır. Dış yayınların site içinde oynatılması bu sürümde sunulmaz.
 - Fotoğraflarda kaynak ve lisans künyesi bulunur. Kırklar Dağı kartında UNESCO adaylık dosyasındaki fotoğraf gösterilir; kaynak yanıt vermezse başka bir yere ait fotoğrafla değiştirilmez. MEB PDF’sinde bulunan başka bir Kırklar fotoğrafının yeniden kullanım lisansı belirtilmediğinden o görsel siteye alınmadı.
 
 ## Harita ve rotalar
@@ -44,7 +44,7 @@ node scripts/export-content.cjs
 
 ## Telif ve kaynak kullanımı
 
-Site türkü ses dosyası veya video kopyalamaz; yayıncı oynatıcısını kullanır. Kaynak gösterimi tek başına telif izni değildir. Açık lisanslı görsellerin kaynak sayfası ve lisansı galeride yer alır. Kullanıcı tarafından sağlanan fotoğraflar için kullanım izni beyanı, beyanı bağımsız olarak doğrulanmış bir belge yerine geçmez.
+Site türkü ses dosyası veya video kopyalamaz. Yerel ses oynatıcı kullanıcının cihazından seçtiği dosyayı açar. Kaynak gösterimi tek başına telif izni değildir. Açık lisanslı görsellerin kaynak sayfası ve lisansı galeride yer alır. Kullanıcı tarafından sağlanan fotoğraflar için kullanım izni beyanı, beyanı bağımsız olarak doğrulanmış bir belge yerine geçmez.
 
 ## Proje yapısı
 
@@ -52,7 +52,7 @@ Site türkü ses dosyası veya video kopyalamaz; yayıncı oynatıcısını kull
 - `src/routes.ts` — yerel yaya ağı rotası ve OSRM otomobil rotası
 - `src/MapCanvas.tsx` — Leaflet haritası, katmanlar ve rota işaretleri
 - `src/App.tsx` — atlas, Rotam, türkü arşivi ve kaynakça
-- `src/YouTubePlayer.tsx` — sayfa içi YouTube oynatıcı
+- `src/SongAudioPlayer.tsx` — cihazdaki izinli ses dosyası oynatıcısı ve yayın bağlantısı
 - `src/QRCodeShare.tsx` — durak/türkü paylaşım kodu
 - `public/assets/` — atıflı görseller
 - `public/data/walking-network.geojson` — ODbL kapsamındaki yerel yol ağı kesiti

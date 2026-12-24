@@ -463,6 +463,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .audio-dock-meta small { font-size: 6px; }
 }
 
+.map-layer-switch { display: flex; gap: 6px; padding: 9px 14px; border-bottom: 1px solid var(--line); background: var(--paper-light); }
+.map-layer-switch button { min-height: 36px; padding: 6px 13px; border: 1px solid #c9d0c4; border-radius: 5px; background: #fffefa; color: #405a49; font: 600 12px var(--sans); cursor: pointer; }
+.map-layer-switch button[aria-pressed="true"] { background: #426650; border-color: #426650; color: white; }
+.map-layer-switch button:focus-visible, .map-offline-note button:focus-visible, .audio-file-label:focus-within { outline: 3px solid #b66e45; outline-offset: 2px; }
+.map-satellite-credit { margin: 0; padding: 7px 14px; background: #f5f3eb; color: #565e53; font-size: 11px; line-height: 1.5; }
+.map-satellite-credit a { color: #3e654c; }
+.map-offline-note { bottom: 28px; z-index: 450; }
+.map-offline-note button { margin: 4px; padding: 5px 8px; border: 1px solid #acb8a9; border-radius: 4px; background: #fffefa; color: #345440; cursor: pointer; }
+.authorized-player { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 6px; background: #f8f6ef; }
+.authorized-player .audio-file-label { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; justify-self: start; padding: 9px 12px; border: 1px solid #b5c3b3; border-radius: 5px; background: #fffefa; color: #345440; font-size: 13px; font-weight: 600; cursor: pointer; }
+.audio-file-label input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.authorized-player small, .authorized-player p { color: #62695e; font-size: 12px; line-height: 1.5; }
+.authorized-player audio { width: 100%; }
+
 /* Clean atlas layout: one clear path from map to stories. */
 :root {
   --paper: #f7f6f1;
