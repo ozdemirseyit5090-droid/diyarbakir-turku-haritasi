@@ -28,7 +28,9 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
   const userMarkerRef = useRef<L.CircleMarker | null>(null);
   const callbackRef = useRef(onSelect);
   const [mapStatus, setMapStatus] = useState<'loading' | 'online' | 'fallback'>('loading');
-  const [baseLayer, setBaseLayer] = useState<'streets' | 'satellite'>('streets');
+  const [baseLayer, setBaseLayer] = useState<'streets' | 'satellite'>('satellite');
+  const [showNetwork, setShowNetwork] = useState(false);
+  const [showPlaces, setShowPlaces] = useState(true);
 
   useEffect(() => { callbackRef.current = onSelect; }, [onSelect]);
 
@@ -48,15 +50,23 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap katkıda bulunanları</a> · ODbL',
       updateWhenIdle: true,
-    }).addTo(map);
+    });
     const imagery = L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg', {
       maxNativeZoom: 14,
       maxZoom: 19,
       attribution: '<a href="https://cloudless.eox.at">EOxCloudless</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2025) · <a href="https://cloudless.eox.at/license-non-commercial">CC BY-NC-SA 4.0</a>',
       updateWhenIdle: true,
     });
+    const remoteTileUrl = imagery.getTileUrl.bind(imagery);
+    imagery.getTileUrl = (coords: L.Coords) => {
+      if (coords.z === 13 && coords.x >= 5010 && coords.x <= 5012 && coords.y >= 3161 && coords.y <= 3163) {
+        return `${import.meta.env.BASE_URL}data/satellite/13/${coords.x}/${coords.y}.jpg`;
+      }
+      return remoteTileUrl(coords);
+    };
+    imagery.addTo(map);
 
-    let activeLayer: L.TileLayer = tiles;
+    let activeLayer: L.TileLayer = imagery;
     let errors = 0;
     let hasLoadedTile = false;
     let statusTimer: number | undefined;
@@ -130,6 +140,7 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
     if (!map) return;
     markerLayersRef.current.forEach((marker) => marker.remove());
     markerLayersRef.current.clear();
+    if (!showPlaces) return;
     for (const place of places) {
       const isRouteStop = routeStopIds.includes(place.id);
       if (filter !== 'all' && place.category !== filter && !isRouteStop) continue;
@@ -150,7 +161,7 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       marker.addTo(map);
       markerLayersRef.current.set(place.id, marker);
     }
-  }, [places, filter, selectedId, routeStopIds]);
+  }, [places, filter, selectedId, routeStopIds, showPlaces]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -190,6 +201,16 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
 
   useEffect(() => {
     const map = mapRef.current;
+    if (!map || !showNetwork || !network?.features.length) return;
+    const layer = L.geoJSON(network as unknown as FeatureCollection, {
+      style: { color: '#f5ca59', weight: 2, opacity: 0.85 },
+      interactive: false,
+    }).addTo(map);
+    return () => { layer.remove(); };
+  }, [showNetwork, network]);
+
+  useEffect(() => {
+    const map = mapRef.current;
     if (!map) return;
     routeLayerRef.current?.remove();
     routeLayerRef.current = null;
@@ -224,6 +245,10 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
           if (map && places.length) map.fitBounds(L.latLngBounds(places.map((place) => place.coordinates)).pad(0.12), { maxZoom: 15 });
         }}>Durakları göster</button>
       </div>
+      <div className="map-layer-switch" role="group" aria-label="CBS katmanları">
+        <label><input type="checkbox" checked={showPlaces} onChange={(event) => setShowPlaces(event.target.checked)} /> Kültür durakları</label>
+        <label><input type="checkbox" checked={showNetwork && !!network} disabled={!network} onChange={(event) => setShowNetwork(event.target.checked)} /> OSM yaya ağı</label>
+      </div>
     <div className="map-frame" aria-label="Diyarbakır etkileşimli kültür atlası">
       <div ref={hostRef} className={`map-canvas ${baseLayer === 'satellite' ? 'satellite-active' : ''}`} role="region" aria-label="Diyarbakır haritası. Haritaya alternatif olarak yer listesi de kullanılabilir." />
       <div className={`map-network-badge ${mapStatus === 'fallback' ? 'is-fallback' : ''}`} aria-live="polite">
@@ -232,7 +257,8 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       </div>
       {mapStatus === 'fallback' && <div className="map-offline-note" role="status">Harita altlığı yüklenemedi. Duraklar ve yerel rotalar kullanılabilir. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button> {baseLayer === 'satellite' && <button type="button" onClick={() => setBaseLayer('streets')}>Sokak haritasına geç</button>}</div>}
     </div>
-      {baseLayer === 'satellite' && <p className="map-satellite-credit">Sentinel-2 Cloudless 2025 yıllık mozaik · <a href="https://cloudless.eox.at/license-non-commercial" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> · Ticari olmayan kullanım. Yol tarifleri OSM verisinden hesaplanır.</p>}
+      {baseLayer === 'satellite' && <p className="map-satellite-credit"><a href="https://cloudless.eox.at" target="_blank" rel="noopener noreferrer">EOxCloudless</a> by <a href="https://eox.at" target="_blank" rel="noopener noreferrer">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2025) · <a href="https://cloudless.eox.at/license-non-commercial" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> · Ticari olmayan kullanım. Şehir merkezinin 13. yakınlaştırma düzeyi yerel olarak da sunulur. Uydu görüntüsü yıllık mozaiktir.</p>}
+      {showNetwork && network && <p className="map-satellite-credit">Sarı çizgiler OSM yaya ağı verisini gösterir. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap katkıda bulunanları · ODbL</a></p>}
     </div>
   );
 }
