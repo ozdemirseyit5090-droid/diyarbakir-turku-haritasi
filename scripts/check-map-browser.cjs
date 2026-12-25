@@ -65,6 +65,44 @@ async function main() {
     url.hash = 'atlas';
     await call('Page.navigate', { url: url.toString() });
     for (let i = 0; i < 60 && !await evaluate(`location.search.includes('viewport=${width}') && !!document.querySelector('.map-canvas.leaflet-container')`); i++) await sleep(250);
+    if (width === 774) {
+      let recent;
+      for (let i = 0; i < 180; i++) {
+        recent = await evaluate(`({credit:document.querySelector('.map-satellite-credit')?.textContent,
+          tiles:[...document.querySelectorAll('img.leaflet-tile')].filter(i=>i.src.includes('openveda.cloud') && i.complete && i.naturalWidth>0).length})`);
+        if (recent?.credit?.includes('NASA HLS / Sentinel-2') && recent.tiles > 0) break;
+        await sleep(500);
+      }
+      console.log('NASA son çekim', JSON.stringify(recent));
+      if (!recent?.credit?.includes('NASA HLS / Sentinel-2') || !recent.tiles) throw new Error('NASA son çekim görüntüsü yüklenemedi.');
+      if (process.env.RECENT_SCREENSHOT) {
+        await evaluate("document.querySelector('.map-frame')?.scrollIntoView({block:'center',behavior:'instant'})");
+        await sleep(12000);
+        const screenshot = await call('Page.captureScreenshot', { format: 'png' });
+        fs.mkdirSync('tmp', { recursive: true });
+        fs.writeFileSync('tmp/recent-satellite.png', Buffer.from(screenshot.data, 'base64'));
+        console.log('NASA karoları', await evaluate("[...document.querySelectorAll('img.leaflet-tile')].filter(i=>i.src.includes('openveda.cloud')).map(i=>[i.complete,i.naturalWidth])"));
+        socket.close();
+        return;
+      }
+      const mountainIndex = await evaluate("[...document.querySelectorAll('.place-chip')].findIndex(e=>e.textContent.includes('Karacadağ'))");
+      if (mountainIndex < 0) throw new Error('Karacadağ durağı bulunamadı.');
+      await click('.place-chip', mountainIndex);
+      let mountainTiles = 0;
+      for (let i = 0; i < 180 && !mountainTiles; i++) {
+        mountainTiles = await evaluate(`[...document.querySelectorAll('img.leaflet-tile')].filter(i=>{
+          try { return i.complete && i.naturalWidth>0 && new URL(i.src).searchParams.get('bounding_box')?.startsWith('39.85,'); }
+          catch { return false; } }).length`);
+        if (!mountainTiles) await sleep(500);
+      }
+      console.log('Karacadağ son çekim karoları', mountainTiles);
+      if (!mountainTiles) throw new Error('Karacadağ son çekim görüntüsü yüklenemedi.');
+      const cityIndex = await evaluate("[...document.querySelectorAll('.place-chip')].findIndex(e=>e.textContent.includes('Mardin Kapı'))");
+      await click('.place-chip', cityIndex);
+      await sleep(1200);
+    }
+    await click('.satellite-mode-switch button', 1);
+    await sleep(900);
     for (const [button, zoom] of [[0, 2], [1, 0], [0, 0], [1, 0]]) {
       await click('.map-layer-switch button', button);
       await sleep(900);

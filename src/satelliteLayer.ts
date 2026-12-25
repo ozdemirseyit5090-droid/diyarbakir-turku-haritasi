@@ -8,6 +8,7 @@ function cachedParent(x: number, y: number): boolean {
 /** Native z14 Sentinel-2 tiles bundled for the city and Karacadağ. */
 function cachedNative(x: number, y: number): boolean {
   return (x >= 10020 && x <= 10025 && y >= 6322 && y <= 6327)
+    || (x >= 10010 && x <= 10012 && y >= 6336 && y <= 6338)
     || (x >= 10034 && x <= 10036 && y >= 6341 && y <= 6343);
 }
 

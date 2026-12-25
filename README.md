@@ -41,8 +41,18 @@ sayfasına bakın.
 Vektör verisini yeniden üretmek için `python scripts/build-street-atlas.py
 --download` komutu ilgili OSM alanlarını indirip yerel dosyaları oluşturur.
 İndirilen XML dosyaları geçici `tmp/osm-map/` klasöründe tutulur.
-Uydu katmanı yakınlaştırmada seçili kalır. EOxCloudless Sentinel-2 mozaiği
-14. düzeyden sonra büyütülür, yeni ayrıntı eklenmez. Harita 19. düzeye kadar
+Uydu katmanında varsayılan **Son çekim**, NASA CMR kataloğundan Diyarbakır
+merkezi veya Karacadağ için son 30 gündeki uygun HLS S30 çekim gününü bulur.
+Görüntüler OpenVEDA TiTiler-CMR üzerinden sunulur. Seçilen gün arayüzde
+gösterilir. Görüntü yaklaşık 30 m çözünürlüklüdür ve bulutlar ya da boşluklar
+olabilir. Bu bir canlı video yayını değildir. Sekme görünürken 30 dakikada bir
+katalog yeniden sorgulanır. Sorguda ziyaretçinin GPS koordinatları yerine
+atlasın sabit bölge merkezleri kullanılır. Harita karoları görüntülenen alan
+için ilgili sağlayıcıdan istenir. Hizmete ulaşılamazsa yıllık mozaik gösterilir
+ve durum ekranda belirtilir.
+
+**Ayrıntılı mozaik** EOxCloudless Sentinel-2 görüntüsünü kullanır. 14.
+düzeyden sonra mevcut görüntü büyütülür, yeni ayrıntı eklenmez. Harita 19. düzeye kadar
 yakınlaştırılabilir. Diyarbakır merkezi ve Karacadağ çevresi için 14. düzeydeki
 karolar yerel olarak da bulunur. Görüntünün doğal çözünürlüğü yaklaşık 10 metredir.
 
@@ -56,7 +66,7 @@ koşulları ve ücretlendirmesi hesabınıza bağlıdır. Anahtar yoksa EOxCloud
 gösterilir. ArcGIS görüntülerinin tarihi ve çözünürlüğü bölgeye göre değişir.
 [ArcGIS hizmet bilgisi](https://developers.arcgis.com/rest/basemap-styles/service-data/)
 
-Atlas, OpenStreetMap sokak haritası ile EOxCloudless Sentinel-2 2025 yıllık bulutsuz mozaik arasında geçiş sunar. Görüntü anlık uydu yayını değildir. EOxCloudless hizmeti 2018–2025 verileri için CC BY-NC-SA 4.0 koşullarına tabidir; ticari olmayan kullanım ve harita üzerindeki atıf gerekir. Yürüyüş çizgileri yerel OSM yaya ağı kesitinden hesaplanır; kapsam dışındaki yerlere uydurma yol eklenmez. Otomobil rotası OSRM demo hizmetini kullanır; canlı trafik veya saha erişilebilirliği garantisi vermez.
+EOxCloudless 2025 mozaiği CC BY-NC-SA 4.0 koşullarına tabidir. Ticari olmayan kullanım ve harita üzerindeki atıf gerekir. [EOX lisans koşulları](https://cloudless.eox.at/documentation/license) · [NASA HLS](https://hls.gsfc.nasa.gov/) · [TiTiler-CMR örneği](https://developmentseed.org/titiler-cmr/1.1.7/api/visualizing_orbital_swath_data/). Yürüyüş çizgileri yerel OSM yaya ağı kesitinden hesaplanır; kapsam dışındaki yerlere uydurma yol eklenmez. Otomobil rotası OSRM demo hizmetini kullanır; canlı trafik veya saha erişilebilirliği garantisi vermez.
 
 ## Kontroller
 
