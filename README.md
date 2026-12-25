@@ -41,8 +41,19 @@ sayfasına bakın.
 Vektör verisini yeniden üretmek için `python scripts/build-street-atlas.py
 --download` komutu ilgili OSM alanlarını indirip yerel dosyaları oluşturur.
 İndirilen XML dosyaları geçici `tmp/osm-map/` klasöründe tutulur.
-Uydu katmanı yakınlaştırmada seçili kalır. EOxCloudless görüntüleri 14.
-düzeyden sonra büyütülür ve yeni görüntü ayrıntısı sağlamaz.
+Uydu katmanı yakınlaştırmada seçili kalır. EOxCloudless Sentinel-2 mozaiği
+14. düzeyde durur. Diyarbakır merkezi ve Karacadağ çevresi için bu düzeydeki
+karolar yerel olarak da bulunur. Görüntünün doğal çözünürlüğü yaklaşık 10 metredir.
+
+Daha ayrıntılı görüntü için bir ArcGIS Location Platform veya ArcGIS Online
+hesabından Basemap Styles erişimi olan bir tarayıcı API anahtarı edinilebilir.
+Proje kökünde `.env.local` dosyasına `VITE_ARCGIS_API_KEY=anahtariniz` yazıp
+geliştirme sunucusunu yeniden başlatın veya üretim derlemesini yeniden alın.
+Anahtar istemci derlemesinde görünür. Yalnızca tarayıcı kullanımına uygun,
+gereken yetkilerle sınırlandırılmış bir anahtar kullanın. Hizmetin kullanım
+koşulları ve ücretlendirmesi hesabınıza bağlıdır. Anahtar yoksa EOxCloudless
+gösterilir. ArcGIS görüntülerinin tarihi ve çözünürlüğü bölgeye göre değişir.
+[ArcGIS hizmet bilgisi](https://developers.arcgis.com/rest/basemap-styles/service-data/)
 
 Atlas, OpenStreetMap sokak haritası ile EOxCloudless Sentinel-2 2025 yıllık bulutsuz mozaik arasında geçiş sunar. Görüntü anlık uydu yayını değildir. EOxCloudless hizmeti 2018–2025 verileri için CC BY-NC-SA 4.0 koşullarına tabidir; ticari olmayan kullanım ve harita üzerindeki atıf gerekir. Yürüyüş çizgileri yerel OSM yaya ağı kesitinden hesaplanır; kapsam dışındaki yerlere uydurma yol eklenmez. Otomobil rotası OSRM demo hizmetini kullanır; canlı trafik veya saha erişilebilirliği garantisi vermez.
 

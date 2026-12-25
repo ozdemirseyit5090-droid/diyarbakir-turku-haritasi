@@ -4,7 +4,7 @@ import type { FeatureCollection, LineString } from 'geojson';
 import type { Place } from './data';
 import { categoryInfo } from './data';
 import { streetFallbackUrl, preloadStreetAtlas } from './localStreetLayer';
-import { localSatelliteUrl, satelliteFallbackUrl, preloadSatelliteCache } from './satelliteLayer';
+import { arcgisImageryKey, localSatelliteUrl, satelliteAttribution, satelliteTileUrl, satelliteFallbackUrl, preloadSatelliteCache } from './satelliteLayer';
 import type { RouteResult } from './routes';
 
 type Props = {
@@ -37,9 +37,9 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
     if (!hostRef.current || mapRef.current) return;
     const map = L.map(hostRef.current, {
       center: [37.9066, 40.235],
-      zoom: 13,
+      zoom: 14,
       minZoom: 11,
-      maxZoom: 14,
+      maxZoom: arcgisImageryKey ? 19 : 14,
       zoomControl: false,
       scrollWheelZoom: false,
       preferCanvas: true,
@@ -48,19 +48,20 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       markerZoomAnimation: true,
     });
     L.control.zoom({ position: 'topright' }).addTo(map);
+    L.control.scale({ position: 'bottomleft', imperial: false }).addTo(map);
     const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap katkıda bulunanları</a> · ODbL',
       updateWhenIdle: true,
     });
-    const imagery = L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg', {
-      maxNativeZoom: 14,
+    const imagery = L.tileLayer(satelliteTileUrl(), {
+      maxNativeZoom: arcgisImageryKey ? 19 : 14,
       maxZoom: 19,
-      attribution: '<a href="https://cloudless.eox.at">EOxCloudless</a> · EOX IT Services GmbH · Modified Copernicus Sentinel data 2025 · <a href="https://cloudless.eox.at/license-non-commercial">CC BY-NC-SA 4.0</a> · Yıllık mozaik',
+      attribution: satelliteAttribution,
       updateWhenIdle: true,
     });
     const satelliteUrl = imagery.getTileUrl.bind(imagery);
-    imagery.getTileUrl = (coords: L.Coords) => localSatelliteUrl(coords) ?? satelliteUrl(coords);
+    imagery.getTileUrl = (coords: L.Coords) => (arcgisImageryKey ? null : localSatelliteUrl(coords)) ?? satelliteUrl(coords);
     let activeLayer: L.GridLayer = imagery;
     let errors = 0;
     let hasLoadedTile = false;
@@ -83,7 +84,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
     };
     const onTileError = (event: L.TileErrorEvent) => {
       if (event.target !== activeLayer) return;
-      if (event.tile instanceof HTMLImageElement && !event.tile.dataset.fallback) {
+      if (event.tile instanceof HTMLImageElement && !event.tile.dataset.fallback && !(activeLayer === imagery && arcgisImageryKey)) {
         const tile = event.tile;
         tile.dataset.fallback = 'true';
         const fallback = activeLayer === imagery
@@ -120,11 +121,10 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       if (map.hasLayer(activeLayer)) map.removeLayer(activeLayer);
       activeLayer = next;
       // Sentinel-2 has no additional detail beyond the native mosaic.
-      // Keep the satellite view at its useful resolution.
-      if (next === imagery && map.getZoom() > 14) {
+      if (next === imagery && !arcgisImageryKey && map.getZoom() > 14) {
         map.setView(map.getCenter(), 14, { animate: false });
       }
-      map.setMaxZoom(next === imagery ? 14 : 19);
+      map.setMaxZoom(next === imagery && !arcgisImageryKey ? 14 : 19);
       errors = 0;
       hasLoadedTile = false;
       reducedDetail = false;
@@ -272,18 +272,21 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
           if (baseLayer === 'streets' && (mapStatus === 'partial' || mapStatus === 'fallback')) retryLayerRef.current?.();
           else setBaseLayer('streets');
         }}>OpenStreetMap</button>
-        <button type="button" title="14. düzeyden sonra aynı uydu görüntüsü büyütülür." aria-pressed={baseLayer === 'satellite'} onClick={() => {
+        <button type="button" aria-pressed={baseLayer === 'satellite'} onClick={() => {
           if (baseLayer === 'satellite' && (mapStatus === 'partial' || mapStatus === 'fallback' || mapStatus === 'reduced')) retryLayerRef.current?.();
           else setBaseLayer('satellite');
         }}>Uydu görüntüsü</button>
       </div>
     <div className="map-frame" aria-label="Diyarbakır etkileşimli kültür atlası">
       <div ref={hostRef} className={`map-canvas ${baseLayer === 'satellite' ? 'satellite-active' : ''}`} role="region" aria-label="Diyarbakır haritası. Haritaya alternatif olarak yer listesi de kullanılabilir." />
+      {baseLayer === 'satellite' && <div className="satellite-indicator" aria-hidden="true">Uydu · {arcgisImageryKey ? 'ArcGIS Imagery' : 'Sentinel-2 · 2025'}</div>}
       {mapStatus === 'fallback' && <div className="map-offline-note" role="status">Harita yüklenemedi. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
       {mapStatus === 'partial' && <div className="map-offline-note" role="status">Bazı harita parçaları yüklenemedi. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
       {mapStatus === 'reduced' && <div className="map-offline-note" role="status">Bazı uydu parçaları yerel, düşük ayrıntılı görüntüden gösteriliyor. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
     </div>
-      {baseLayer === 'satellite' && <p className="map-satellite-credit">Uydu görünümü 2025 yıllık mozaiğidir. Ayrıntı sınırı nedeniyle yakınlaştırma 14. düzeyde durur.</p>}
+      {baseLayer === 'satellite' && <p className="map-satellite-credit">{arcgisImageryKey
+        ? 'ArcGIS görüntüsü gösteriliyor. Çekim tarihi ve ayrıntı düzeyi bölgeye göre değişebilir.'
+        : 'Sentinel-2 2025 yıllık uydu mozaiği · Yakınlaştırma 14. düzeyle sınırlıdır. Görüntü canlı değildir.'}</p>}
     </div>
   );
 }

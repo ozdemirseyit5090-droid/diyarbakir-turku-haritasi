@@ -5,6 +5,24 @@ function cachedParent(x: number, y: number): boolean {
     || (x >= 5004 && x <= 5006 && y >= 3167 && y <= 3169);
 }
 
+/** Native z14 Sentinel-2 tiles bundled for the city and Karacadağ. */
+function cachedNative(x: number, y: number): boolean {
+  return (x >= 10020 && x <= 10025 && y >= 6322 && y <= 6327)
+    || (x >= 10034 && x <= 10036 && y >= 6341 && y <= 6343);
+}
+
+export const arcgisImageryKey = import.meta.env.VITE_ARCGIS_API_KEY?.trim() || '';
+
+export function satelliteTileUrl(): string {
+  return arcgisImageryKey
+    ? `https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${encodeURIComponent(arcgisImageryKey)}`
+    : 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg';
+}
+
+export const satelliteAttribution = arcgisImageryKey
+  ? 'Powered by <a href="https://www.esri.com/">Esri</a> · Imagery: Esri, Vantor, Earthstar Geographics, and the GIS User Community'
+  : '<a href="https://cloudless.eox.at">EOxCloudless</a> by EOX IT Services GmbH · Modified Copernicus Sentinel data 2025 · <a href="https://cloudless.eox.at/documentation/license">CC BY-NC-SA 4.0</a>';
+
 function localUrl(x: number, y: number): string {
   return `${import.meta.env.BASE_URL}data/satellite/13/${x}/${y}.jpg`;
 }
@@ -39,6 +57,9 @@ export async function satelliteFallbackUrl(coords: L.Coords): Promise<string> {
 }
 
 export function localSatelliteUrl(coords: L.Coords): string | null {
+  if (coords.z === 14 && cachedNative(coords.x, coords.y)) {
+    return `${import.meta.env.BASE_URL}data/satellite/14/${coords.x}/${coords.y}.jpg`;
+  }
   return coords.z === 13 && cachedParent(coords.x, coords.y) ? localUrl(coords.x, coords.y) : null;
 }
 
