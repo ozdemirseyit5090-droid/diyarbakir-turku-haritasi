@@ -28,6 +28,20 @@ npm run preview
 
 ## Harita ve rotalar
 
+Diyarbakır merkezinde sokak görünümü 25 Aralık 2026 tarihli OpenStreetMap
+verisinden çizilen yerel vektör parçalarını kullanır. Yerel kapsam
+40.210–40.270 doğu boylamı ve 37.875–37.935 kuzey enlemidir. Dışarıda
+standart OpenStreetMap kutucukları kullanılır ve internet gerekir. Yerel
+veri `public/data/street-atlas/` altında ODbL kapsamında sunulur.
+Kaynak ve lisans için [OpenStreetMap](https://www.openstreetmap.org/copyright)
+sayfasına bakın.
+
+Vektör verisini yeniden üretmek için `python scripts/build-street-atlas.py
+--download` komutu ilgili OSM alanlarını indirip yerel dosyaları oluşturur.
+İndirilen XML dosyaları geçici `tmp/osm-map/` klasöründe tutulur.
+Uydu katmanı yakınlaştırmada seçili kalır. EOxCloudless görüntüleri 14.
+düzeyden sonra büyütülür ve yeni görüntü ayrıntısı sağlamaz.
+
 Atlas, OpenStreetMap sokak haritası ile EOxCloudless Sentinel-2 2025 yıllık bulutsuz mozaik arasında geçiş sunar. Görüntü anlık uydu yayını değildir. EOxCloudless hizmeti 2018–2025 verileri için CC BY-NC-SA 4.0 koşullarına tabidir; ticari olmayan kullanım ve harita üzerindeki atıf gerekir. Yürüyüş çizgileri yerel OSM yaya ağı kesitinden hesaplanır; kapsam dışındaki yerlere uydurma yol eklenmez. Otomobil rotası OSRM demo hizmetini kullanır; canlı trafik veya saha erişilebilirliği garantisi vermez.
 
 ## Kontroller

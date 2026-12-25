@@ -3,6 +3,8 @@ import * as L from 'leaflet';
 import type { FeatureCollection, LineString } from 'geojson';
 import type { CategoryCode, Place } from './data';
 import { categoryInfo } from './data';
+import { LocalStreetLayer, preloadStreetAtlas } from './localStreetLayer';
+import { SatelliteLayer, preloadSatelliteCache } from './satelliteLayer';
 import type { RouteResult, WalkingNetwork } from './routes';
 
 type Props = {
@@ -29,7 +31,7 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
   const hadUserPositionRef = useRef(false);
   const previousSelectionRef = useRef<string | null>(null);
   const callbackRef = useRef(onSelect);
-  const [mapStatus, setMapStatus] = useState<'loading' | 'online' | 'partial' | 'fallback'>('loading');
+  const [mapStatus, setMapStatus] = useState<'loading' | 'online' | 'reduced' | 'partial' | 'fallback'>('loading');
   const [baseLayer, setBaseLayer] = useState<'streets' | 'satellite'>('satellite');
   const [showNetwork, setShowNetwork] = useState(false);
   const [showPlaces, setShowPlaces] = useState(true);
@@ -51,91 +53,86 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       markerZoomAnimation: false,
     });
     L.control.zoom({ position: 'topright' }).addTo(map);
-    const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    const tiles = new LocalStreetLayer({
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap katkıda bulunanları</a> · ODbL',
       updateWhenIdle: true,
     });
-    const imagery = L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg', {
+    const imagery = new SatelliteLayer({
       maxNativeZoom: 14,
       maxZoom: 19,
       attribution: '<a href="https://cloudless.eox.at">EOxCloudless</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2025) · <a href="https://cloudless.eox.at/license-non-commercial">CC BY-NC-SA 4.0</a>',
       updateWhenIdle: true,
     });
-    const remoteTileUrl = imagery.getTileUrl.bind(imagery);
-    imagery.getTileUrl = (coords: L.Coords) => {
-      const cityTile = coords.x >= 5010 && coords.x <= 5012 && coords.y >= 3161 && coords.y <= 3163;
-      const mountainTile = coords.x >= 5004 && coords.x <= 5006 && coords.y >= 3167 && coords.y <= 3169;
-      if (coords.z === 13 && (cityTile || mountainTile)) {
-        return `${import.meta.env.BASE_URL}data/satellite/13/${coords.x}/${coords.y}.jpg`;
-      }
-      return remoteTileUrl(coords);
-    };
-    let activeLayer: L.TileLayer = imagery;
+    let activeLayer: L.GridLayer = imagery;
     let errors = 0;
     let hasLoadedTile = false;
+    let reducedDetail = false;
     let statusTimer: number | undefined;
+    const hasVisibleData = () => hasLoadedTile
+      || Boolean(hostRef.current?.querySelector('canvas.leaflet-tile[data-local-drawn="true"]'))
+      || Array.from(hostRef.current?.querySelectorAll<HTMLImageElement>('img.leaflet-tile') ?? [])
+        .some((tile) => tile.complete && tile.naturalWidth > 0);
     const waitForVisibleLayer = () => {
       if (statusTimer) window.clearTimeout(statusTimer);
       statusTimer = window.setTimeout(() => {
-        setMapStatus(hasLoadedTile ? 'partial' : 'fallback');
+        setMapStatus(hasVisibleData() ? 'partial' : 'fallback');
       }, 5000);
     };
     const onTileLoad = (event: L.TileEvent) => {
       if (event.target !== activeLayer) return;
       hasLoadedTile = true;
+      if (event.tile instanceof HTMLElement && event.tile.dataset.reducedDetail === 'true') reducedDetail = true;
     };
     const onTileError = (event: L.TileErrorEvent) => {
       if (event.target !== activeLayer) return;
       errors++;
-      if (errors >= 3 && !hasLoadedTile) setMapStatus('fallback');
+      if (errors >= 3 && !hasLoadedTile) setMapStatus(hasVisibleData() ? 'partial' : 'fallback');
     };
     const onLayerLoaded = (event: L.LeafletEvent) => {
       if (event.target !== activeLayer) return;
       if (statusTimer) window.clearTimeout(statusTimer);
-      const loaded = hasLoadedTile || Array.from(hostRef.current?.querySelectorAll<HTMLImageElement>('.leaflet-tile') ?? [])
-        .some((tile) => tile.complete && tile.naturalWidth > 0);
-      setMapStatus(!loaded ? 'fallback' : errors ? 'partial' : 'online');
+      setMapStatus(!hasVisibleData() ? 'fallback' : errors ? 'partial' : reducedDetail ? 'reduced' : 'online');
     };
     const onLoading = (event: L.LeafletEvent) => {
       if (event.target !== activeLayer) return;
       errors = 0;
       hasLoadedTile = false;
+      reducedDetail = false;
       setMapStatus('loading');
       waitForVisibleLayer();
     };
     tiles.on('tileload', onTileLoad).on('tileerror', onTileError).on('loading', onLoading).on('load', onLayerLoaded);
     imagery.on('tileload', onTileLoad).on('tileerror', onTileError).on('loading', onLoading).on('load', onLayerLoaded);
     imagery.addTo(map);
-    const switchLayer = (next: L.TileLayer) => {
+    const switchLayer = (next: L.GridLayer) => {
       if (next === activeLayer) return;
       map.removeLayer(activeLayer);
       activeLayer = next;
       errors = 0;
       hasLoadedTile = false;
+      reducedDetail = false;
       setMapStatus('loading');
       next.addTo(map);
       waitForVisibleLayer();
     };
     switchLayerRef.current = (layer) => switchLayer(layer === 'streets' ? tiles : imagery);
-    const handleZoom = () => {
-      // The satellite mosaic has no native tiles above zoom 14.
-      // Switch to detailed streets instead of enlarging a blurry image.
-      if (activeLayer === imagery && map.getZoom() > 14) setBaseLayer('streets');
-    };
-    map.on('zoomend', handleZoom);
     retryLayerRef.current = () => { activeLayer.redraw(); };
     waitForVisibleLayer();
 
     mapRef.current = map;
     const invalidateTimer = window.setTimeout(() => map.invalidateSize(), 60);
+    const preloadTimer = window.setTimeout(() => {
+      preloadSatelliteCache();
+      preloadStreetAtlas();
+    }, 1200);
     const resizeObserver = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => map.invalidateSize());
     resizeObserver?.observe(hostRef.current);
     return () => {
       window.clearTimeout(invalidateTimer);
+      window.clearTimeout(preloadTimer);
       resizeObserver?.disconnect();
       if (statusTimer) window.clearTimeout(statusTimer);
-      map.off('zoomend', handleZoom);
       tiles.off('tileload', onTileLoad).off('tileerror', onTileError).off('loading', onLoading).off('load', onLayerLoaded);
       imagery.off('tileload', onTileLoad).off('tileerror', onTileError).off('loading', onLoading).off('load', onLayerLoaded);
       map.remove();
@@ -151,7 +148,6 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
   useEffect(() => {
     const map = mapRef.current;
     if (map) {
-      if (baseLayer === 'satellite' && map.getZoom() > 14) map.setZoom(14, { animate: false });
       switchLayerRef.current?.(baseLayer);
     }
   }, [baseLayer]);
@@ -290,7 +286,7 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
           else setBaseLayer('streets');
         }}>Sokak haritası</button>
         <button type="button" aria-pressed={baseLayer === 'satellite'} onClick={() => {
-          if (baseLayer === 'satellite' && (mapStatus === 'partial' || mapStatus === 'fallback')) retryLayerRef.current?.();
+          if (baseLayer === 'satellite' && (mapStatus === 'partial' || mapStatus === 'fallback' || mapStatus === 'reduced')) retryLayerRef.current?.();
           else setBaseLayer('satellite');
         }}>Uydu görüntüsü</button>
         <button type="button" disabled={!places.length} onClick={() => {
@@ -298,7 +294,7 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
           if (map && places.length) {
             setShowPlaces(true);
             map.stop();
-            map.fitBounds(L.latLngBounds(places.map((place) => place.coordinates)).pad(0.12), { maxZoom: baseLayer === 'satellite' ? 14 : 16, animate: false });
+            map.fitBounds(L.latLngBounds(places.map((place) => place.coordinates)).pad(0.12), { maxZoom: 16, animate: false });
           }
         }}>Durakları göster</button>
         <button type="button" disabled={!places.some((place) => place.id === selectedId)} onClick={() => {
@@ -306,7 +302,7 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
           if (selected) {
             setShowPlaces(true);
             mapRef.current?.stop();
-            mapRef.current?.setView(selected.coordinates, selected.category === 'DOG' ? 13 : baseLayer === 'satellite' ? 14 : 16, { animate: false });
+            mapRef.current?.setView(selected.coordinates, selected.category === 'DOG' ? 13 : 16, { animate: false });
           }
         }}>Seçili durağa git</button>
         {userPosition && <button type="button" onClick={() => mapRef.current?.setView(userPosition, 15)}>Konumuma git</button>}
@@ -319,12 +315,14 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       <div ref={hostRef} className={`map-canvas ${baseLayer === 'satellite' ? 'satellite-active' : ''}`} role="region" aria-label="Diyarbakır haritası. Haritaya alternatif olarak yer listesi de kullanılabilir." />
       <div className={`map-network-badge ${mapStatus === 'fallback' ? 'is-fallback' : ''}`} aria-live="polite">
         <span className="network-dot" />
-        {mapStatus === 'fallback' ? 'Harita altlığı yüklenemedi' : mapStatus === 'partial' ? 'Harita kısmen yüklendi' : mapStatus === 'loading' ? 'Harita hazırlanıyor' : baseLayer === 'satellite' ? 'Uydu mozaiği · 2025' : 'Sokak haritası · Diyarbakır'}
+        {mapStatus === 'fallback' ? 'Harita altlığı yüklenemedi' : mapStatus === 'partial' ? 'Harita kısmen yüklendi' : mapStatus === 'reduced' ? 'Uydu · yerel düşük ayrıntı' : mapStatus === 'loading' ? 'Harita hazırlanıyor' : baseLayer === 'satellite' ? 'Uydu mozaiği · 2025' : 'Sokak haritası · OpenStreetMap'}
       </div>
       {mapStatus === 'fallback' && <div className="map-offline-note" role="status">Harita altlığı yüklenemedi. Duraklar ve yerel rotalar kullanılabilir. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button> {baseLayer === 'satellite' && <button type="button" onClick={() => setBaseLayer('streets')}>Sokak haritasına geç</button>}</div>}
       {mapStatus === 'partial' && <div className="map-offline-note" role="status">Bazı harita parçaları yüklenemedi. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
+      {mapStatus === 'reduced' && <div className="map-offline-note" role="status">Bazı uydu parçaları yerel, düşük ayrıntılı görüntüden gösteriliyor. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
     </div>
-      {baseLayer === 'satellite' && <p className="map-satellite-credit"><a href="https://cloudless.eox.at" target="_blank" rel="noopener noreferrer">EOxCloudless</a> by <a href="https://eox.at" target="_blank" rel="noopener noreferrer">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2025) · <a href="https://cloudless.eox.at/license-non-commercial" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> · Ticari olmayan kullanım. Uydu mozaiği 14. düzeye kadar ayrıntı sağlar. Daha fazla yakınlaştırınca sokak haritasına geçilir.</p>}
+      {baseLayer === 'satellite' && <p className="map-satellite-credit"><a href="https://cloudless.eox.at" target="_blank" rel="noopener noreferrer">EOxCloudless</a> by <a href="https://eox.at" target="_blank" rel="noopener noreferrer">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2025) · <a href="https://cloudless.eox.at/license-non-commercial" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> · Ticari olmayan kullanım. 14. düzeyden sonra aynı uydu görüntüsü büyütülür; yeni ayrıntı eklenmez.</p>}
+      {baseLayer === 'streets' && <p className="map-satellite-credit">Diyarbakır merkezinde yerel vektör harita kullanılır. Alan dışında çevrimiçi harita gerekir. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap katkıda bulunanları · ODbL</a></p>}
       {showNetwork && network && <p className="map-satellite-credit">Sarı çizgiler OSM yaya ağı verisini gösterir. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap katkıda bulunanları · ODbL</a></p>}
     </div>
   );
