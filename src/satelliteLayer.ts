@@ -25,6 +25,23 @@ function loadLocal(x: number, y: number): Promise<HTMLImageElement> {
   return result;
 }
 
+export async function satelliteFallbackUrl(coords: L.Coords): Promise<string> {
+  if (coords.z === 13 && cachedParent(coords.x, coords.y)) return localUrl(coords.x, coords.y);
+  const x = Math.floor(coords.x / 2), y = Math.floor(coords.y / 2);
+  if (coords.z !== 14 || !cachedParent(x, y)) throw new Error('Yerel uydu kapsamı dışında.');
+  const parent = await loadLocal(x, y);
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 256;
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('Harita çizimi desteklenmiyor.');
+  context.drawImage(parent, (coords.x % 2) * 128, (coords.y % 2) * 128, 128, 128, 0, 0, 256, 256);
+  return canvas.toDataURL('image/jpeg');
+}
+
+export function localSatelliteUrl(coords: L.Coords): string | null {
+  return coords.z === 13 && cachedParent(coords.x, coords.y) ? localUrl(coords.x, coords.y) : null;
+}
+
 /** Keep the small bundled regional mosaic available during a connection drop. */
 export function preloadSatelliteCache() {
   for (const [startX, startY] of [[5010, 3161], [5004, 3167]]) {

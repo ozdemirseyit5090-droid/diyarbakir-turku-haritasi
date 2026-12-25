@@ -35,6 +35,21 @@ export function preloadStreetAtlas() {
   void loadAtlas().catch(() => {});
 }
 
+/** Render an offline OSM tile for the native Leaflet image layer. */
+export async function streetFallbackUrl(coords: L.Coords): Promise<string> {
+  const crs = L.CRS.EPSG3857;
+  const origin = L.point(coords.x * 256, coords.y * 256);
+  const bounds = L.latLngBounds(crs.pointToLatLng(origin.add([0, 256]), coords.z),
+    crs.pointToLatLng(origin.add([256, 0]), coords.z));
+  if (!extent.overlaps(bounds)) throw new Error('Yerel harita kapsamı dışında.');
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 256;
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('Harita çizimi desteklenmiyor.');
+  drawAtlas(context, await loadAtlas(), coords, bounds);
+  return canvas.toDataURL('image/png');
+}
+
 function project(point: number[], zoom: number, origin: L.Point): L.Point {
   return L.CRS.EPSG3857.latLngToPoint(L.latLng(point[1]!, point[0]!), zoom).subtract(origin);
 }

@@ -3,8 +3,8 @@ import * as L from 'leaflet';
 import type { FeatureCollection, LineString } from 'geojson';
 import type { Place } from './data';
 import { categoryInfo } from './data';
-import { LocalStreetLayer, preloadStreetAtlas } from './localStreetLayer';
-import { SatelliteLayer, preloadSatelliteCache } from './satelliteLayer';
+import { streetFallbackUrl, preloadStreetAtlas } from './localStreetLayer';
+import { localSatelliteUrl, satelliteFallbackUrl, preloadSatelliteCache } from './satelliteLayer';
 import type { RouteResult } from './routes';
 
 type Props = {
@@ -43,22 +43,24 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       zoomControl: false,
       scrollWheelZoom: false,
       preferCanvas: true,
-      zoomAnimation: false,
-      fadeAnimation: false,
-      markerZoomAnimation: false,
+      zoomAnimation: true,
+      fadeAnimation: true,
+      markerZoomAnimation: true,
     });
     L.control.zoom({ position: 'topright' }).addTo(map);
-    const tiles = new LocalStreetLayer({
+    const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap katkıda bulunanları</a> · ODbL',
       updateWhenIdle: true,
     });
-    const imagery = new SatelliteLayer({
+    const imagery = L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg', {
       maxNativeZoom: 14,
       maxZoom: 19,
-      attribution: '<a href="https://cloudless.eox.at">EOxCloudless</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2025) · <a href="https://cloudless.eox.at/license-non-commercial">CC BY-NC-SA 4.0</a>',
+      attribution: '<a href="https://cloudless.eox.at">EOxCloudless</a> · EOX IT Services GmbH · Modified Copernicus Sentinel data 2025 · <a href="https://cloudless.eox.at/license-non-commercial">CC BY-NC-SA 4.0</a> · Yıllık mozaik',
       updateWhenIdle: true,
     });
+    const satelliteUrl = imagery.getTileUrl.bind(imagery);
+    imagery.getTileUrl = (coords: L.Coords) => localSatelliteUrl(coords) ?? satelliteUrl(coords);
     let activeLayer: L.GridLayer = imagery;
     let errors = 0;
     let hasLoadedTile = false;
@@ -81,6 +83,16 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
     };
     const onTileError = (event: L.TileErrorEvent) => {
       if (event.target !== activeLayer) return;
+      if (event.tile instanceof HTMLImageElement && !event.tile.dataset.fallback) {
+        const tile = event.tile;
+        tile.dataset.fallback = 'true';
+        const fallback = activeLayer === imagery
+          ? satelliteFallbackUrl(event.coords)
+          : streetFallbackUrl(event.coords);
+        void fallback.then((url) => {
+          if (tile.isConnected && event.target === activeLayer) tile.src = url;
+        }).catch(() => { /* The visible error message handles uncovered areas. */ });
+      }
       errors++;
       if (errors >= 3 && !hasLoadedTile) setMapStatus(hasVisibleData() ? 'partial' : 'fallback');
     };
@@ -88,6 +100,8 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       if (event.target !== activeLayer) return;
       if (statusTimer) window.clearTimeout(statusTimer);
       setMapStatus(!hasVisibleData() ? 'fallback' : errors ? 'partial' : reducedDetail ? 'reduced' : 'online');
+      const previous = activeLayer === imagery ? tiles : imagery;
+      if (map.hasLayer(previous)) map.removeLayer(previous);
     };
     const onLoading = (event: L.LeafletEvent) => {
       if (event.target !== activeLayer) return;
@@ -102,14 +116,19 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
     imagery.addTo(map);
     const switchLayer = (next: L.GridLayer) => {
       if (next === activeLayer) return;
-      map.removeLayer(activeLayer);
       activeLayer = next;
       errors = 0;
       hasLoadedTile = false;
       reducedDetail = false;
       setMapStatus('loading');
-      next.addTo(map);
+      if (!map.hasLayer(next)) next.addTo(map);
+      next.bringToFront();
       waitForVisibleLayer();
+      window.setTimeout(() => {
+        if (activeLayer !== next || !mapRef.current) return;
+        const previous = next === imagery ? tiles : imagery;
+        if (map.hasLayer(previous)) map.removeLayer(previous);
+      }, 8000);
     };
     switchLayerRef.current = (layer) => switchLayer(layer === 'streets' ? tiles : imagery);
     retryLayerRef.current = () => { activeLayer.redraw(); };
