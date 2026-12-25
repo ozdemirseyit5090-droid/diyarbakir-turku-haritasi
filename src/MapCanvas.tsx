@@ -29,7 +29,7 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
   const hadUserPositionRef = useRef(false);
   const previousSelectionRef = useRef<string | null>(null);
   const callbackRef = useRef(onSelect);
-  const [mapStatus, setMapStatus] = useState<'loading' | 'online' | 'fallback'>('loading');
+  const [mapStatus, setMapStatus] = useState<'loading' | 'online' | 'partial' | 'fallback'>('loading');
   const [baseLayer, setBaseLayer] = useState<'streets' | 'satellite'>('satellite');
   const [showNetwork, setShowNetwork] = useState(false);
   const [showPlaces, setShowPlaces] = useState(true);
@@ -46,6 +46,9 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       zoomControl: false,
       scrollWheelZoom: false,
       preferCanvas: true,
+      zoomAnimation: false,
+      fadeAnimation: false,
+      markerZoomAnimation: false,
     });
     L.control.zoom({ position: 'topright' }).addTo(map);
     const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -68,8 +71,6 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       }
       return remoteTileUrl(coords);
     };
-    imagery.addTo(map);
-
     let activeLayer: L.TileLayer = imagery;
     let errors = 0;
     let hasLoadedTile = false;
@@ -77,19 +78,24 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
     const waitForVisibleLayer = () => {
       if (statusTimer) window.clearTimeout(statusTimer);
       statusTimer = window.setTimeout(() => {
-        if (!hasLoadedTile) setMapStatus('fallback');
+        setMapStatus(hasLoadedTile ? 'partial' : 'fallback');
       }, 5000);
     };
     const onTileLoad = (event: L.TileEvent) => {
       if (event.target !== activeLayer) return;
       hasLoadedTile = true;
-      if (statusTimer) window.clearTimeout(statusTimer);
-      setMapStatus('online');
     };
     const onTileError = (event: L.TileErrorEvent) => {
       if (event.target !== activeLayer) return;
       errors++;
       if (errors >= 3 && !hasLoadedTile) setMapStatus('fallback');
+    };
+    const onLayerLoaded = (event: L.LeafletEvent) => {
+      if (event.target !== activeLayer) return;
+      if (statusTimer) window.clearTimeout(statusTimer);
+      const loaded = hasLoadedTile || Array.from(hostRef.current?.querySelectorAll<HTMLImageElement>('.leaflet-tile') ?? [])
+        .some((tile) => tile.complete && tile.naturalWidth > 0);
+      setMapStatus(!loaded ? 'fallback' : errors ? 'partial' : 'online');
     };
     const onLoading = (event: L.LeafletEvent) => {
       if (event.target !== activeLayer) return;
@@ -98,8 +104,9 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       setMapStatus('loading');
       waitForVisibleLayer();
     };
-    tiles.on('tileload', onTileLoad).on('tileerror', onTileError).on('loading', onLoading);
-    imagery.on('tileload', onTileLoad).on('tileerror', onTileError).on('loading', onLoading);
+    tiles.on('tileload', onTileLoad).on('tileerror', onTileError).on('loading', onLoading).on('load', onLayerLoaded);
+    imagery.on('tileload', onTileLoad).on('tileerror', onTileError).on('loading', onLoading).on('load', onLayerLoaded);
+    imagery.addTo(map);
     const switchLayer = (next: L.TileLayer) => {
       if (next === activeLayer) return;
       map.removeLayer(activeLayer);
@@ -129,8 +136,8 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       resizeObserver?.disconnect();
       if (statusTimer) window.clearTimeout(statusTimer);
       map.off('zoomend', handleZoom);
-      tiles.off('tileload', onTileLoad).off('tileerror', onTileError).off('loading', onLoading);
-      imagery.off('tileload', onTileLoad).off('tileerror', onTileError).off('loading', onLoading);
+      tiles.off('tileload', onTileLoad).off('tileerror', onTileError).off('loading', onLoading).off('load', onLayerLoaded);
+      imagery.off('tileload', onTileLoad).off('tileerror', onTileError).off('loading', onLoading).off('load', onLayerLoaded);
       map.remove();
       mapRef.current = null;
       switchLayerRef.current = null;
@@ -160,10 +167,9 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       if (filter !== 'all' && place.category !== filter && !isRouteStop) continue;
       const category = categoryInfo[place.category];
       const marker = L.marker(place.coordinates, {
-        zIndexOffset: place.id === selectedId ? 1000 : isRouteStop ? 500 : 0,
         icon: L.divIcon({
           className: 'diturkat-pin-wrap',
-          html: `<span class="diturkat-pin ${place.id === selectedId ? 'is-selected' : ''} ${isRouteStop ? 'is-route-stop' : ''}" style="--pin-color:${isRouteStop ? '#3278c8' : category.color}"><i></i></span>`,
+          html: `<span class="diturkat-pin" style="--pin-color:${category.color}"><i></i></span>`,
           iconSize: [28, 36],
           iconAnchor: [14, 31],
         }),
@@ -176,6 +182,18 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       marker.addTo(map);
       markerLayersRef.current.set(place.id, marker);
     }
+  }, [places, filter, routeStopIds, showPlaces]);
+
+  useEffect(() => {
+    markerLayersRef.current.forEach((marker, id) => {
+      const selected = id === selectedId;
+      const routeStop = routeStopIds.includes(id);
+      const pin = marker.getElement()?.querySelector('.diturkat-pin');
+      pin?.classList.toggle('is-selected', selected);
+      pin?.classList.toggle('is-route-stop', routeStop);
+      marker.setZIndexOffset(selected ? 1000 : routeStop ? 500 : 0);
+      marker.getElement()?.setAttribute('aria-current', selected ? 'true' : 'false');
+    });
   }, [places, filter, selectedId, routeStopIds, showPlaces]);
 
   useEffect(() => {
@@ -254,6 +272,7 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
     const changed = previousSelectionRef.current !== selectedId;
     previousSelectionRef.current = selectedId;
     if (!selected || (route && (!changed || map.getBounds().contains(selected.coordinates)))) return;
+    map.stop();
     // Long pans can leave the viewport between distant regions while tiles
     // load. Reframe immediately when moving between the city and Karacadağ.
     if (map.getCenter().distanceTo(selected.coordinates) > 5000) {
@@ -266,15 +285,29 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
   return (
     <div className="map-workbench">
       <div className="map-layer-switch" role="group" aria-label="Harita görünümü">
-        <button type="button" aria-pressed={baseLayer === 'streets'} onClick={() => setBaseLayer('streets')}>Sokak haritası</button>
-        <button type="button" aria-pressed={baseLayer === 'satellite'} onClick={() => setBaseLayer('satellite')}>Uydu görüntüsü</button>
+        <button type="button" aria-pressed={baseLayer === 'streets'} onClick={() => {
+          if (baseLayer === 'streets' && (mapStatus === 'partial' || mapStatus === 'fallback')) retryLayerRef.current?.();
+          else setBaseLayer('streets');
+        }}>Sokak haritası</button>
+        <button type="button" aria-pressed={baseLayer === 'satellite'} onClick={() => {
+          if (baseLayer === 'satellite' && (mapStatus === 'partial' || mapStatus === 'fallback')) retryLayerRef.current?.();
+          else setBaseLayer('satellite');
+        }}>Uydu görüntüsü</button>
         <button type="button" disabled={!places.length} onClick={() => {
           const map = mapRef.current;
-          if (map && places.length) map.fitBounds(L.latLngBounds(places.map((place) => place.coordinates)).pad(0.12), { maxZoom: 15 });
+          if (map && places.length) {
+            setShowPlaces(true);
+            map.stop();
+            map.fitBounds(L.latLngBounds(places.map((place) => place.coordinates)).pad(0.12), { maxZoom: baseLayer === 'satellite' ? 14 : 16, animate: false });
+          }
         }}>Durakları göster</button>
         <button type="button" disabled={!places.some((place) => place.id === selectedId)} onClick={() => {
           const selected = places.find((place) => place.id === selectedId);
-          if (selected) mapRef.current?.setView(selected.coordinates, selected.category === 'DOG' ? 13 : baseLayer === 'satellite' ? 14 : 16);
+          if (selected) {
+            setShowPlaces(true);
+            mapRef.current?.stop();
+            mapRef.current?.setView(selected.coordinates, selected.category === 'DOG' ? 13 : baseLayer === 'satellite' ? 14 : 16, { animate: false });
+          }
         }}>Seçili durağa git</button>
         {userPosition && <button type="button" onClick={() => mapRef.current?.setView(userPosition, 15)}>Konumuma git</button>}
       </div>
@@ -286,9 +319,10 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       <div ref={hostRef} className={`map-canvas ${baseLayer === 'satellite' ? 'satellite-active' : ''}`} role="region" aria-label="Diyarbakır haritası. Haritaya alternatif olarak yer listesi de kullanılabilir." />
       <div className={`map-network-badge ${mapStatus === 'fallback' ? 'is-fallback' : ''}`} aria-live="polite">
         <span className="network-dot" />
-        {mapStatus === 'fallback' ? 'Harita altlığı yüklenemedi' : mapStatus === 'loading' ? 'Harita hazırlanıyor' : baseLayer === 'satellite' ? 'Uydu mozaiği · 2025' : 'Sokak haritası · Diyarbakır'}
+        {mapStatus === 'fallback' ? 'Harita altlığı yüklenemedi' : mapStatus === 'partial' ? 'Harita kısmen yüklendi' : mapStatus === 'loading' ? 'Harita hazırlanıyor' : baseLayer === 'satellite' ? 'Uydu mozaiği · 2025' : 'Sokak haritası · Diyarbakır'}
       </div>
       {mapStatus === 'fallback' && <div className="map-offline-note" role="status">Harita altlığı yüklenemedi. Duraklar ve yerel rotalar kullanılabilir. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button> {baseLayer === 'satellite' && <button type="button" onClick={() => setBaseLayer('streets')}>Sokak haritasına geç</button>}</div>}
+      {mapStatus === 'partial' && <div className="map-offline-note" role="status">Bazı harita parçaları yüklenemedi. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
     </div>
       {baseLayer === 'satellite' && <p className="map-satellite-credit"><a href="https://cloudless.eox.at" target="_blank" rel="noopener noreferrer">EOxCloudless</a> by <a href="https://eox.at" target="_blank" rel="noopener noreferrer">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2025) · <a href="https://cloudless.eox.at/license-non-commercial" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> · Ticari olmayan kullanım. Uydu mozaiği 14. düzeye kadar ayrıntı sağlar. Daha fazla yakınlaştırınca sokak haritasına geçilir.</p>}
       {showNetwork && network && <p className="map-satellite-credit">Sarı çizgiler OSM yaya ağı verisini gösterir. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap katkıda bulunanları · ODbL</a></p>}

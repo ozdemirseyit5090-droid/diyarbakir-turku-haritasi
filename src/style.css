@@ -120,6 +120,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .leaflet-bar { border: 1px solid rgba(107, 109, 94, .22) !important; box-shadow: 0 2px 7px rgba(37, 49, 41, .1) !important; }
 .leaflet-bar a { color: #344b40 !important; background: rgba(250, 248, 241, .95) !important; border-bottom-color: #e3decf !important; }
 .leaflet-bar a:hover { background: white !important; }
+.leaflet-bar a { width: 38px !important; height: 38px !important; line-height: 38px !important; }
+.leaflet-bar a:focus-visible { outline: 3px solid #b66e45; outline-offset: 2px; }
 .diturkat-pin-wrap { border: 0 !important; background: none !important; }
 .diturkat-pin { width: 27px; height: 27px; display: grid; place-items: center; position: relative; border: 2px solid #fcfaf4; border-radius: 50% 50% 50% 3px; background: var(--pin-color); box-shadow: 0 3px 9px rgba(28, 41, 34, .34); transform: rotate(-45deg); transition: transform .15s ease, box-shadow .15s ease; }
 .diturkat-pin i { width: 6px; height: 6px; display: block; border-radius: 50%; background: #fffdf8; }

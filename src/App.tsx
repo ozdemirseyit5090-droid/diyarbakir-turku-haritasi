@@ -559,17 +559,18 @@ export default function App() {
     }
   }, [visiblePlaces, selectedPlaceId]);
 
+  const routeOrigin = routeFromLocation ? userPosition : null;
   useEffect(() => {
     if (!activeRoute) return;
     const routePlaces = activeRoute.stops.map((id) => places.find((place) => place.id === id)).filter((place): place is Place => Boolean(place));
-    if (routeFromLocation && !userPosition) {
+    if (routeFromLocation && !routeOrigin) {
       setRouteResult(null);
       setRouteLoading(false);
       setRouteError('Bu rotayı çizmek için önce tarayıcı konum izni vermelisin.');
       return;
     }
     const routePoints: RoutePoint[] = [
-      ...(routeFromLocation && userPosition ? [{ coordinates: userPosition, shortName: 'Konumum' }] : []),
+      ...(routeFromLocation && routeOrigin ? [{ coordinates: routeOrigin, shortName: 'Konumum' }] : []),
       ...routePlaces,
     ];
     setRouteError('');
@@ -601,7 +602,7 @@ export default function App() {
     // second. Live-position updates therefore have a small debounce window.
     }, routeMode === 'driving' ? 1200 : 24);
     return () => { window.clearTimeout(timer); controller.abort(); };
-  }, [activeRoute, network, networkFailed, routeMode, routeFromLocation, userPosition]);
+  }, [activeRoute, network, networkFailed, routeMode, routeFromLocation, routeOrigin]);
 
   const changeMode = (nextMode: Mode) => {
     if (nextMode !== 'songs') setPlayingSongId(null);
