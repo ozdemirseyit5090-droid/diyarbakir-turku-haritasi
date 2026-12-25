@@ -30,6 +30,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
   const callbackRef = useRef(onSelect);
   const [mapStatus, setMapStatus] = useState<'loading' | 'online' | 'reduced' | 'partial' | 'fallback'>('loading');
   const [baseLayer, setBaseLayer] = useState<'streets' | 'satellite'>('satellite');
+  const [zoom, setZoom] = useState(14);
 
   useEffect(() => { callbackRef.current = onSelect; }, [onSelect]);
 
@@ -39,7 +40,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       center: [37.9066, 40.235],
       zoom: 14,
       minZoom: 11,
-      maxZoom: arcgisImageryKey ? 19 : 14,
+      maxZoom: 19,
       zoomControl: false,
       scrollWheelZoom: false,
       preferCanvas: true,
@@ -47,6 +48,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       fadeAnimation: true,
       markerZoomAnimation: true,
     });
+    map.on('zoomend', () => setZoom(map.getZoom()));
     L.control.zoom({ position: 'topright' }).addTo(map);
     L.control.scale({ position: 'bottomleft', imperial: false }).addTo(map);
     const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -120,11 +122,8 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       map.stop();
       if (map.hasLayer(activeLayer)) map.removeLayer(activeLayer);
       activeLayer = next;
-      // Sentinel-2 has no additional detail beyond the native mosaic.
-      if (next === imagery && !arcgisImageryKey && map.getZoom() > 14) {
-        map.setView(map.getCenter(), 14, { animate: false });
-      }
-      map.setMaxZoom(next === imagery && !arcgisImageryKey ? 14 : 19);
+      // Leaflet scales native z14 satellite tiles at higher zoom levels.
+      // Keep the current zoom when switching between the two base layers.
       errors = 0;
       hasLoadedTile = false;
       reducedDetail = false;
@@ -278,7 +277,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
         }}>Uydu görüntüsü</button>
       </div>
     <div className="map-frame" aria-label="Diyarbakır etkileşimli kültür atlası">
-      <div ref={hostRef} className={`map-canvas ${baseLayer === 'satellite' ? 'satellite-active' : ''}`} role="region" aria-label="Diyarbakır haritası. Haritaya alternatif olarak yer listesi de kullanılabilir." />
+      <div ref={hostRef} data-zoom={zoom} className={`map-canvas ${baseLayer === 'satellite' ? 'satellite-active' : ''}`} role="region" aria-label="Diyarbakır haritası. Haritaya alternatif olarak yer listesi de kullanılabilir." />
       {baseLayer === 'satellite' && <div className="satellite-indicator" aria-hidden="true">Uydu · {arcgisImageryKey ? 'ArcGIS Imagery' : 'Sentinel-2 · 2025'}</div>}
       {mapStatus === 'fallback' && <div className="map-offline-note" role="status">Harita yüklenemedi. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
       {mapStatus === 'partial' && <div className="map-offline-note" role="status">Bazı harita parçaları yüklenemedi. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
@@ -286,7 +285,9 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
     </div>
       {baseLayer === 'satellite' && <p className="map-satellite-credit">{arcgisImageryKey
         ? 'ArcGIS görüntüsü gösteriliyor. Çekim tarihi ve ayrıntı düzeyi bölgeye göre değişebilir.'
-        : 'Sentinel-2 2025 yıllık uydu mozaiği · Yakınlaştırma 14. düzeyle sınırlıdır. Görüntü canlı değildir.'}</p>}
+        : zoom > 14
+          ? 'Sentinel-2 2025 · Görüntü büyütülüyor. 14. düzeyden sonra yeni ayrıntı eklenmez.'
+          : 'Sentinel-2 2025 yıllık uydu mozaiği · Görüntü canlı değildir.'}</p>}
     </div>
   );
 }

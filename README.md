@@ -42,7 +42,8 @@ Vektör verisini yeniden üretmek için `python scripts/build-street-atlas.py
 --download` komutu ilgili OSM alanlarını indirip yerel dosyaları oluşturur.
 İndirilen XML dosyaları geçici `tmp/osm-map/` klasöründe tutulur.
 Uydu katmanı yakınlaştırmada seçili kalır. EOxCloudless Sentinel-2 mozaiği
-14. düzeyde durur. Diyarbakır merkezi ve Karacadağ çevresi için bu düzeydeki
+14. düzeyden sonra büyütülür, yeni ayrıntı eklenmez. Harita 19. düzeye kadar
+yakınlaştırılabilir. Diyarbakır merkezi ve Karacadağ çevresi için 14. düzeydeki
 karolar yerel olarak da bulunur. Görüntünün doğal çözünürlüğü yaklaşık 10 metredir.
 
 Daha ayrıntılı görüntü için bir ArcGIS Location Platform veya ArcGIS Online

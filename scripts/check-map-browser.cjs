@@ -52,7 +52,7 @@ async function main() {
     const f=frame.getBoundingClientRect(), c=canvas.getBoundingClientRect();
     const attr=canvas.querySelector('.leaflet-control-attribution')?.getBoundingClientRect();
     return { selected: [...document.querySelectorAll('.map-layer-switch button')].map(b=>b.getAttribute('aria-pressed')),
-      overflow: getComputedStyle(canvas).overflow, position: getComputedStyle(canvas).position,
+      zoom: Number(canvas.dataset.zoom), overflow: getComputedStyle(canvas).overflow, position: getComputedStyle(canvas).position,
       frameHeight:f.height, canvasHeight:c.height, attributionInside: !!attr && attr.bottom<=f.bottom+1 && attr.top>=f.top-1,
       layers:canvas.querySelectorAll('.leaflet-tile-pane > .leaflet-layer').length,
       tiles:canvas.querySelectorAll('.leaflet-tile-loaded').length,
@@ -60,8 +60,11 @@ async function main() {
   await call('Page.enable');
   for (const [width, height] of [[774, 632], [390, 844], [1365, 900]]) {
     await call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
-    await call('Page.navigate', { url: (process.env.ATLAS_URL || 'http://127.0.0.1:4175/') + '#atlas' });
-    for (let i = 0; i < 60 && !await evaluate("!!document.querySelector('.map-canvas.leaflet-container')"); i++) await sleep(250);
+    const url = new URL(process.env.ATLAS_URL || 'http://127.0.0.1:4175/');
+    url.searchParams.set('viewport', String(width));
+    url.hash = 'atlas';
+    await call('Page.navigate', { url: url.toString() });
+    for (let i = 0; i < 60 && !await evaluate(`location.search.includes('viewport=${width}') && !!document.querySelector('.map-canvas.leaflet-container')`); i++) await sleep(250);
     for (const [button, zoom] of [[0, 2], [1, 0], [0, 0], [1, 0]]) {
       await click('.map-layer-switch button', button);
       await sleep(900);
@@ -79,6 +82,22 @@ async function main() {
         fs.writeFileSync(`tmp/map-fixed-${button}.png`, Buffer.from(screenshot.data, 'base64'));
       }
     }
+    let beforeZoom = await inspect();
+    while (beforeZoom.zoom > 16) {
+      await click('.leaflet-control-zoom-out'); await sleep(550);
+      beforeZoom = await inspect();
+    }
+    for (let i = 0; i < 3; i++) { await click('.leaflet-control-zoom-in'); await sleep(550); }
+    const zoomed = await inspect();
+    if (zoomed.zoom !== Math.min(19, beforeZoom.zoom + 3) || zoomed.selected[1] !== 'true' || !zoomed.tiles)
+      throw new Error('Uydu yakınlaştırması çalışmadı.');
+    await click('.map-layer-switch button', 0); await sleep(700);
+    await click('.map-layer-switch button', 1); await sleep(700);
+    const switched = await inspect();
+    if (switched.zoom !== zoomed.zoom || switched.selected[1] !== 'true' || !switched.tiles)
+      throw new Error('Katman değişiminde yakınlaştırma korunmadı.');
+    for (let i = 0; i < 3; i++) { await click('.leaflet-control-zoom-out'); await sleep(550); }
+    if ((await inspect()).zoom !== beforeZoom.zoom) throw new Error('Uzaklaştırma çalışmadı.');
     const streetIndex = await evaluate("[...document.querySelectorAll('.place-chip')].findIndex(e=>e.textContent.includes('Suriçi Sokakları'))");
     if (streetIndex < 0) throw new Error('Suriçi Sokakları durağı bulunamadı.');
     await click('.place-chip', streetIndex);
