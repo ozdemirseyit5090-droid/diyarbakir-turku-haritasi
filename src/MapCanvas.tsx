@@ -6,6 +6,7 @@ import { categoryInfo } from './data';
 import { streetFallbackUrl, preloadStreetAtlas } from './localStreetLayer';
 import { arcgisImageryKey, localSatelliteUrl, satelliteAttribution, satelliteTileUrl, satelliteFallbackUrl, preloadSatelliteCache } from './satelliteLayer';
 import { findRecentSatellite, recentAttribution, satelliteRegion } from './recentSatellite';
+import { cityDetailAttribution, cityDetailBounds, cityDetailTiles } from './diyarbakirImagery';
 import type { RouteResult } from './routes';
 
 type Props = {
@@ -37,6 +38,8 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
   const [mapStatus, setMapStatus] = useState<'loading' | 'online' | 'reduced' | 'partial' | 'fallback'>('loading');
   const [baseLayer, setBaseLayer] = useState<'streets' | 'satellite'>('satellite');
   const [zoom, setZoom] = useState(14);
+  const [detailStatus, setDetailStatus] = useState<'loading' | 'ready' | 'partial' | 'unavailable'>('loading');
+  const [detailInView, setDetailInView] = useState(true);
   const [satelliteMode, setSatelliteMode] = useState<'recent' | 'mosaic'>('mosaic');
   const [arcgisKey, setArcgisKey] = useState(arcgisImageryKey);
   const [keyInput, setKeyInput] = useState('');
@@ -60,6 +63,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       markerZoomAnimation: true,
     });
     map.on('zoomend', () => setZoom(map.getZoom()));
+    map.on('moveend', () => setDetailInView(map.getBounds().intersects(L.latLngBounds(cityDetailBounds))));
     L.control.zoom({ position: 'topright' }).addTo(map);
     L.control.scale({ position: 'bottomleft', imperial: false }).addTo(map);
     const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -73,6 +77,28 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       attribution: satelliteAttribution(),
       updateWhenIdle: true,
     });
+    // Transparent Maxar tiles sit over the global mosaic. Areas outside the
+    // published scene footprints remain visible in the underlying layer.
+    const cityDetail = L.tileLayer(cityDetailTiles, {
+      minZoom: 14,
+      maxZoom: 19,
+      maxNativeZoom: 19,
+      bounds: L.latLngBounds(cityDetailBounds),
+      attribution: cityDetailAttribution,
+      updateWhenIdle: true,
+      zIndex: 2,
+    });
+    let detailLoads = 0;
+    let detailErrors = 0;
+    cityDetail.on('loading', () => {
+      detailLoads = 0;
+      detailErrors = 0;
+      setDetailStatus('loading');
+    }).on('tileload', () => { detailLoads++; })
+      .on('tileerror', () => { detailErrors++; })
+      .on('load', () => {
+        setDetailStatus(detailLoads ? (detailErrors ? 'partial' : 'ready') : 'unavailable');
+      });
     let recentUrl: string | null = null;
     let request: AbortController | null = null;
     let refreshTimer: number | undefined;
@@ -83,11 +109,13 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
         ?? L.Util.template(satelliteTileUrl(arcgisKeyRef.current), { x: coords.x, y: coords.y, z: coords.z });
     const changeImagerySource = (url: string | null) => {
       const wasVisible = map.hasLayer(imagery);
+      if (map.hasLayer(cityDetail)) map.removeLayer(cityDetail);
       if (wasVisible) map.removeLayer(imagery);
       recentUrl = url;
       imagery.options.maxNativeZoom = url ? 14 : arcgisKeyRef.current ? 19 : 14;
       imagery.options.attribution = url ? recentAttribution : satelliteAttribution(arcgisKeyRef.current);
       if (wasVisible) imagery.addTo(map);
+      if (wasVisible && !url && !arcgisKeyRef.current) cityDetail.addTo(map);
     };
     changeArcgisKeyRef.current = (key) => {
       arcgisKeyRef.current = key;
@@ -192,11 +220,13 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
     tiles.on('tileload', onTileLoad).on('tileerror', onTileError).on('loading', onLoading).on('load', onLayerLoaded);
     imagery.on('tileload', onTileLoad).on('tileerror', onTileError).on('loading', onLoading).on('load', onLayerLoaded);
     imagery.addTo(map);
+    if (!arcgisKeyRef.current) cityDetail.addTo(map);
     const switchLayer = (next: L.GridLayer) => {
       if (next === activeLayer) return;
       // A previous GridLayer can still be loading or animating. Remove it
       // before changing zoom limits so street and satellite tiles never mix.
       map.stop();
+      if (map.hasLayer(cityDetail)) map.removeLayer(cityDetail);
       if (map.hasLayer(activeLayer)) map.removeLayer(activeLayer);
       activeLayer = next;
       // Leaflet scales native z14 satellite tiles at higher zoom levels.
@@ -206,6 +236,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       reducedDetail = false;
       setMapStatus('loading');
       next.addTo(map);
+      if (next === imagery && !recentUrl && !arcgisKeyRef.current) cityDetail.addTo(map);
       waitForVisibleLayer();
     };
     switchLayerRef.current = (layer) => switchLayer(layer === 'streets' ? tiles : imagery);
@@ -399,7 +430,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
           if (satelliteMode === 'recent') refreshSatelliteRef.current?.('recent');
           else setSatelliteMode('recent');
         }}>Son çekim</button>
-        <button type="button" aria-pressed={satelliteMode === 'mosaic'} onClick={() => setSatelliteMode('mosaic')}>{arcgisKey ? 'Esri uydu' : 'Sentinel mozaik'}</button>
+        <button type="button" aria-pressed={satelliteMode === 'mosaic'} onClick={() => setSatelliteMode('mosaic')}>{arcgisKey ? 'Esri uydu' : 'Bölgesel uydu'}</button>
       </div>}
       {baseLayer === 'satellite' && <details className="satellite-provider-settings">
         <summary>Eski Esri uydu görünümü</summary>
@@ -416,7 +447,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       </details>}
     <div className="map-frame" aria-label="Diyarbakır etkileşimli kültür atlası">
       <div ref={hostRef} data-zoom={zoom} className={`map-canvas ${baseLayer === 'satellite' ? 'satellite-active' : ''}`} role="region" aria-label="Diyarbakır haritası. Haritaya alternatif olarak yer listesi de kullanılabilir." />
-      {baseLayer === 'satellite' && <div className="satellite-indicator" aria-hidden="true">Uydu · {satelliteMode === 'recent' && recentInfo.status === 'ready' ? 'NASA HLS' : arcgisKey ? 'ArcGIS Imagery' : 'Sentinel-2 · 2025'}</div>}
+      {baseLayer === 'satellite' && <div className="satellite-indicator" aria-hidden="true">Uydu · {satelliteMode === 'recent' && recentInfo.status === 'ready' ? 'NASA HLS' : arcgisKey ? 'ArcGIS Imagery' : satelliteMode === 'mosaic' && detailInView && zoom >= 14 && (detailStatus === 'ready' || detailStatus === 'partial') ? 'Maxar + Sentinel' : 'Sentinel-2 · 2025'}</div>}
       {mapStatus === 'fallback' && <div className="map-offline-note" role="status">Harita yüklenemedi. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
       {mapStatus === 'partial' && <div className="map-offline-note" role="status">Bazı harita parçaları yüklenemedi. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
       {mapStatus === 'reduced' && <div className="map-offline-note" role="status">Bazı uydu parçaları yerel, düşük ayrıntılı görüntüden gösteriliyor. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
@@ -428,6 +459,8 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
             : <>Son çekim alınamadı. Ayrıntılı mozaik gösteriliyor. <button type="button" onClick={() => refreshSatelliteRef.current?.('recent')}>Yeniden dene</button></>
         : arcgisKey
         ? 'ArcGIS görüntüsü gösteriliyor. Çekim tarihi ve ayrıntı düzeyi bölgeye göre değişebilir.'
+        : detailInView && zoom >= 14 && (detailStatus === 'ready' || detailStatus === 'partial')
+          ? <>Diyarbakır merkezinde Maxar / Vantor · 18.06.2022, deprem öncesi görüntü · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a> · <a href="https://api.imagery.hotosm.org/stac/collections/maxar-opendata" target="_blank" rel="noreferrer">OpenAerialMap kayıtları</a>. Kapsam dışında Sentinel-2 gösterilir.</>
         : zoom > 14
           ? 'Sentinel-2 2025 · Görüntü büyütülüyor. 14. düzeyden sonra yeni ayrıntı eklenmez.'
           : 'Sentinel-2 2025 yıllık uydu mozaiği · Görüntü canlı değildir.'}</div>}

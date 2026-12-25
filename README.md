@@ -72,6 +72,22 @@ gösterilir. ArcGIS görüntülerinin tarihi ve çözünürlüğü bölgeye gör
 
 EOxCloudless 2025 mozaiği CC BY-NC-SA 4.0 koşullarına tabidir. Ticari olmayan kullanım ve harita üzerindeki atıf gerekir. [EOX lisans koşulları](https://cloudless.eox.at/documentation/license) · [NASA HLS](https://hls.gsfc.nasa.gov/) · [TiTiler-CMR örneği](https://developmentseed.org/titiler-cmr/1.1.7/api/visualizing_orbital_swath_data/). Yürüyüş çizgileri yerel OSM yaya ağı kesitinden hesaplanır; kapsam dışındaki yerlere uydurma yol eklenmez. Otomobil rotası OSRM demo hizmetini kullanır; canlı trafik veya saha erişilebilirliği garantisi vermez.
 
+### Diyarbakır merkezinde ayrıntılı uydu görüntüsü
+
+Varsayılan bölgesel uydu görünümü, merkezde OpenAerialMap kataloğundaki
+Maxar Open Data görüntülerini EOxCloudless üzerine yerleştirir. Maxar
+çekimleri 18 Haziran 2022 tarihlidir ve yaklaşık 37 cm yer örnekleme
+aralığına sahiptir. Deprem öncesi görüntüler güncel yapı durumunu göstermez.
+Katalog kapsamı dışında ve düşük yakınlaştırma düzeylerinde Sentinel-2
+mozaiği kullanılır. Karacadağ için bu yüksek çözünürlüklü kapsam yoktur.
+
+Maxar görüntüleri [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
+lisansındadır. EOxCloudless da ticari olmayan kullanımla sınırlıdır. Ticari
+yayın için ayrıca uygun lisans gerekir.
+[Maxar katalog künyesi](https://api.imagery.hotosm.org/stac/collections/maxar-opendata)
+ve [olay koleksiyonu](https://maxar-opendata.s3.amazonaws.com/events/Kahramanmaras-turkey-earthquake-23/collection.json).
+Kullanılan sahne kimlikleri `src/diyarbakirImagery.ts` dosyasındadır.
+
 ## Kontroller
 
 ```powershell

@@ -68,6 +68,31 @@ async function main() {
     if (!await evaluate("document.querySelectorAll('.satellite-mode-switch button')[1]?.getAttribute('aria-pressed') === 'true'"))
       throw new Error('Ayrıntılı uydu görünümü varsayılan değil.');
     if (width === 774) {
+      if (process.env.DETAIL_SCREENSHOT) {
+        let detail = 0;
+        for (let i = 0; i < 120 && !detail; i++) {
+          detail = await evaluate("[...document.querySelectorAll('img.leaflet-tile')].filter(i=>i.src.includes('tiles.imagery.hotosm.org') && i.complete && i.naturalWidth>0).length");
+          if (!detail) await sleep(500);
+        }
+        console.log('Maxar yüklü karolar', detail);
+        if (!detail) throw new Error('Maxar ayrıntı katmanı yüklenemedi.');
+        await evaluate("document.querySelector('.map-frame')?.scrollIntoView({block:'center',behavior:'instant'})");
+        await click('.leaflet-control-zoom-in'); await sleep(700);
+        await click('.leaflet-control-zoom-in');
+        let zoomDetail = 0;
+        for (let i = 0; i < 120 && !zoomDetail; i++) {
+          zoomDetail = await evaluate("[...document.querySelectorAll('img.leaflet-tile')].filter(i=>i.src.includes('tiles.imagery.hotosm.org') && i.src.includes('/16/') && i.complete && i.naturalWidth>0).length");
+          if (!zoomDetail) await sleep(500);
+        }
+        console.log('Yakınlaştırılmış Maxar karoları', zoomDetail);
+        if (!zoomDetail) throw new Error('Yakınlaştırmada Maxar karoları yüklenemedi.');
+        await sleep(4000);
+        const shot = await call('Page.captureScreenshot', { format: 'png' });
+        fs.mkdirSync('tmp', { recursive: true });
+        fs.writeFileSync('tmp/city-detail.png', Buffer.from(shot.data, 'base64'));
+        socket.close();
+        return;
+      }
       for (let i = 0; i < 40 && !await evaluate("!![...document.querySelectorAll('img.leaflet-tile')].find(i=>i.complete && i.naturalWidth>0 && !i.src.includes('openveda.cloud'))"); i++) await sleep(500);
       if (!await evaluate("!![...document.querySelectorAll('img.leaflet-tile')].find(i=>i.complete && i.naturalWidth>0 && !i.src.includes('openveda.cloud'))"))
         throw new Error('Varsayılan uydu mozaiği yüklenemedi.');
@@ -125,7 +150,8 @@ async function main() {
       const result = await inspect();
       console.log(width, button === 0 ? 'OSM' : 'Uydu', JSON.stringify(result));
       if (!result || result.selected[button] !== 'true' || result.overflow !== 'hidden' || result.position !== 'relative'
-        || Math.abs(result.frameHeight - result.canvasHeight) > 1 || !result.attributionInside || result.layers !== 1 || !result.tiles || !result.markers)
+        || Math.abs(result.frameHeight - result.canvasHeight) > 1 || !result.attributionInside
+        || (button === 0 ? result.layers !== 1 : result.layers < 1 || result.layers > 2) || !result.tiles || !result.markers)
         throw new Error('Harita düzeni veya katman durumu beklenen gibi değil.');
       if (process.env.MAP_SCREENSHOTS && width === 774) {
         await evaluate("document.querySelector('.place-index')?.scrollIntoView({block:'end',behavior:'instant'})");
