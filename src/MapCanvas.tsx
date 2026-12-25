@@ -1,40 +1,35 @@
 import { useEffect, useRef, useState } from 'react';
 import * as L from 'leaflet';
 import type { FeatureCollection, LineString } from 'geojson';
-import type { CategoryCode, Place } from './data';
+import type { Place } from './data';
 import { categoryInfo } from './data';
 import { LocalStreetLayer, preloadStreetAtlas } from './localStreetLayer';
 import { SatelliteLayer, preloadSatelliteCache } from './satelliteLayer';
-import type { RouteResult, WalkingNetwork } from './routes';
+import type { RouteResult } from './routes';
 
 type Props = {
   places: Place[];
   selectedId: string;
-  filter: CategoryCode | 'all';
   route: RouteResult | null;
   routeColor?: string;
   routeStopIds: string[];
-  network: WalkingNetwork | null;
   userPosition: [number, number] | null;
   onSelect: (place: Place) => void;
 };
 
-export function MapCanvas({ places, selectedId, filter, route, routeColor, routeStopIds, network, userPosition, onSelect }: Props) {
+export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds, userPosition, onSelect }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const switchLayerRef = useRef<((layer: 'streets' | 'satellite') => void) | null>(null);
   const retryLayerRef = useRef<(() => void) | null>(null);
   const markerLayersRef = useRef<Map<string, L.Marker>>(new Map());
   const routeLayerRef = useRef<L.GeoJSON | null>(null);
-  const fallbackLayerRef = useRef<L.GeoJSON | null>(null);
   const userMarkerRef = useRef<L.CircleMarker | null>(null);
   const hadUserPositionRef = useRef(false);
   const previousSelectionRef = useRef<string | null>(null);
   const callbackRef = useRef(onSelect);
   const [mapStatus, setMapStatus] = useState<'loading' | 'online' | 'reduced' | 'partial' | 'fallback'>('loading');
   const [baseLayer, setBaseLayer] = useState<'streets' | 'satellite'>('satellite');
-  const [showNetwork, setShowNetwork] = useState(false);
-  const [showPlaces, setShowPlaces] = useState(true);
 
   useEffect(() => { callbackRef.current = onSelect; }, [onSelect]);
 
@@ -140,7 +135,6 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       switchLayerRef.current = null;
       retryLayerRef.current = null;
       markerLayersRef.current.clear();
-      fallbackLayerRef.current = null;
       routeLayerRef.current = null;
     };
   }, []);
@@ -157,10 +151,7 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
     if (!map) return;
     markerLayersRef.current.forEach((marker) => marker.remove());
     markerLayersRef.current.clear();
-    if (!showPlaces) return;
     for (const place of places) {
-      const isRouteStop = routeStopIds.includes(place.id);
-      if (filter !== 'all' && place.category !== filter && !isRouteStop) continue;
       const category = categoryInfo[place.category];
       const marker = L.marker(place.coordinates, {
         icon: L.divIcon({
@@ -178,7 +169,7 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       marker.addTo(map);
       markerLayersRef.current.set(place.id, marker);
     }
-  }, [places, filter, routeStopIds, showPlaces]);
+  }, [places]);
 
   useEffect(() => {
     markerLayersRef.current.forEach((marker, id) => {
@@ -190,7 +181,7 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       marker.setZIndexOffset(selected ? 1000 : routeStop ? 500 : 0);
       marker.getElement()?.setAttribute('aria-current', selected ? 'true' : 'false');
     });
-  }, [places, filter, selectedId, routeStopIds, showPlaces]);
+  }, [places, selectedId, routeStopIds]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -216,31 +207,6 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
     hadUserPositionRef.current = true;
     return () => { marker.remove(); };
   }, [userPosition]);
-
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map) return;
-    fallbackLayerRef.current?.remove();
-    fallbackLayerRef.current = null;
-    if (mapStatus === 'fallback' && network?.features?.length) {
-      const fallback = L.geoJSON(network as unknown as FeatureCollection, {
-        style: () => ({ color: '#ad9b7c', weight: 2.2, opacity: 0.8, lineCap: 'round' }),
-        interactive: false,
-      });
-      fallback.addTo(map);
-      fallbackLayerRef.current = fallback;
-    }
-  }, [mapStatus, network]);
-
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !showNetwork || !network?.features.length) return;
-    const layer = L.geoJSON(network as unknown as FeatureCollection, {
-      style: { color: '#f5ca59', weight: 2, opacity: 0.85 },
-      interactive: false,
-    }).addTo(map);
-    return () => { layer.remove(); };
-  }, [showNetwork, network]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -284,46 +250,18 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
         <button type="button" aria-pressed={baseLayer === 'streets'} onClick={() => {
           if (baseLayer === 'streets' && (mapStatus === 'partial' || mapStatus === 'fallback')) retryLayerRef.current?.();
           else setBaseLayer('streets');
-        }}>Sokak haritası</button>
-        <button type="button" aria-pressed={baseLayer === 'satellite'} onClick={() => {
+        }}>OpenStreetMap</button>
+        <button type="button" title="14. düzeyden sonra aynı uydu görüntüsü büyütülür." aria-pressed={baseLayer === 'satellite'} onClick={() => {
           if (baseLayer === 'satellite' && (mapStatus === 'partial' || mapStatus === 'fallback' || mapStatus === 'reduced')) retryLayerRef.current?.();
           else setBaseLayer('satellite');
         }}>Uydu görüntüsü</button>
-        <button type="button" disabled={!places.length} onClick={() => {
-          const map = mapRef.current;
-          if (map && places.length) {
-            setShowPlaces(true);
-            map.stop();
-            map.fitBounds(L.latLngBounds(places.map((place) => place.coordinates)).pad(0.12), { maxZoom: 16, animate: false });
-          }
-        }}>Durakları göster</button>
-        <button type="button" disabled={!places.some((place) => place.id === selectedId)} onClick={() => {
-          const selected = places.find((place) => place.id === selectedId);
-          if (selected) {
-            setShowPlaces(true);
-            mapRef.current?.stop();
-            mapRef.current?.setView(selected.coordinates, selected.category === 'DOG' ? 13 : 16, { animate: false });
-          }
-        }}>Seçili durağa git</button>
-        {userPosition && <button type="button" onClick={() => mapRef.current?.setView(userPosition, 15)}>Konumuma git</button>}
-      </div>
-      <div className="map-layer-switch" role="group" aria-label="CBS katmanları">
-        <label><input type="checkbox" checked={showPlaces} onChange={(event) => setShowPlaces(event.target.checked)} /> Kültür durakları</label>
-        <label><input type="checkbox" checked={showNetwork && !!network} disabled={!network} onChange={(event) => setShowNetwork(event.target.checked)} /> OSM yaya ağı</label>
       </div>
     <div className="map-frame" aria-label="Diyarbakır etkileşimli kültür atlası">
       <div ref={hostRef} className={`map-canvas ${baseLayer === 'satellite' ? 'satellite-active' : ''}`} role="region" aria-label="Diyarbakır haritası. Haritaya alternatif olarak yer listesi de kullanılabilir." />
-      <div className={`map-network-badge ${mapStatus === 'fallback' ? 'is-fallback' : ''}`} aria-live="polite">
-        <span className="network-dot" />
-        {mapStatus === 'fallback' ? 'Harita altlığı yüklenemedi' : mapStatus === 'partial' ? 'Harita kısmen yüklendi' : mapStatus === 'reduced' ? 'Uydu · yerel düşük ayrıntı' : mapStatus === 'loading' ? 'Harita hazırlanıyor' : baseLayer === 'satellite' ? 'Uydu mozaiği · 2025' : 'Sokak haritası · OpenStreetMap'}
-      </div>
-      {mapStatus === 'fallback' && <div className="map-offline-note" role="status">Harita altlığı yüklenemedi. Duraklar ve yerel rotalar kullanılabilir. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button> {baseLayer === 'satellite' && <button type="button" onClick={() => setBaseLayer('streets')}>Sokak haritasına geç</button>}</div>}
+      {mapStatus === 'fallback' && <div className="map-offline-note" role="status">Harita yüklenemedi. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
       {mapStatus === 'partial' && <div className="map-offline-note" role="status">Bazı harita parçaları yüklenemedi. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
       {mapStatus === 'reduced' && <div className="map-offline-note" role="status">Bazı uydu parçaları yerel, düşük ayrıntılı görüntüden gösteriliyor. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
     </div>
-      {baseLayer === 'satellite' && <p className="map-satellite-credit"><a href="https://cloudless.eox.at" target="_blank" rel="noopener noreferrer">EOxCloudless</a> by <a href="https://eox.at" target="_blank" rel="noopener noreferrer">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2025) · <a href="https://cloudless.eox.at/license-non-commercial" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> · Ticari olmayan kullanım. 14. düzeyden sonra aynı uydu görüntüsü büyütülür; yeni ayrıntı eklenmez.</p>}
-      {baseLayer === 'streets' && <p className="map-satellite-credit">Diyarbakır merkezinde yerel vektör harita kullanılır. Alan dışında çevrimiçi harita gerekir. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap katkıda bulunanları · ODbL</a></p>}
-      {showNetwork && network && <p className="map-satellite-credit">Sarı çizgiler OSM yaya ağı verisini gösterir. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap katkıda bulunanları · ODbL</a></p>}
     </div>
   );
 }

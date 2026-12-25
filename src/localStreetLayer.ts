@@ -119,7 +119,6 @@ export class LocalStreetLayer extends L.GridLayer {
     const bounds = L.latLngBounds(crs.pointToLatLng(origin.add([0, 256]), coords.z),
       crs.pointToLatLng(origin.add([256, 0]), coords.z));
     const intersects = extent.overlaps(bounds);
-    const inside = extent.contains(bounds);
     const context = canvas.getContext('2d');
     const raster = (): Promise<void> => new Promise((resolve, reject) => {
       const image = new Image();
@@ -133,14 +132,16 @@ export class LocalStreetLayer extends L.GridLayer {
     });
     void (async () => {
       if (!context) throw new Error('Harita çizimi desteklenmiyor.');
-      if (!intersects) { await raster(); return; }
-      const features = await loadAtlas();
-      // Draw the local portion immediately even if the outside tile is slow.
-      drawAtlas(context, features, coords, bounds);
-      canvas.dataset.localDrawn = 'true';
-      if (!inside) {
-        try { await raster(); }
-        finally { drawAtlas(context, features, coords, bounds); }
+      if (intersects) {
+        const features = await loadAtlas();
+        drawAtlas(context, features, coords, bounds);
+        canvas.dataset.localDrawn = 'true';
+      }
+      try {
+        await raster();
+        delete canvas.dataset.localDrawn;
+      } catch (error) {
+        if (!intersects) throw error;
       }
     })().then(() => done(undefined, canvas), (error: unknown) =>
       done(error instanceof Error ? error : new Error('Sokak haritası yüklenemedi.'), canvas));

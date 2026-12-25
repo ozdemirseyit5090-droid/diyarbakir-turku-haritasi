@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowRight,
@@ -13,7 +13,6 @@ import {
   Headphones,
   ImageOff,
   Landmark,
-  ListFilter,
   LocateFixed,
   Map as MapIcon,
   MapPinned,
@@ -29,7 +28,7 @@ import {
   X,
 } from 'lucide-react';
 import { categoryInfo, featuredPlaceIds, methodologySources, places, researchBaseSources, routes, songs } from './data';
-import type { CategoryCode, CultureRoute, LinkSource, PhotoCredit, Place, Song } from './data';
+import type { CultureRoute, LinkSource, PhotoCredit, Place, Song } from './data';
 import { calculateDrivingRoute, calculateWalkingRoute } from './routes';
 import { SongAudioPlayer } from './SongAudioPlayer';
 import { QRCodeShare } from './QRCodeShare';
@@ -38,10 +37,8 @@ import type { RouteMode, RoutePoint, RouteResult, WalkingNetwork } from './route
 const MapCanvas = lazy(() => import('./MapCanvas').then((module) => ({ default: module.MapCanvas })));
 
 type Mode = 'places' | 'routes' | 'songs';
-type Filter = CategoryCode | 'all';
 const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
 const noRouteStops: string[] = [];
-const mapCategories: CategoryCode[] = Array.from(new Set(places.map((place) => place.category)));
 type SharedView = { kind: 'durak' | 'turku'; id: string };
 
 function resolveSharedView(): SharedView | null {
@@ -96,25 +93,6 @@ function StorySources({ label, items }: { label: string; items: LinkSource[] }) 
   </aside>;
 }
 
-function CategoryFilter({ value, onChange }: { value: Filter; onChange: (value: Filter) => void }) {
-  return (
-    <div className="category-filter-wrap">
-      <div className="category-filters" role="group" aria-label="Harita ve mekân sınıfı filtresi">
-      <button type="button" aria-pressed={value === 'all'} className={value === 'all' ? 'active' : ''} onClick={() => onChange('all')}>Tümü</button>
-      {mapCategories.map((code) => (
-        <button
-          type="button"
-          key={code}
-          className={value === code ? 'active' : ''}
-          aria-pressed={value === code}
-          onClick={() => onChange(code)}
-          title={categoryInfo[code].detail}
-        ><i style={{ background: categoryInfo[code].color }} /><span>{categoryInfo[code].title.replace(' coğrafya', '')}</span></button>
-      ))}
-      </div>
-    </div>
-  );
-}
 
 function StoryText({ body }: { body: string }) {
   return <>{body.split(/\n\n+/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</>;
@@ -472,8 +450,6 @@ export default function App() {
   const [selectedPlaceId, setSelectedPlaceId] = useState(() => sharedView?.kind === 'durak' ? sharedView.id : 'mardin-kapi');
   const [selectedSongId, setSelectedSongId] = useState(() => sharedView?.kind === 'turku' ? sharedView.id : 'mardin-kapi');
   const [playingSongId, setPlayingSongId] = useState<string | null>(null);
-  const [filter, setFilter] = useState<Filter>('all');
-  const [search, setSearch] = useState('');
   const [customStops, setCustomStops] = useState<string[]>([]);
   const [activeRoute, setActiveRoute] = useState<CultureRoute | null>(null);
   const [routeMode, setRouteMode] = useState<RouteMode>('walking');
@@ -486,7 +462,6 @@ export default function App() {
   const [networkFailed, setNetworkFailed] = useState(false);
   const [userPosition, setUserPosition] = useState<[number, number] | null>(null);
   const [locationError, setLocationError] = useState('');
-  const [watchingLocation, setWatchingLocation] = useState(false);
   const locationWatchId = useRef<number | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -501,7 +476,6 @@ export default function App() {
     if (locationWatchId.current !== null) {
       navigator.geolocation?.clearWatch(locationWatchId.current);
       locationWatchId.current = null;
-      setWatchingLocation(false);
       setUserPosition(null);
       setLocationError('');
       return;
@@ -517,23 +491,11 @@ export default function App() {
         setLocationError(error.code === error.PERMISSION_DENIED ? 'Konum izni verilmedi; atlası konumsuz kullanabilirsin.' : 'Konum alınamadı; biraz sonra yeniden dene.');
         if (locationWatchId.current !== null) navigator.geolocation.clearWatch(locationWatchId.current);
         locationWatchId.current = null;
-        setWatchingLocation(false);
         setUserPosition(null);
       },
       { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 },
     );
-    setWatchingLocation(true);
   };
-
-  const visiblePlaces = useMemo(() => {
-    const query = search.trim().toLocaleLowerCase('tr');
-    return places.filter((place) => {
-      const matchesFilter = filter === 'all' || place.category === filter;
-      const linkedSongs = songs.filter((song) => song.placeLinks.some((link) => link.placeId === place.id)).map((song) => song.title).join(' ');
-      const matchesQuery = !query || `${place.name} ${place.district} ${place.summary} ${place.story.body} ${linkedSongs}`.toLocaleLowerCase('tr').includes(query);
-      return matchesFilter && matchesQuery;
-    });
-  }, [search, filter]);
 
   useEffect(() => {
     const url = `${import.meta.env.BASE_URL}data/walking-network.geojson`;
@@ -552,12 +514,6 @@ export default function App() {
     if (hash === '#turkuler') setMode('songs');
     if (sharedView) window.setTimeout(() => document.querySelector('#atlas-panel .detail-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 180);
   }, []);
-
-  useEffect(() => {
-    if (visiblePlaces.length && !visiblePlaces.some((place) => place.id === selectedPlaceId)) {
-      setSelectedPlaceId(visiblePlaces[0]!.id);
-    }
-  }, [visiblePlaces, selectedPlaceId]);
 
   const routeOrigin = routeFromLocation ? userPosition : null;
   useEffect(() => {
@@ -691,9 +647,14 @@ export default function App() {
     const enabling = !routeFromLocation;
     setRouteFromLocation(enabling);
     if (enabling && !userPosition && locationWatchId.current === null) toggleLocation();
+    if (!enabling && locationWatchId.current !== null) toggleLocation();
   };
 
-  const clearRoute = () => { setActiveRoute(null); setRouteResult(null); setRouteError(''); setRouteLoading(false); setRouteFromLocation(false); };
+  const clearRoute = () => {
+    setActiveRoute(null); setRouteResult(null); setRouteError(''); setRouteLoading(false);
+    if (routeFromLocation && locationWatchId.current !== null) toggleLocation();
+    setRouteFromLocation(false);
+  };
 
   const navigateMethod = () => {
     setPlayingSongId(null);
@@ -704,12 +665,7 @@ export default function App() {
 
   const routeMapResult = activeRoute ? routeResult : null;
   const routeStopIds = activeRoute?.stops ?? noRouteStops;
-  const mapPlaces = useMemo(() => {
-    const ids = new Set([...visiblePlaces.map((place) => place.id), ...routeStopIds]);
-    return places.filter((place) => ids.has(place.id));
-  }, [visiblePlaces, routeStopIds]);
   const networkSource = network?.metadata?.sourceTimestamp ? `OpenStreetMap · ${network.metadata.sourceTimestamp}` : networkFailed ? 'yüklenemedi' : 'yükleniyor';
-  const currentFilterLabel = filter === 'all' ? 'Tüm sınıflar' : categoryInfo[filter].title;
 
   return (
     <div className="site-shell">
@@ -754,23 +710,12 @@ export default function App() {
           </div>
           <div className="workspace-grid">
             <section className="map-column" aria-label="Diyarbakır harita paneli">
-              <div className="map-toolbar">
-                <div className="map-label"><span className="map-label-icon"><MapPinned size={15} /></span><span><strong>DİYARBAKIR</strong></span></div>
-                <label className="map-search"><Search size={15} /><span className="sr-only">Haritada yer, anlatı veya türkü ara</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Durak veya türkü ara" /><kbd>⌕</kbd></label>
-                <span className="map-results"><i />{visiblePlaces.length} / {places.length} durak</span>
-                <button type="button" className={`location-button ${watchingLocation ? 'is-active' : ''}`} onClick={toggleLocation} aria-pressed={watchingLocation}><LocateFixed size={15} />{watchingLocation ? 'Konumumu kapat' : 'Konumumu göster'}</button>
-              </div>
-              {locationError && <p className="location-message" role="status">{locationError}</p>}
-              {watchingLocation && <p className="location-message location-privacy-note" role="note">Konum cihazda geçici bellekte tutulur. Harita sağlayıcısı, gösterilen alanı harita kutucuk isteklerinden görebilir.</p>}
-              <CategoryFilter value={filter} onChange={setFilter} />
               <Suspense fallback={<div className="map-frame map-loading" role="status"><MapPinned size={24} /><span>Harita atlası yükleniyor…</span></div>}>
-                <MapCanvas places={mapPlaces} selectedId={selectedPlace.id} filter={filter} route={routeMapResult} routeColor={activeRoute ? (routeMode === 'driving' ? '#3478c6' : activeRoute.color) : undefined} routeStopIds={routeStopIds} network={network} userPosition={userPosition} onSelect={(place) => { setSelectedPlaceId(place.id); changeMode('places'); }} />
+                <MapCanvas places={places} selectedId={selectedPlace.id} route={routeMapResult} routeColor={activeRoute ? (routeMode === 'driving' ? '#3478c6' : activeRoute.color) : undefined} routeStopIds={routeStopIds} userPosition={userPosition} onSelect={(place) => { setSelectedPlaceId(place.id); changeMode('places'); }} />
               </Suspense>
-              <div className="map-legend"><span><i className="legend-dot" /> Yer işareti</span><span><i className="legend-route-stop" /> Seçili rota durağı</span><span><i className="legend-line" /> {routeMode === 'walking' ? 'Hesaplanmış yaya rotası' : 'Hesaplanmış otomobil rotası'}</span><span className="legend-attribution">Harita verisi <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap · ODbL</a></span></div>
               <div className="place-index">
-                <div className="place-index-heading"><span className="eyebrow"><ListFilter size={13} /> DURAK DİZİNİ · {currentFilterLabel.toLocaleUpperCase('tr')}</span><span>{visiblePlaces.length} kayıt</span></div>
-                {visiblePlaces.length ? <div className="place-chip-list">{visiblePlaces.map((place, index) => <button key={place.id} className={`place-chip ${selectedPlace.id === place.id ? 'is-selected' : ''}`} onClick={() => { setSelectedPlaceId(place.id); changeMode('places'); }}><span className="chip-index">{String(index + 1).padStart(2, '0')}</span><i style={{ background: categoryInfo[place.category].color }} /><span>{place.shortName}</span><ArrowRight size={13} /></button>)}</div> : <p className="no-search-results">Bu aramayla eşleşen durak bulunamadı. Arama sözcüğünü veya sınıf filtresini değiştir.</p>}
-                <p className="map-alternative">Harita işaretleri klavyeyle seçilebilir. Aynı duraklar yukarıdaki erişilebilir listede de yer alır.</p>
+                <div className="place-index-heading"><span className="eyebrow">DURAKLAR</span><span>{places.length} kayıt</span></div>
+                <div className="place-chip-list">{places.map((place, index) => <button key={place.id} className={`place-chip ${selectedPlace.id === place.id ? 'is-selected' : ''}`} onClick={() => { setSelectedPlaceId(place.id); changeMode('places'); }}><span className="chip-index">{String(index + 1).padStart(2, '0')}</span><span>{place.shortName}</span><ArrowRight size={13} /></button>)}</div>
               </div>
             </section>
 
@@ -781,8 +726,8 @@ export default function App() {
           <button id="atlas-tab-songs" role="tab" aria-controls="atlas-panel" aria-selected={mode === 'songs'} className={mode === 'songs' ? 'active' : ''} onClick={() => changeMode('songs')}><AudioLines size={14} /> Türküler</button>
         </div>
         <div id="atlas-panel" className="atlas-tab-panel" role="tabpanel" aria-labelledby={`atlas-tab-${mode}`}>
-          {mode === 'places' && visiblePlaces.some((place) => place.id === selectedPlace.id) && <PlaceDetail place={selectedPlace} onSong={(song) => selectSong(song, true)} onAddStop={addRouteStop} />}
-          {mode === 'places' && !visiblePlaces.some((place) => place.id === selectedPlace.id) && <div className="empty-detail"><MapPinned size={22} /><strong>Aramana uygun durak bulunamadı.</strong><span>Başka bir kelime ara veya sınıf filtresini değiştir.</span><button className="button button-outline" onClick={() => { setSearch(''); setFilter('all'); }}>Aramayı ve filtreyi temizle</button></div>}
+          {mode === 'places' && <PlaceDetail place={selectedPlace} onSong={(song) => selectSong(song, true)} onAddStop={addRouteStop} />}
+          {mode === 'routes' && locationError && <p className="location-message" role="status">{locationError}</p>}
           {mode === 'routes' && <RouteBuilder selectedStops={customStops} onAdd={addStop} onRemove={(id) => { setCustomStops((current) => current.filter((stop) => stop !== id)); clearRoute(); }} onMove={moveStop} onBuild={buildCustomRoute} onPreset={activateRoute} activeRoute={activeRoute} routeResult={routeResult} routeError={routeError} routeLoading={routeLoading} addedNotice={addedNotice} networkSource={networkSource} routeMode={routeMode} onRouteModeChange={(nextMode) => { setRouteMode(nextMode); setRouteResult(null); setRouteError(''); }} routeFromLocation={routeFromLocation} userPosition={userPosition} onToggleRouteStart={toggleRouteStart} onClear={() => { clearRoute(); setCustomStops([]); }} onSelectPlace={(place) => { setSelectedPlaceId(place.id); changeMode('places'); }} />}
           {mode === 'songs' && <SongCatalogue songsList={songs} selectedSong={selectedSong} onPlay={toggleSongPlayback} isPlaying={playingSongId === selectedSong.id} onPlace={(place) => { setSelectedPlaceId(place.id); changeMode('places'); }} />}
         </div>

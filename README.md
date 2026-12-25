@@ -28,8 +28,10 @@ npm run preview
 
 ## Harita ve rotalar
 
-Diyarbakır merkezinde sokak görünümü 25 Aralık 2026 tarihli OpenStreetMap
-verisinden çizilen yerel vektör parçalarını kullanır. Yerel kapsam
+Diyarbakır merkezinde sokak görünümü öncelikle standart OpenStreetMap
+kutucuklarını kullanır. Bağlantı aksarsa 25 Aralık 2026 tarihli
+OpenStreetMap verisinden çizilen yerel vektör parçaları yedek olarak
+gösterilir. Yerel kapsam
 40.210–40.270 doğu boylamı ve 37.875–37.935 kuzey enlemidir. Dışarıda
 standart OpenStreetMap kutucukları kullanılır ve internet gerekir. Yerel
 veri `public/data/street-atlas/` altında ODbL kapsamında sunulur.
