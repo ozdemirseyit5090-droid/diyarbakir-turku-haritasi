@@ -39,7 +39,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       center: [37.9066, 40.235],
       zoom: 13,
       minZoom: 11,
-      maxZoom: 19,
+      maxZoom: 14,
       zoomControl: false,
       scrollWheelZoom: false,
       preferCanvas: true,
@@ -117,6 +117,9 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
     const switchLayer = (next: L.GridLayer) => {
       if (next === activeLayer) return;
       activeLayer = next;
+      // Sentinel-2 has no additional detail beyond the native mosaic.
+      // Keep the satellite view at its useful resolution.
+      map.setMaxZoom(next === imagery ? 14 : 19);
       errors = 0;
       hasLoadedTile = false;
       reducedDetail = false;
@@ -281,6 +284,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       {mapStatus === 'partial' && <div className="map-offline-note" role="status">Bazı harita parçaları yüklenemedi. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
       {mapStatus === 'reduced' && <div className="map-offline-note" role="status">Bazı uydu parçaları yerel, düşük ayrıntılı görüntüden gösteriliyor. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
     </div>
+      {baseLayer === 'satellite' && <p className="map-satellite-credit">Uydu görünümü 2025 yıllık mozaiğidir. Ayrıntı sınırı nedeniyle yakınlaştırma 14. düzeyde durur.</p>}
     </div>
   );
 }
