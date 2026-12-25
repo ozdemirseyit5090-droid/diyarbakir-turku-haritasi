@@ -65,7 +65,22 @@ async function main() {
     url.hash = 'atlas';
     await call('Page.navigate', { url: url.toString() });
     for (let i = 0; i < 60 && !await evaluate(`location.search.includes('viewport=${width}') && !!document.querySelector('.map-canvas.leaflet-container')`); i++) await sleep(250);
+    if (!await evaluate("document.querySelectorAll('.satellite-mode-switch button')[1]?.getAttribute('aria-pressed') === 'true'"))
+      throw new Error('Ayrıntılı uydu görünümü varsayılan değil.');
     if (width === 774) {
+      for (let i = 0; i < 40 && !await evaluate("!![...document.querySelectorAll('img.leaflet-tile')].find(i=>i.complete && i.naturalWidth>0 && !i.src.includes('openveda.cloud'))"); i++) await sleep(500);
+      if (!await evaluate("!![...document.querySelectorAll('img.leaflet-tile')].find(i=>i.complete && i.naturalWidth>0 && !i.src.includes('openveda.cloud'))"))
+        throw new Error('Varsayılan uydu mozaiği yüklenemedi.');
+      if (process.env.MOSAIC_SCREENSHOT) {
+        await evaluate("document.querySelector('.map-frame')?.scrollIntoView({block:'center',behavior:'instant'})");
+        await sleep(500);
+        const shot = await call('Page.captureScreenshot', { format: 'png' });
+        fs.mkdirSync('tmp', { recursive: true });
+        fs.writeFileSync('tmp/default-mosaic.png', Buffer.from(shot.data, 'base64'));
+        socket.close();
+        return;
+      }
+      await click('.satellite-mode-switch button', 0);
       let recent;
       for (let i = 0; i < 180; i++) {
         recent = await evaluate(`({credit:document.querySelector('.map-satellite-credit')?.textContent,

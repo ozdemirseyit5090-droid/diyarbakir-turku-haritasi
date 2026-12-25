@@ -24,7 +24,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
   const switchLayerRef = useRef<((layer: 'streets' | 'satellite') => void) | null>(null);
   const retryLayerRef = useRef<(() => void) | null>(null);
   const refreshSatelliteRef = useRef<((mode: 'recent' | 'mosaic') => void) | null>(null);
-  const satelliteModeRef = useRef<'recent' | 'mosaic'>('recent');
+  const satelliteModeRef = useRef<'recent' | 'mosaic'>('mosaic');
   const baseLayerRef = useRef<'streets' | 'satellite'>('satellite');
   const markerLayersRef = useRef<Map<string, L.Marker>>(new Map());
   const routeLayerRef = useRef<L.GeoJSON | null>(null);
@@ -35,7 +35,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
   const [mapStatus, setMapStatus] = useState<'loading' | 'online' | 'reduced' | 'partial' | 'fallback'>('loading');
   const [baseLayer, setBaseLayer] = useState<'streets' | 'satellite'>('satellite');
   const [zoom, setZoom] = useState(14);
-  const [satelliteMode, setSatelliteMode] = useState<'recent' | 'mosaic'>('recent');
+  const [satelliteMode, setSatelliteMode] = useState<'recent' | 'mosaic'>('mosaic');
   const [recentInfo, setRecentInfo] = useState<{ status: 'loading' | 'ready' | 'unavailable'; date?: string }>({ status: 'loading' });
 
   useEffect(() => { callbackRef.current = onSelect; }, [onSelect]);
@@ -365,7 +365,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
           if (satelliteMode === 'recent') refreshSatelliteRef.current?.('recent');
           else setSatelliteMode('recent');
         }}>Son çekim</button>
-        <button type="button" aria-pressed={satelliteMode === 'mosaic'} onClick={() => setSatelliteMode('mosaic')}>Ayrıntılı mozaik</button>
+        <button type="button" aria-pressed={satelliteMode === 'mosaic'} onClick={() => setSatelliteMode('mosaic')}>{arcgisImageryKey ? 'Esri uydu' : 'Ayrıntılı mozaik'}</button>
       </div>}
     <div className="map-frame" aria-label="Diyarbakır etkileşimli kültür atlası">
       <div ref={hostRef} data-zoom={zoom} className={`map-canvas ${baseLayer === 'satellite' ? 'satellite-active' : ''}`} role="region" aria-label="Diyarbakır haritası. Haritaya alternatif olarak yer listesi de kullanılabilir." />

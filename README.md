@@ -41,7 +41,9 @@ sayfasına bakın.
 Vektör verisini yeniden üretmek için `python scripts/build-street-atlas.py
 --download` komutu ilgili OSM alanlarını indirip yerel dosyaları oluşturur.
 İndirilen XML dosyaları geçici `tmp/osm-map/` klasöründe tutulur.
-Uydu katmanında varsayılan **Son çekim**, NASA CMR kataloğundan Diyarbakır
+Uydu katmanında varsayılan **Ayrıntılı mozaik**, EOxCloudless Sentinel-2
+2025 görüntüsünü kullanır. ArcGIS anahtarı yapılandırılmışsa varsayılan
+görüntü Esri World Imagery olur. İsteğe bağlı **Son çekim**, NASA CMR kataloğundan Diyarbakır
 merkezi veya Karacadağ için son 30 gündeki uygun HLS S30 çekim gününü bulur.
 Görüntüler OpenVEDA TiTiler-CMR üzerinden sunulur. Seçilen gün arayüzde
 gösterilir. Görüntü yaklaşık 30 m çözünürlüklüdür ve bulutlar ya da boşluklar
@@ -51,7 +53,7 @@ atlasın sabit bölge merkezleri kullanılır. Harita karoları görüntülenen 
 için ilgili sağlayıcıdan istenir. Hizmete ulaşılamazsa yıllık mozaik gösterilir
 ve durum ekranda belirtilir.
 
-**Ayrıntılı mozaik** EOxCloudless Sentinel-2 görüntüsünü kullanır. 14.
+EOxCloudless Sentinel-2 görüntüsünde 14.
 düzeyden sonra mevcut görüntü büyütülür, yeni ayrıntı eklenmez. Harita 19. düzeye kadar
 yakınlaştırılabilir. Diyarbakır merkezi ve Karacadağ çevresi için 14. düzeydeki
 karolar yerel olarak da bulunur. Görüntünün doğal çözünürlüğü yaklaşık 10 metredir.
