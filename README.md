@@ -60,6 +60,8 @@ karolar yerel olarak da bulunur. Görüntünün doğal çözünürlüğü yakla�
 
 Daha ayrıntılı görüntü için bir ArcGIS Location Platform veya ArcGIS Online
 hesabından Basemap Styles erişimi olan bir tarayıcı API anahtarı edinilebilir.
+Yerel denemede Uydu görüntüsü → Eski Esri uydu görünümü alanından anahtar
+girilebilir. Bu giriş yalnızca açık sayfada geçerlidir ve kaydedilmez.
 Proje kökünde `.env.local` dosyasına `VITE_ARCGIS_API_KEY=anahtariniz` yazıp
 geliştirme sunucusunu yeniden başlatın veya üretim derlemesini yeniden alın.
 Anahtar istemci derlemesinde görünür. Yalnızca tarayıcı kullanımına uygun,

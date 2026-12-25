@@ -14,13 +14,13 @@ function cachedNative(x: number, y: number): boolean {
 
 export const arcgisImageryKey = import.meta.env.VITE_ARCGIS_API_KEY?.trim() || '';
 
-export function satelliteTileUrl(): string {
-  return arcgisImageryKey
-    ? `https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${encodeURIComponent(arcgisImageryKey)}`
+export function satelliteTileUrl(key = arcgisImageryKey): string {
+  return key
+    ? `https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${encodeURIComponent(key)}`
     : 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg';
 }
 
-export const satelliteAttribution = arcgisImageryKey
+export const satelliteAttribution = (key = arcgisImageryKey) => key
   ? 'Powered by <a href="https://www.esri.com/">Esri</a> · Imagery: Esri, Vantor, Earthstar Geographics, and the GIS User Community'
   : '<a href="https://cloudless.eox.at">EOxCloudless</a> by EOX IT Services GmbH · Modified Copernicus Sentinel data 2025 · <a href="https://cloudless.eox.at/documentation/license">CC BY-NC-SA 4.0</a>';
 

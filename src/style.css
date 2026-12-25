@@ -114,6 +114,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .satellite-mode-switch { display: flex; gap: 6px; padding: 7px 14px; background: #f5f3eb; border-bottom: 1px solid var(--line); }
 .satellite-mode-switch button { min-height: 32px; padding: 4px 10px; border: 1px solid #c9d0c4; border-radius: 5px; background: #fffefa; color: #405a49; font-size: 12px; cursor: pointer; }
 .satellite-mode-switch button[aria-pressed="true"] { background: #e1e9dd; border-color: #819780; font-weight: 600; }
+.satellite-provider-settings { padding: 8px 14px; border-bottom: 1px solid var(--line); background: #f5f3eb; color: #405a49; font-size: 12px; }
+.satellite-provider-settings summary { cursor: pointer; font-weight: 600; }
+.satellite-provider-settings p { margin: 8px 0; line-height: 1.5; }
+.satellite-provider-settings form { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+.satellite-provider-settings label { display: grid; gap: 4px; }
+.satellite-provider-settings input, .satellite-provider-settings button { min-height: 34px; padding: 5px 9px; border: 1px solid #c9d0c4; border-radius: 5px; background: #fffefa; color: #405a49; }
+.satellite-provider-settings button { cursor: pointer; }
 .map-network-badge { position: absolute; z-index: 400; left: 14px; top: 14px; display: flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid rgba(210, 204, 188, .8); background: rgba(249, 247, 240, .92); color: #676b61; font-size: 8px; font-weight: 600; letter-spacing: .03em; box-shadow: 0 2px 8px rgba(37, 49, 41, .06); }
 .network-dot { width: 6px; height: 6px; display: inline-block; border-radius: 50%; background: #70806a; box-shadow: 0 0 0 3px rgba(112, 128, 106, .12); }
 .is-fallback .network-dot { background: #b45c3d; box-shadow: 0 0 0 3px rgba(180, 92, 61, .12); }
