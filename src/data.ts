@@ -72,7 +72,7 @@ export type CultureRoute = {
 export const sources = {
   goTurkiyeDiyarbakir: {
     label: 'GoTürkiye · Diyarbakır gezilecek yerler ve görsel rehberi',
-    url: 'https://goturkiye.com/tr/diyarbakir/gor',
+    url: 'https://goturkiye.com/diyarbakir',
   },
   unesco: {
     label: 'UNESCO Dünya Mirası Merkezi · Diyarbakır Kalesi ve Hevsel Bahçeleri',
@@ -635,7 +635,7 @@ const allPlaces: Place[] = [
     photo: photo('/assets/surici-sokak-01.jpg', 'Diyarbakır Suriçi’nde gündelik hayatın sürdüğü taş döşeli dar sokak', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_0037_in_2007.jpg', 'Suriçi içinde bir sokak sahnesi; repertuvarda adı geçen kesin sokak olarak tanımlanmıyor.'),
     photos: [
       photo('/assets/surici-sokak-02.jpg', 'Suriçi’nde dar sokak ve geleneksel kent dokusu', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_2739_in_2005.jpg'),
-      photo('/assets/surici-sokak-03.jpg', 'Akşam ışığında Suriçi taş sokaklarından bir görünüm', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_in_2025_1538.jpg'),
+      photo('/assets/surici-gece-1535.jpg', 'Suriçi’nde akşam ışığında taş döşeli sokak, 2025', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_in_2025_1535.jpg', 'Fotoğraf web için yeniden boyutlandırıldı.'),
     ],
   },
   {
@@ -655,14 +655,17 @@ const allPlaces: Place[] = [
       sources: [sources.unesco, sources.walls, sources.ministryHeritage],
     },
     photo: photo(
-      '/assets/diyarbakir-surlari.jpg',
-      'Diyarbakır surlarının bazalt taş örgüsü',
-      'Roni Bayram',
+      '/assets/surlar-cami-panorama.jpg',
+      'Diyarbakır Suriçi’nde sur kalıntıları ve caminin kent silueti',
+      'H.H.ALMAS',
       'CC BY-SA 4.0',
-      'https://commons.wikimedia.org/wiki/File:Diyarbakir_Surlari.jpg',
-      'Sur hattının bir bölümüdür; türkülerde anlatılan belirli bir olayın yeri olarak yorumlanmamalıdır.',
+      'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Surlar%C4%B1_ve_Cami.jpg',
+      '2018 tarihli görünüm; fotoğraf web için yeniden boyutlandırıldı.',
     ),
-    photos: [photo('/assets/surlar-02.jpg', 'Diyarbakır surlarının şehir içinden görünen bir bölümü', 'Hedda Gabler (Commons kullanıcı adı)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Diyarbakir_city_walls_2008.jpg')],
+    photos: [
+      photo('/assets/diyarbakir-surlari.jpg', 'Diyarbakır surlarının bazalt taş örgüsü', 'Roni Bayram', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbakir_Surlari.jpg'),
+      photo('/assets/surlar-02.jpg', 'Diyarbakır surlarının şehir içinden görünen bir bölümü', 'Hedda Gabler (Commons kullanıcı adı)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Diyarbakir_city_walls_2008.jpg'),
+    ],
   },
   {
     id: 'hevsel',
@@ -686,15 +689,15 @@ const allPlaces: Place[] = [
       sources: [sources.hevselFolklore, sources.ogulHevselThesis],
     },
     photo: photo(
-      '/assets/hevsel-bahceleri.jpg',
-      'Hevsel Bahçeleri ve Dicle vadisinin kültürel peyzajı',
-      'Radosław Botev',
-      'CC BY 3.0 PL',
-      'https://commons.wikimedia.org/wiki/File:Hevsel_Gardens,_Diyarbak%C4%B1r_(1).jpg',
+      '/assets/hevsel-02.jpg',
+      'Dicle ile sulanan Hevsel Bahçeleri’nin geniş görünümü',
+      'Cemallamec',
+      'CC BY-SA 3.0',
+      'https://commons.wikimedia.org/wiki/File:Hevsel_Bah%C3%A7eleri.jpg',
     ),
     photos: [
-      photo('/assets/hevsel-02.jpg', 'Dicle ile sulanan Hevsel Bahçeleri’nin geniş görünümü', 'Cemallamec', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Hevsel_Bah%C3%A7eleri.jpg'),
-      photo('/assets/hevsel-03.jpg', 'Hevsel Bahçeleri’nin Dicle vadisi boyunca uzanan görünümü', 'Radosław Botev', 'CC BY 3.0 PL', 'https://commons.wikimedia.org/wiki/File:Hevsel_Gardens,_Diyarbak%C4%B1r_(2).jpg'),
+      photo('/assets/hevsel-keremank.jpg', 'Hevsel Bahçeleri’nin açık gökyüzü altında vadi görünümü', 'Keremank', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_-_Hevsel_Bah%C3%A7eleri.jpg', '2022 tarihli fotoğraf web için yeniden boyutlandırıldı.'),
+      photo('/assets/hevsel-bahceleri.jpg', 'Hevsel Bahçeleri ve Dicle vadisinin kültürel peyzajı', 'Radosław Botev', 'CC BY 3.0 PL', 'https://commons.wikimedia.org/wiki/File:Hevsel_Gardens,_Diyarbak%C4%B1r_(1).jpg'),
     ],
   },
   {
@@ -723,14 +726,20 @@ const allPlaces: Place[] = [
       sources: [sources.kirklarThesis, sources.guvenThesis],
     },
     photo: photo(
+      '/assets/on-gozlu-hevsel-panorama.jpg',
+      'On Gözlü Köprü, Dicle ve Hevsel çevresinin geniş peyzaj görünümü',
+      'Dûrzan cîrano',
+      'CC BY-SA 3.0',
+      'https://commons.wikimedia.org/wiki/File:Dehder%C3%AE.jpg',
+      '2011 tarihli fotoğraf web için yeniden boyutlandırıldı.',
+    ),
+    photos: [photo(
       '/assets/on-gozlu-kopru.jpg',
       'On Gözlü Köprü üzerinde yürüyen ziyaretçiler ve Dicle Nehri; akşam görünümü',
       'Vincent Vega',
       'CC BY-SA 4.0',
       'https://commons.wikimedia.org/wiki/File:OnGozluKopruAksam.jpg',
-      'Wikimedia Commons dosya kaydı fotoğrafı 25 Haziran 2021 tarihine ve köprü üzerindeki çekim noktasına bağlıyor.',
-    ),
-    photos: [{
+    ), {
       src: '/assets/on-gozlu-user-crop-v2.jpg',
       alt: 'On Gözlü Köprü’nün Dicle üzerindeki kemerlerini gösteren, kullanıcı tarafından sağlanan fotoğraf',
       author: 'Fotoğrafçı belirtilmedi',
@@ -814,13 +823,9 @@ const allPlaces: Place[] = [
       body: 'Kırklar Ziyareti’ne ilişkin anlatıda, kırk evliyanın dağın içindeki mağarada ibadet ettiğine ve perşembe geceleri güvercin olup mağaraya girdiklerine inanılır. Suzan Suzi rivayetinde çocuğu olmayan varlıklı bir Süryani aile adak adar; doğan kızlarına Suzi adını verir ve her doğum gününde onu Kırklar Ziyareti’ne götürür. Suzi büyüyünce Müslüman komşularının oğlu Adil’le birbirine âşık olur. Bir ziyaret günü hizmetliler kurbanla ilgilenirken birlikte kaçarlar. Rivayetin trajik sonunda Suzi, On Gözlü Köprü yakınında Dicle’de boğulur; Adil ise aklını yitirir. Bu hikâye Kırklar Dağı, ziyaret yeri ve nehir arasındaki halk belleğinde farklı söyleyişlerle yaşar.',
       sources: [sources.kirklarLegendAnalysis, sources.kirklarFolkloreStudy, sources.kirklarThesis, sources.guvenThesis],
     },
-    photo: {
-      src: 'https://whc.unesco.org/document/136336',
-      alt: 'UNESCO adaylık dosyasında “Hevsel Gardens and Kırklar Hill” başlığıyla yayımlanan Kırklar Dağı ve Hevsel peyzajı fotoğrafı',
-      author: 'Zeynep Sıla Akıncı · © Diyarbakır Büyükşehir Belediyesi, Alan Yönetim Birimi',
-      license: 'Atıf gerekli · Türev eser yok',
-      sourceUrl: 'https://whc.unesco.org/en/documents/136336/',
-      note: 'UNESCO dosyasındaki görsel kaynak adresinden değiştirilmeden gösterilir. Kaynak şu an HTTP 403 döndürürse sayfa başka bir yere ait fotoğrafı yedek olarak göstermez. Diyarbakır MEB PDF’sindeki Kırklar fotoğrafının yeniden kullanım lisansı belirtilmediği için o görsel siteye kopyalanmadı.',
+    visualReference: {
+      label: 'UNESCO · Kırklar Dağı ve Hevsel görsel kaydı',
+      url: 'https://whc.unesco.org/en/documents/136336/',
     },
   },
   {
@@ -1469,6 +1474,8 @@ export const categoryInfo: Record<CategoryCode, { title: string; label: string; 
 };
 
 export const methodologySources: LinkSource[] = [
+  sources.goTurkiyeDiyarbakir,
+  { label: 'Gezsen Diyarbakır · broşürdeki sosyal medya bağlantısı', url: 'https://www.instagram.com/gezsendiyarbakir/' },
   sources.karacadağGeography,
   sources.karacadağLegend,
   sources.unesco,

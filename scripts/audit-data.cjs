@@ -26,7 +26,7 @@ async function main() {
     else if (!/^https:\/\//i.test(place.coordinateSource.url)) issues.push(`${place.name}: koordinat kaynağı HTTPS değil.`);
     if (!songs.some((song) => song.placeLinks.some((link) => link.placeId === place.id))) issues.push(`${place.name}: kaynaklı türkü bağlantısı bulunmuyor.`);
     const photos = [place.photo, ...(place.photos ?? [])].filter(Boolean);
-    if (!photos.length) issues.push(`${place.name}: görsel yok.`);
+    if (!photos.length && !place.visualReference?.url) issues.push(`${place.name}: görsel veya görsel kaynağı bağlantısı yok.`);
     if (photos.length > 3) issues.push(`${place.name}: üçten fazla görsel var.`);
     for (const photo of photos) {
       for (const field of ['src', 'author', 'license', 'alt']) {
@@ -54,7 +54,7 @@ async function main() {
     for (const link of song.placeLinks ?? []) {
       const place = places.find((item) => item.id === link.placeId);
       if (!place) issues.push(`${song.title}: ${link.placeId} adlı durak bulunamadı.`);
-      else if (![place.photo, ...(place.photos ?? [])].some(Boolean)) issues.push(`${song.title}: ${place.name} için görsel yok.`);
+      else if (![place.photo, ...(place.photos ?? [])].some(Boolean) && !place.visualReference?.url) issues.push(`${song.title}: ${place.name} için görsel veya görsel kaynağı bağlantısı yok.`);
       if (!link.evidence?.trim() || !link.confidence) issues.push(`${song.title}: mekân bağı açıklaması eksik.`);
     }
     for (const item of [...(song.sources ?? []), ...(song.storySources ?? []), ...(song.storyVariants ?? []).flatMap((variant) => variant.sources ?? [])]) {
