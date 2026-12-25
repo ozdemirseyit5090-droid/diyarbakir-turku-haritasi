@@ -16,6 +16,7 @@ import {
   LocateFixed,
   Map as MapIcon,
   MapPinned,
+  Maximize2,
   Menu,
   Pause,
   Play,
@@ -100,6 +101,7 @@ function StoryText({ body }: { body: string }) {
 
 function PhotoGallery({ title, photos, song = false }: { title: string; photos: PhotoCredit[]; song?: boolean }) {
   const gallery = photos.slice(0, 3);
+  const lightbox = useRef<HTMLDialogElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [imageFailed, setImageFailed] = useState(false);
   const galleryKey = gallery.map((photo) => photo.src).join('|');
@@ -117,15 +119,24 @@ function PhotoGallery({ title, photos, song = false }: { title: string; photos: 
     setImageFailed(true);
   };
   return (
+    <>
     <figure className={`detail-photo photo-gallery ${song ? 'song-photo' : ''}`} aria-label={`${title} fotoğraf galerisi`}>
       <div className="gallery-image-wrap">
         {imageFailed ? <div className="gallery-image-fallback" role="img" aria-label={`${title} fotoğrafı yüklenemedi`}><ImageOff size={30} /><strong>Fotoğraf şu an yüklenemedi</strong><span>Kaynak ve lisans künyesi aşağıda duruyor.</span></div> : <img src={current.src.startsWith('http') ? current.src : publicAsset(current.src)} alt={current.alt} onError={handleImageError} />}
+        {!imageFailed && <button type="button" className="gallery-expand" onClick={() => lightbox.current?.showModal()} aria-label={`${title} fotoğrafını tam boy aç`}><Maximize2 size={16} /> Tam boy</button>}
         {gallery.length > 1 && <>
           <button className="gallery-arrow gallery-previous" onClick={() => move(-1)} aria-label={`${title}: önceki fotoğraf`}><SkipBack size={17} /></button>
           <button className="gallery-arrow gallery-next" onClick={() => move(1)} aria-label={`${title}: sonraki fotoğraf`}><SkipForward size={17} /></button>
           <span className="gallery-counter" aria-live="polite">{safeIndex + 1} / {gallery.length}</span>
         </>}
       </div>
+      <dialog ref={lightbox} className="gallery-lightbox" aria-label={`${title} fotoğrafı`} onClick={(event) => { if (event.target === event.currentTarget) lightbox.current?.close(); }}>
+        <div className="gallery-lightbox-content">
+          <button type="button" className="lightbox-close" onClick={() => lightbox.current?.close()} aria-label="Fotoğrafı kapat"><X size={20} /></button>
+          <img src={current.src.startsWith('http') ? current.src : publicAsset(current.src)} alt={current.alt} />
+          <p>{current.alt} · {current.author} · {current.sourceUrl ? <a href={current.sourceUrl} target="_blank" rel="noopener noreferrer">Kaynak</a> : current.sourceLabel} · {current.licenseUrl ? <a href={current.licenseUrl} target="_blank" rel="noopener noreferrer">{current.license}</a> : current.license}</p>
+        </div>
+      </dialog>
       <figcaption>
         <span className="gallery-credit"><strong>{current.mediaType === 'illustration' ? 'Çizim' : 'Fotoğraf'}: {current.author}</strong><span> · {current.sourceUrl ? <a href={current.sourceUrl} target="_blank" rel="noopener noreferrer">Kaynak <ExternalLink size={11} /></a> : current.sourceLabel} · {current.licenseUrl ? <a href={current.licenseUrl} target="_blank" rel="noopener noreferrer">{current.license} <ExternalLink size={11} /></a> : current.license}</span>
           {current.note && <small className="photo-note">{current.note}</small>}
@@ -135,6 +146,16 @@ function PhotoGallery({ title, photos, song = false }: { title: string; photos: 
         </span>}
       </figcaption>
     </figure>
+    {gallery.length > 1 && <details className="gallery-all">
+      <summary>Tüm {gallery.length} fotoğrafı büyük göster</summary>
+      <div className="gallery-all-list">
+        {gallery.map((item, index) => <figure key={item.src}>
+          <img loading="lazy" src={item.src.startsWith('http') ? item.src : publicAsset(item.src)} alt={item.alt} />
+          <figcaption><strong>{index + 1}. {item.alt}</strong><span>{item.author} · {item.sourceUrl ? <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Kaynak</a> : item.sourceLabel} · {item.licenseUrl ? <a href={item.licenseUrl} target="_blank" rel="noopener noreferrer">{item.license}</a> : item.license}</span></figcaption>
+        </figure>)}
+      </div>
+    </details>}
+    </>
   );
 }
 

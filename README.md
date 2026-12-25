@@ -24,7 +24,16 @@ npm run preview
 - Bağlar ilçesi ve Hamravat atlas durağı olarak yer almaz. “Makaram Sarı Bağlar” repertuvar başlıklı türküdür; kaynaklı hikâye bağı Gazi Köşkü’ne kuruludur.
 - Türkü anlatısı, tarihî mekân anlatısı ve halk rivayeti ayrı gösterilir. Kanıtlanmamış rivayetler tarihî olay gibi sunulmaz.
 - Her türküde yayın kaynağına bağlantı ve cihazdan izinli ses dosyası seçerek dinleme seçeneği bulunur. Seçilen dosya sunucuya gönderilmez ve seçenek kapatıldığında bırakılır. Dış yayınların site içinde oynatılması bu sürümde sunulmaz.
-- Fotoğraflarda kaynak ve lisans künyesi bulunur. Kırklar Dağı kartında UNESCO adaylık dosyasındaki fotoğraf gösterilir; kaynak yanıt vermezse başka bir yere ait fotoğrafla değiştirilmez. MEB PDF’sinde bulunan başka bir Kırklar fotoğrafının yeniden kullanım lisansı belirtilmediğinden o görsel siteye alınmadı.
+- Fotoğraflarda kaynak ve lisans künyesi bulunur. Kırklar Dağı için UNESCO görsel kaydına bağlantı verilir. Yeniden kullanım izni doğrulanmış bir fotoğraf bulunana kadar başka bir yerin fotoğrafı gösterilmez.
+
+## Yerel fotoğraf seçimi
+
+```powershell
+npm run photos:prepare
+npm run photos:review
+```
+
+Seçim sayfası `http://127.0.0.1:4176/` adresinde açılır. İlk komut Wikimedia Commons adaylarını `tmp/photo-review` altında hazırlar. İkinci komut mevcut fotoğrafları ve adayları kaynaklarıyla gösterir. Her durak için en fazla üç fotoğraf seçilip kodlar kopyalanabilir. Seçimler kendiliğinden siteye yayımlanmaz.
 
 ## Harita ve rotalar
 

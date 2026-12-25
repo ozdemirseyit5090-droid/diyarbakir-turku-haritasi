@@ -65,6 +65,21 @@ async function main() {
           })()`);
           if (seen.has(state.src)) throw new Error(`${place}: aynı fotoğraf tekrarlandı.`);
           if (state.links.length < 2 && !state.credit.includes('Kullanıcı')) throw new Error(`${place}: kaynak veya lisans bağlantısı eksik.`);
+          if (index === 0) {
+            const layout = await evaluate(`(() => {
+              const card = document.querySelector('.detail-card').getBoundingClientRect();
+              const frame = document.querySelector('.detail-card .gallery-image-wrap').getBoundingClientRect();
+              return { cardWidth: card.width, frameWidth: frame.width, fit: getComputedStyle(document.querySelector('.detail-card .gallery-image-wrap img')).objectFit };
+            })()`);
+            if (layout.frameWidth < layout.cardWidth - 2 || layout.fit !== 'contain') throw new Error(`${place}: fotoğraf tam genişlikte değil.`);
+            await evaluate("document.querySelector('.detail-card .gallery-expand').click()");
+            await waitFor("!!document.querySelector('.gallery-lightbox[open] img')?.naturalWidth");
+            await evaluate("document.querySelector('.gallery-lightbox[open] .lightbox-close').click()");
+            await waitFor("!document.querySelector('.gallery-lightbox[open]')");
+            await evaluate("document.querySelector('.detail-card .gallery-all').open = true");
+            await waitFor("document.querySelectorAll('.detail-card .gallery-all-list img').length === 3");
+            await evaluate("document.querySelector('.detail-card .gallery-all').open = false");
+          }
           seen.add(state.src);
           if (index < 2) {
             await evaluate("document.querySelector('.detail-card .gallery-next')?.click()");
@@ -73,6 +88,17 @@ async function main() {
         }
         console.log(`${width}px · ${place} · 3 görsel ve künyeler açıldı`);
       }
+    }
+    if (process.env.PHOTO_REVIEW_URL) {
+      await call('Page.navigate', { url: process.env.PHOTO_REVIEW_URL });
+      await waitFor("!!document.querySelector('.choose')");
+      await evaluate("document.querySelector('.choose').click()");
+      await waitFor("document.querySelector('#count').textContent === '1 seçim' && !!document.querySelector('#output').value");
+      await evaluate("document.querySelector('.preview').click()");
+      await waitFor("!!document.querySelector('#zoom[open] #large')?.naturalWidth");
+      await evaluate("document.querySelector('#close').click()");
+      await waitFor("!document.querySelector('#zoom[open]')");
+      console.log('Fotoğraf seçim sayfası · seçim ve tam boy önizleme çalıştı');
     }
   } finally { socket.close(); }
 }
