@@ -189,6 +189,7 @@ function PlaceDetail({
         {featuredIndex >= 0 && <span className="featured-place-label">DİYARBAKIR TÜRKÜ HARİTASI · {String(featuredIndex + 1).padStart(2, '0')}</span>}
         <h2>{place.name}</h2>
         <p className="detail-summary">{place.summary}</p>
+        {place.visualReference?.url && <a className="text-link" href={place.visualReference.url} target="_blank" rel="noopener noreferrer">{place.visualReference.label} <ExternalLink size={12} /></a>}
         <div className="story-block">
           <span className="story-kind">{place.category === 'DOG' ? 'COĞRAFİ KAYIT' : 'TARİHÎ KAYIT'}</span>
           <div className="story-heading"><BookOpen size={15} /><h3>{place.story.heading}</h3></div>

@@ -88,29 +88,6 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
     };
     const onTileError = (event: L.TileErrorEvent) => {
       if (event.target !== activeLayer) return;
-      // Reuse the local parent image when a higher zoom tile is unavailable.
-      if (activeLayer === imagery && event.coords.z > 13 && event.tile instanceof HTMLImageElement && !event.tile.dataset.localFallback) {
-        const scale = 2 ** (event.coords.z - 13);
-        const x = Math.floor(event.coords.x / scale);
-        const y = Math.floor(event.coords.y / scale);
-        const cached = (x >= 5010 && x <= 5012 && y >= 3161 && y <= 3163) || (x >= 5004 && x <= 5006 && y >= 3167 && y <= 3169);
-        if (cached) {
-          const tile = event.tile;
-          tile.dataset.localFallback = 'true';
-          const parent = new Image();
-          parent.onload = () => {
-            const canvas = document.createElement('canvas');
-            canvas.width = canvas.height = 256;
-            const context = canvas.getContext('2d');
-            if (!context) return;
-            const size = 256 / scale;
-            context.drawImage(parent, (event.coords.x % scale) * size, (event.coords.y % scale) * size, size, size, 0, 0, 256, 256);
-            tile.src = canvas.toDataURL('image/jpeg');
-          };
-          parent.src = `${import.meta.env.BASE_URL}data/satellite/13/${x}/${y}.jpg`;
-          return;
-        }
-      }
       errors++;
       if (errors >= 3 && !hasLoadedTile) setMapStatus('fallback');
     };
@@ -134,6 +111,12 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       waitForVisibleLayer();
     };
     switchLayerRef.current = (layer) => switchLayer(layer === 'streets' ? tiles : imagery);
+    const handleZoom = () => {
+      // The satellite mosaic has no native tiles above zoom 14.
+      // Switch to detailed streets instead of enlarging a blurry image.
+      if (activeLayer === imagery && map.getZoom() > 14) setBaseLayer('streets');
+    };
+    map.on('zoomend', handleZoom);
     retryLayerRef.current = () => { activeLayer.redraw(); };
     waitForVisibleLayer();
 
@@ -145,6 +128,7 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       window.clearTimeout(invalidateTimer);
       resizeObserver?.disconnect();
       if (statusTimer) window.clearTimeout(statusTimer);
+      map.off('zoomend', handleZoom);
       tiles.off('tileload', onTileLoad).off('tileerror', onTileError).off('loading', onLoading);
       imagery.off('tileload', onTileLoad).off('tileerror', onTileError).off('loading', onLoading);
       map.remove();
@@ -159,7 +143,10 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
 
   useEffect(() => {
     const map = mapRef.current;
-    if (map) switchLayerRef.current?.(baseLayer);
+    if (map) {
+      if (baseLayer === 'satellite' && map.getZoom() > 14) map.setZoom(14, { animate: false });
+      switchLayerRef.current?.(baseLayer);
+    }
   }, [baseLayer]);
 
   useEffect(() => {
@@ -270,7 +257,7 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
     // Long pans can leave the viewport between distant regions while tiles
     // load. Reframe immediately when moving between the city and Karacadağ.
     if (map.getCenter().distanceTo(selected.coordinates) > 5000) {
-      map.setView(selected.coordinates, selected.category === 'DOG' ? 13 : 15, { animate: false });
+      map.setView(selected.coordinates, selected.category === 'DOG' ? 13 : 14, { animate: false });
     } else {
       map.panTo(selected.coordinates, { animate: true, duration: 0.4 });
     }
@@ -287,7 +274,7 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
         }}>Durakları göster</button>
         <button type="button" disabled={!places.some((place) => place.id === selectedId)} onClick={() => {
           const selected = places.find((place) => place.id === selectedId);
-          if (selected) mapRef.current?.setView(selected.coordinates, selected.category === 'DOG' ? 13 : 15);
+          if (selected) mapRef.current?.setView(selected.coordinates, selected.category === 'DOG' ? 13 : baseLayer === 'satellite' ? 14 : 16);
         }}>Seçili durağa git</button>
         {userPosition && <button type="button" onClick={() => mapRef.current?.setView(userPosition, 15)}>Konumuma git</button>}
       </div>
@@ -303,7 +290,7 @@ export function MapCanvas({ places, selectedId, filter, route, routeColor, route
       </div>
       {mapStatus === 'fallback' && <div className="map-offline-note" role="status">Harita altlığı yüklenemedi. Duraklar ve yerel rotalar kullanılabilir. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button> {baseLayer === 'satellite' && <button type="button" onClick={() => setBaseLayer('streets')}>Sokak haritasına geç</button>}</div>}
     </div>
-      {baseLayer === 'satellite' && <p className="map-satellite-credit"><a href="https://cloudless.eox.at" target="_blank" rel="noopener noreferrer">EOxCloudless</a> by <a href="https://eox.at" target="_blank" rel="noopener noreferrer">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2025) · <a href="https://cloudless.eox.at/license-non-commercial" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> · Ticari olmayan kullanım. Şehir merkezi ve Karacadağ çevresinde 13. yakınlaştırma düzeyi yerel olarak da sunulur. Uydu görüntüsü yıllık mozaiktir.</p>}
+      {baseLayer === 'satellite' && <p className="map-satellite-credit"><a href="https://cloudless.eox.at" target="_blank" rel="noopener noreferrer">EOxCloudless</a> by <a href="https://eox.at" target="_blank" rel="noopener noreferrer">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2025) · <a href="https://cloudless.eox.at/license-non-commercial" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> · Ticari olmayan kullanım. Uydu mozaiği 14. düzeye kadar ayrıntı sağlar. Daha fazla yakınlaştırınca sokak haritasına geçilir.</p>}
       {showNetwork && network && <p className="map-satellite-credit">Sarı çizgiler OSM yaya ağı verisini gösterir. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap katkıda bulunanları · ODbL</a></p>}
     </div>
   );

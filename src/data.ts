@@ -32,6 +32,7 @@ export type Place = {
   coordinateSource: LinkSource;
   coordinateSources?: LinkSource[];
   coordinateNote: string;
+  visualReference?: LinkSource;
   category: CategoryCode;
   tags: string[];
   summary: string;
@@ -69,6 +70,10 @@ export type CultureRoute = {
 };
 
 export const sources = {
+  goTurkiyeDiyarbakir: {
+    label: 'GoTürkiye · Diyarbakır gezilecek yerler ve görsel rehberi',
+    url: 'https://goturkiye.com/tr/diyarbakir/gor',
+  },
   unesco: {
     label: 'UNESCO Dünya Mirası Merkezi · Diyarbakır Kalesi ve Hevsel Bahçeleri',
     url: 'https://whc.unesco.org/en/list/1488/',
@@ -1417,6 +1422,9 @@ export const featuredPlaceIds = featuredPlaceCandidates.filter((id) => songPlace
 const featuredRank = new Map(featuredPlaceIds.map((id, index) => [id, index]));
 export const places: Place[] = allPlaces
   .filter((place) => songPlaceIds.has(place.id))
+  .map((place) => ['mardin-kapi', 'yeni-kapi', 'hevsel', 'on-gozlu', 'ben-u-sen'].includes(place.id)
+    ? { ...place, visualReference: sources.goTurkiyeDiyarbakir }
+    : place)
   .sort((a, b) => (featuredRank.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (featuredRank.get(b.id) ?? Number.MAX_SAFE_INTEGER));
 
 export const routes: CultureRoute[] = [
