@@ -100,8 +100,6 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       if (event.target !== activeLayer) return;
       if (statusTimer) window.clearTimeout(statusTimer);
       setMapStatus(!hasVisibleData() ? 'fallback' : errors ? 'partial' : reducedDetail ? 'reduced' : 'online');
-      const previous = activeLayer === imagery ? tiles : imagery;
-      if (map.hasLayer(previous)) map.removeLayer(previous);
     };
     const onLoading = (event: L.LeafletEvent) => {
       if (event.target !== activeLayer) return;
@@ -116,22 +114,23 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
     imagery.addTo(map);
     const switchLayer = (next: L.GridLayer) => {
       if (next === activeLayer) return;
+      // A previous GridLayer can still be loading or animating. Remove it
+      // before changing zoom limits so street and satellite tiles never mix.
+      map.stop();
+      if (map.hasLayer(activeLayer)) map.removeLayer(activeLayer);
       activeLayer = next;
       // Sentinel-2 has no additional detail beyond the native mosaic.
       // Keep the satellite view at its useful resolution.
+      if (next === imagery && map.getZoom() > 14) {
+        map.setView(map.getCenter(), 14, { animate: false });
+      }
       map.setMaxZoom(next === imagery ? 14 : 19);
       errors = 0;
       hasLoadedTile = false;
       reducedDetail = false;
       setMapStatus('loading');
-      if (!map.hasLayer(next)) next.addTo(map);
-      next.bringToFront();
+      next.addTo(map);
       waitForVisibleLayer();
-      window.setTimeout(() => {
-        if (activeLayer !== next || !mapRef.current) return;
-        const previous = next === imagery ? tiles : imagery;
-        if (map.hasLayer(previous)) map.removeLayer(previous);
-      }, 8000);
     };
     switchLayerRef.current = (layer) => switchLayer(layer === 'streets' ? tiles : imagery);
     retryLayerRef.current = () => { activeLayer.redraw(); };
