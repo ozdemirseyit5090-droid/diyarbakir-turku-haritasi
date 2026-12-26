@@ -429,18 +429,18 @@ Rivayet kaynakları:
 - Merdan Güven · Türkiye Sahasındaki Hikâyeli Türküler Üzerine Bir Araştırma · Atatürk Üniversitesi doktora tezi, Suzan Suzi bölümü s. 437–438 (PDF s. 453–454) — https://atauni.edu.tr/yuklemeler/c6ca0865468e185cd8e5c0891fe3aa76.pdf#page=453
 
 Görseller (en çok 3; kaynak ve lisans bilgisi):
-- Fotoğraf: On Gözlü Köprü üzerinde yürüyen ziyaretçiler ve Dicle Nehri; akşam görünümü
-  Proje içindeki dosya: /assets/on-gozlu-kopru.jpg
-  Üreten: Vincent Vega · Lisans: CC BY-SA 4.0
-  Kaynak: https://commons.wikimedia.org/wiki/File:OnGozluKopruAksam.jpg
+- Fotoğraf: On Gözlü Köprü’nün taş kemerleri ve Dicle suyundaki yansımaları
+  Proje içindeki dosya: /assets/on-gozlu-kemer-yansima.jpg
+  Üreten: Hasan Hüsnü ALMAS · Lisans: CC BY-SA 4.0
+  Kaynak: https://commons.wikimedia.org/wiki/File:On_G%C3%B6zl%C3%BC_K%C3%B6pr%C3%BC.jpg
   Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
-  Not: Wikimedia Commons dosya kaydı fotoğrafı 25 Haziran 2021 tarihine ve köprü üzerindeki çekim noktasına bağlıyor.
-- Fotoğraf: On Gözlü Köprü’nün Dicle üzerindeki kemerlerini gösteren, kullanıcı tarafından sağlanan fotoğraf
-  Proje içindeki dosya: /assets/on-gozlu-user-crop-v2.jpg
-  Üreten: Fotoğrafçı belirtilmedi · Lisans: Kullanıcı çekim veya yazılı izin beyanı
+  Not: Kemerler ve su yansıması görünür; bu kadrajda kıyıdaki yeni yapılaşma görünmüyor.
+- Fotoğraf: Dicle üzerinde On Gözlü Köprü’nün suya yansıyan kemerleri; kullanıcı tarafından sağlandı
+  Proje içindeki dosya: /assets/on-gozlu-user-river-reflection.jpeg
+  Üreten: Fotoğrafçı belirtilmedi · Lisans: Kullanıcı çekim veya yazılı kullanım izni beyanı
   Kaynak: Kullanıcı tarafından sağlandı
-  Kullanım koşulu bağlantısı: Ayrı bir lisans bağlantısı yok; yukarıdaki kullanım beyanı geçerlidir.
-  Not: Kullanıcı çekim veya yazılı kullanım izni olduğunu beyan etti; izin belgesi bağımsız olarak incelenmedi.
+  Kullanım koşulu bağlantısı: Ayrı lisans bağlantısı yok; kullanıcı izin beyanı esas alınır.
+  Not: Kullanıcı fotoğrafı bu teslimde doğrudan sağladı ve kullanım izni olduğunu belirtti; izin belgesi ayrıca incelenmedi.
 
 Tarihî anlatı kaynakları:
 - Diyarbakır Kent Portalı · On Gözlü Köprü — https://diyarbakir.org.tr/mekan/on-gozlu-kopru/
@@ -743,13 +743,13 @@ Görseller (en çok 3; kaynak ve lisans bilgisi):
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_East_side_2638_in_2005.jpg
   Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
-  Not: 2005 tarihli dış sur görünümü; kapı ile aynı doğu sur kesiminde çekilmiştir.
+  Not: Commons açıklaması doğu surlarında çekildiğini söyler. Kare kapı açıklığını göstermiyor; sur çevresi bağlamı olarak kullanılır.
 - Fotoğraf: Yeni Kapı çevresindeki doğu surlarının ikinci açısı, 2005
   Proje içindeki dosya: /assets/yeni-kapi-02.jpg
   Üreten: Dick Osseman (Dosseman) · Lisans: CC BY-SA 4.0
   Kaynak: https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_East_side_2637_in_2005.jpg
   Kullanım koşulu bağlantısı: https://creativecommons.org/licenses/by-sa/4.0/
-  Not: Commons’ta Yeni Kapı kategorisinde arşivlenmiş dış sur görünümü.
+  Not: Commons’ta Yeni Kapı görsel kategorisinde yer alır; kapı açıklığının doğrudan fotoğrafı olduğu doğrulanmamıştır.
 
 Tarihî anlatı kaynakları:
 - Diyarbakır Kent ve Tanıtım Portalı · Yeni Kapı tarihî tanımı — https://diyarbakir.org.tr/mekan/yeni-kapi/
