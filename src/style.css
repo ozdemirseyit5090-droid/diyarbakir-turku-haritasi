@@ -1206,6 +1206,11 @@ body { background: var(--paper); color: var(--ink); }
 .local-audio-details > summary { color: #59695b; font-size: 12px; cursor: pointer; }
 .local-audio-details[open] > summary { margin-bottom: 9px; }
 .local-audio-details .song-player-actions { margin-top: 0; }
+.local-audio-ready { margin-top: 12px; }
+.local-audio-ready audio { display: block; width: 100%; min-height: 42px; }
+.local-audio-ready .song-player-privacy { display: block; margin-top: 6px; }
+.authorized-player > .song-player-actions { margin-top: 12px; }
+.audio-file-error { margin: 8px 0 0; color: #8b3f31; font-size: 12px; line-height: 1.5; }
 .song-player-first .song-player-privacy { display: block; margin-top: 8px; }
 @media (max-width: 600px) {
   .song-player-first { padding: 12px; }
