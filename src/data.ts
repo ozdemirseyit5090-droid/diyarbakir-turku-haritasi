@@ -74,6 +74,18 @@ export const sources = {
     label: 'GoTürkiye · Diyarbakır gezilecek yerler ve görsel rehberi',
     url: 'https://goturkiye.com/diyarbakir',
   },
+  tgaQr: {
+    label: 'TGA · Broşür QR kısa bağlantısı (genel yönlendirme sayfası; fotoğraf lisansı sağlamaz)',
+    url: 'https://tga.tr/r/!Fq3',
+  },
+  ktbPhotoArchive: {
+    label: 'Diyarbakır İl Kültür ve Turizm Müdürlüğü · Fotoğraf ve videolar arşivi (incelendi; yeniden kullanım izni belirtilmiyor)',
+    url: 'https://diyarbakir.ktb.gov.tr/TR-56932/fotograf-ve-videolar.html',
+  },
+  ktbPhotoTerms: {
+    label: 'T.C. Kültür ve Turizm Bakanlığı · Site kullanım koşulları ve görsel kullanım izni',
+    url: 'https://www.ktb.gov.tr/TR-96808/site-kullanim-kosullari-yasal-uyari.html',
+  },
   unesco: {
     label: 'UNESCO Dünya Mirası Merkezi · Diyarbakır Kalesi ve Hevsel Bahçeleri',
     url: 'https://whc.unesco.org/en/list/1488/',
@@ -737,14 +749,24 @@ const allPlaces: Place[] = [
       'https://commons.wikimedia.org/wiki/File:Dehder%C3%AE.jpg',
       'Fotoğraf künyesi On Gözlü Köprü ve Hevsel Bahçeleri’ni birlikte doğrular. Wikimedia Commons dosyasının 1280 × 755 sürümü kullanıldı.',
     ),
-    photos: [photo(
-      '/assets/on-gozlu-verity.jpg',
-      'On Gözlü Köprü’nün Dicle üzerindeki kemerleri, 2007',
-      'Verity Cridland',
-      'CC BY 2.0',
-      'https://commons.wikimedia.org/wiki/File:OnGozluBridge.jpg',
-      'Wikimedia Commons’ın 1280 px web sürümü kullanıldı. Bu eski karede kadrajın kenarları köprüye yakındır.',
-    )],
+    photos: [
+      photo(
+        '/assets/on-gozlu-hha-2021.jpg',
+        'On Gözlü Köprü’nün on kemerini ve Dicle kıyısındaki yeşil peyzajı birlikte gösteren geniş görünüm',
+        'Hasan Hüsnü ALMAS',
+        'CC BY-SA 4.0',
+        'https://commons.wikimedia.org/wiki/File:On_G%C3%B6zl%C3%BC_K%C3%B6pr%C3%BC.jpg',
+        'Wikimedia Commons kaydı köprüyü ve fotoğrafçıyı doğrular. 1600 px web sürümüne yeniden boyutlandırıldı; değişiklik CC BY-SA 4.0 koşullarıyla paylaşılır.',
+      ),
+      photo(
+        '/assets/on-gozlu-2025-se.jpg',
+        'On Gözlü Köprü’nün Dicle üzerindeki kemerleri, güneydoğu kıyısından 2025 görünümü',
+        'Dick Osseman (Dosseman)',
+        'CC BY-SA 4.0',
+        'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Ten-Arched_Bridge_View_from_southeast_side_of_Tigris_in_2025_1117.jpg',
+        'Commons kaydında çekim tarihi 24 Ekim 2025 olarak verilir. 1600 px web sürümüne yeniden boyutlandırıldı; değişiklik CC BY-SA 4.0 koşullarıyla paylaşılır.',
+      ),
+    ],
   },
   {
     id: 'dicle',
@@ -1493,6 +1515,9 @@ export const categoryInfo: Record<CategoryCode, { title: string; label: string; 
 
 export const methodologySources: LinkSource[] = [
   sources.goTurkiyeDiyarbakir,
+  sources.tgaQr,
+  sources.ktbPhotoArchive,
+  sources.ktbPhotoTerms,
   { label: 'Gezsen Diyarbakır · broşürdeki sosyal medya bağlantısı', url: 'https://www.instagram.com/gezsendiyarbakir/' },
   sources.karacadağGeography,
   sources.karacadağLegend,
