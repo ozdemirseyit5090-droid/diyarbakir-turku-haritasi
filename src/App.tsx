@@ -18,8 +18,6 @@ import {
   MapPinned,
   Maximize2,
   Menu,
-  Pause,
-  Play,
   Plus,
   Route as RouteIcon,
   Search,
@@ -223,13 +221,16 @@ function PlaceDetail({
   );
 }
 
-function SongDetail({ song, onPlay, isPlaying, onPlace }: { song: Song; onPlay: (song: Song) => void; isPlaying: boolean; onPlace: (place: Place) => void }) {
+function SongDetail({ song, onPlace }: { song: Song; onPlace: (place: Place) => void }) {
   const tiedPlaces = song.placeLinks.map((link) => ({ link, place: places.find((place) => place.id === link.placeId) })).filter((item) => item.place);
   const featured = tiedPlaces.find(({ place }) => place?.photo);
   const featuredPlace = featured?.place;
   const featuredPhotos = featuredPlace ? [featuredPlace.photo, ...(featuredPlace.photos ?? [])].filter((photo): photo is PhotoCredit => Boolean(photo)).slice(0, 3) : [];
   return (
     <article className="song-detail detail-card">
+      <div className="detail-body song-player-first">
+        <SongAudioPlayer songId={song.id} title={song.title} sourceUrl={song.audioUrl} videoId={song.audioId} />
+      </div>
       {featuredPhotos.length ? <PhotoGallery title={featuredPlace!.shortName} photos={featuredPhotos} song /> : <div className="song-no-place-image"><AudioLines size={36} /><span>{tiedPlaces[0]?.place ? `${tiedPlaces[0].place.shortName} için doğrulanmış fotoğraf yok.` : 'Bu eser için kesin tarihî mekân bağlantısı doğrulanmadı.'}</span><small>Yanlış konum veya mekân fotoğrafı eklenmedi.</small></div>}
       <div className="detail-body">
         <div className="detail-eyebrow"><span className="category-mark" style={{ background: '#bd6a4a' }} />DİYARBAKIR YÖRESİ · TÜRKÜ KAYDI</div>
@@ -267,13 +268,6 @@ function SongDetail({ song, onPlay, isPlaying, onPlace }: { song: Song; onPlay: 
         })}
 
         <QRCodeShare kind="turku" id={song.id} title={song.title} />
-
-        <>
-            <button className={`button ${isPlaying ? 'button-playing' : 'button-primary'} button-full play-song-button`} onClick={() => onPlay(song)}>
-              {isPlaying ? <><Pause size={16} fill="currentColor" /> Dinleme seçeneklerini kapat</> : <><Play size={16} fill="currentColor" /> Dinleme seçenekleri</>}
-            </button>
-            {isPlaying && <SongAudioPlayer songId={song.id} title={song.title} sourceUrl={song.audioUrl} hasOnlineRecording={Boolean(song.audioId)} />}
-        </>
 
         <div className="evidence-block">
           <div className="block-label"><MapPinned size={14} /> ATLASTAKİ İLİŞKİLİ DURAKLAR</div>
@@ -404,11 +398,10 @@ function RouteBuilder({
   );
 }
 
-function SongCatalogue({ songsList, selectedSong, onPlay, isPlaying, onPlace }: {
+function SongCatalogue({ songsList, selectedSong, onSelectSong, onPlace }: {
   songsList: Song[];
   selectedSong: Song;
-  onPlay: (song: Song) => void;
-  isPlaying: boolean;
+  onSelectSong: (song: Song) => void;
   onPlace: (place: Place) => void;
 }) {
   const [query, setQuery] = useState('');
@@ -425,17 +418,17 @@ function SongCatalogue({ songsList, selectedSong, onPlay, isPlaying, onPlace }: 
       <p className="catalogue-count" aria-live="polite">{visibleSongs.length} / {songsList.length} türkü gösteriliyor</p>
       <div className="catalogue-detail-wrap">
         <span className="eyebrow">SEÇİLİ TÜRKÜ · MEKÂN, HİKÂYE VE KAYNAKLAR</span>
-        <SongDetail song={selectedSong} onPlay={onPlay} isPlaying={isPlaying} onPlace={onPlace} />
+        <SongDetail song={selectedSong} onPlace={onPlace} />
       </div>
       <div className="song-catalogue-list">
         {visibleSongs.map((song, index) => {
           const option = <>
             <span className="song-order">{String(index + 1).padStart(2, '0')}</span>
             <span className="song-option-copy"><strong>{song.title}</strong><small>{song.repertory}</small><em>{song.performer}</em></span>
-            {selectedSong.id === song.id && isPlaying ? <AudioLines size={16} /> : <BookOpen size={15} />}
+            {selectedSong.id === song.id ? <AudioLines size={16} /> : <BookOpen size={15} />}
           </>;
           const className = `song-option ${selectedSong.id === song.id ? 'is-active' : ''}`;
-          return <button type="button" className={className} key={song.id} onClick={() => onPlay(song)}>{option}</button>;
+          return <button type="button" className={className} key={song.id} onClick={() => onSelectSong(song)}>{option}</button>;
         })}
         {!visibleSongs.length && <p className="catalogue-empty">Bu aramayla eşleşen türkü yok. Başlığı, sanatçıyı veya başka bir sözcüğü deneyin.</p>}
       </div>
@@ -470,7 +463,6 @@ export default function App() {
   const [mode, setMode] = useState<Mode>(() => sharedView?.kind === 'turku' ? 'songs' : 'places');
   const [selectedPlaceId, setSelectedPlaceId] = useState(() => sharedView?.kind === 'durak' ? sharedView.id : 'mardin-kapi');
   const [selectedSongId, setSelectedSongId] = useState(() => sharedView?.kind === 'turku' ? sharedView.id : 'mardin-kapi');
-  const [playingSongId, setPlayingSongId] = useState<string | null>(null);
   const [customStops, setCustomStops] = useState<string[]>([]);
   const [activeRoute, setActiveRoute] = useState<CultureRoute | null>(null);
   const [routeMode, setRouteMode] = useState<RouteMode>('walking');
@@ -582,7 +574,6 @@ export default function App() {
   }, [activeRoute, network, networkFailed, routeMode, routeFromLocation, routeOrigin]);
 
   const changeMode = (nextMode: Mode) => {
-    if (nextMode !== 'songs') setPlayingSongId(null);
     setMode(nextMode);
   };
 
@@ -593,23 +584,11 @@ export default function App() {
     document.querySelector('#atlas')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const selectSong = (song: Song, startPlaying = false) => {
+  const selectSong = (song: Song) => {
     setSelectedSongId(song.id);
     setMode('songs');
     setMobileMenuOpen(false);
     history.replaceState(null, '', '#turkuler');
-    if (startPlaying) {
-      setPlayingSongId(song.id);
-    }
-    window.setTimeout(() => document.querySelector('.catalogue-detail-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
-  };
-
-  const toggleSongPlayback = (song: Song) => {
-    setSelectedSongId(song.id);
-    setMode('songs');
-    setMobileMenuOpen(false);
-    history.replaceState(null, '', '#turkuler');
-    setPlayingSongId((current) => current === song.id ? null : song.id);
     window.setTimeout(() => document.querySelector('.catalogue-detail-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
   };
 
@@ -678,7 +657,6 @@ export default function App() {
   };
 
   const navigateMethod = () => {
-    setPlayingSongId(null);
     setMobileMenuOpen(false);
     history.replaceState(null, '', '#yontem');
     document.querySelector('#yontem')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -747,10 +725,10 @@ export default function App() {
           <button id="atlas-tab-songs" role="tab" aria-controls="atlas-panel" aria-selected={mode === 'songs'} className={mode === 'songs' ? 'active' : ''} onClick={() => changeMode('songs')}><AudioLines size={14} /> Türküler</button>
         </div>
         <div id="atlas-panel" className="atlas-tab-panel" role="tabpanel" aria-labelledby={`atlas-tab-${mode}`}>
-          {mode === 'places' && <PlaceDetail place={selectedPlace} onSong={(song) => selectSong(song, true)} onAddStop={addRouteStop} />}
+          {mode === 'places' && <PlaceDetail place={selectedPlace} onSong={selectSong} onAddStop={addRouteStop} />}
           {mode === 'routes' && locationError && <p className="location-message" role="status">{locationError}</p>}
           {mode === 'routes' && <RouteBuilder selectedStops={customStops} onAdd={addStop} onRemove={(id) => { setCustomStops((current) => current.filter((stop) => stop !== id)); clearRoute(); }} onMove={moveStop} onBuild={buildCustomRoute} onPreset={activateRoute} activeRoute={activeRoute} routeResult={routeResult} routeError={routeError} routeLoading={routeLoading} addedNotice={addedNotice} networkSource={networkSource} routeMode={routeMode} onRouteModeChange={(nextMode) => { setRouteMode(nextMode); setRouteResult(null); setRouteError(''); }} routeFromLocation={routeFromLocation} userPosition={userPosition} onToggleRouteStart={toggleRouteStart} onClear={() => { clearRoute(); setCustomStops([]); }} onSelectPlace={(place) => { setSelectedPlaceId(place.id); changeMode('places'); }} />}
-          {mode === 'songs' && <SongCatalogue songsList={songs} selectedSong={selectedSong} onPlay={toggleSongPlayback} isPlaying={playingSongId === selectedSong.id} onPlace={(place) => { setSelectedPlaceId(place.id); changeMode('places'); }} />}
+          {mode === 'songs' && <SongCatalogue songsList={songs} selectedSong={selectedSong} onSelectSong={selectSong} onPlace={(place) => { setSelectedPlaceId(place.id); changeMode('places'); }} />}
         </div>
             </aside>
           </div>

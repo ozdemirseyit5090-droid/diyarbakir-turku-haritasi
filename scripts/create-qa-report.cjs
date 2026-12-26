@@ -16,7 +16,8 @@ async function main() {
     '## Doğrulama sınırları',
     '',
     '- Durakların koordinat kaynakları aşağıdaki tabloda listelenir. İki bağlantı bulunması saha ölçümü anlamına gelmez; geniş alan ve ilçe pinleri yaklaşık/temsilî olarak açıklanır.',
-    `- ${songs.length} türkü kartı yayın kaynağı bağlantısı ve kullanıcının cihazından izinli ses kaydı seçme alanı içerir. Seçilen kayıt sekme açıkken bellekte kalır; dosya sunucuya gönderilmez ve sayfa yenilenince seçim temizlenir.`,
+    `- ${songs.length} türkü ayrıntısında oynatıcı fotoğraf ve hikâyeden önce görünür. Video kimliği bulunan kayıtlar YouTube iframe oynatıcısında, kullanıcının başlatmasıyla açılır; izinli yerel ses seçeneği dosyayı sunucuya yüklemez.`,
+    '- “Yeni Kapı Hançepek” için kaynaklarda tekil yayımlanmış ses kaydı bildirilmediğinden eşleşmeyen bir video gösterilmez; repertuvar bağlantısı ve isteğe bağlı yerel dosya seçimi sunulur.',
     '- Suriçi Sokakları galerisi üç ayrı sokak fotoğrafından oluşur; üçü de Commons künyesinde Dick Osseman adına CC BY-SA 4.0 olarak listelenmiştir. Dört Ayaklı Minare fotoğrafı bu sokak galerisinden çıkarılmıştır.',
     '- Bu turda yenilenen Commons fotoğraflarının yerel kopyaları 1280 px web sürümüdür; yalnızca yeniden boyutlandırma uygulanmıştır. Fotoğraf tablosunda her görselin değişiklik notu da listelenir.',
     '- On Gözlü Köprü galerisinde Dûrzan cîrano imzalı, 1280 × 755 Commons fotoğrafı; Hasan Hüsnü ALMAS’ın 2021 tarihli, on kemeri ve Dicle kıyısını gösteren CC BY-SA 4.0 fotoğrafı; Dick Osseman’ın 2025 tarihli güneydoğu kıyısı görünümü bulunur. Son iki fotoğraf Commons’tan 1600 px web sürümü olarak yeniden boyutlandırıldı; kaynak ve CC BY-SA 4.0 lisans bağlantıları galeri altında gösterilir.',
@@ -98,7 +99,7 @@ async function main() {
     '- `npm run build`: TypeScript ve üretim derlemesi başarıyla tamamlandı.',
     '- GitHub Pages dağıtımı, canlı alan adı ve herkese açık QR hedefleri bu turda yeniden doğrulanmadı.',
     '- YouTube metadata kaydı yukarıdaki tabloda her video kimliği için aynı yayın bağlantısından alınır. Metadata yanıtı oynatma testi değildir.',
-    '- Projede yayımlanması için yetkili türkü ses dosyası sağlanmadı; bu nedenle gerçek kayıtlar seçilmedi ve oynatılmadı. Yayın bağlantıları kaynak sayfasına gider, oynatma garantisi vermez. 11 YouTube kimliği için başlık/yayıncı metadata kontrolü oynatma testi değildir; “Yeni Kapı Hançepek” için katalogda yayınlanmış kayıt bildirilmemiştir.',
+    '- Chrome’da Mardin Kapı Şen Olur için gömülü YouTube oynatıcısının başlık ve önizlemesi yüklendi; ses başlatılmadı. Bu arayüz kontrolü canlı ses oynatma testi değildir. 11 YouTube kimliğinin oEmbed başlık/yayıncı künyesi eşleşti; metadata yanıtı video erişimi, gömme izni veya kesintisiz oynatma garantisi vermez.',
     '- Veri kontrolü iki yerel yaya rotası ve üç rota kaydı buldu. Bu turda rota servislerinin ve sürüş/yürüyüş çizgilerinin canlı tarayıcı denemesi yapılmadı.',
     '',
     'Bu rapor, kontrol edilmeyen bir maddeyi tamamlandı olarak işaretlemez.'
