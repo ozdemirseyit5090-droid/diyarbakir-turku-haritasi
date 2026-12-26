@@ -229,7 +229,7 @@ function SongDetail({ song, onPlace }: { song: Song; onPlace: (place: Place) => 
   return (
     <article className="song-detail detail-card">
       <div className="detail-body song-player-first">
-        <SongAudioPlayer songId={song.id} title={song.title} sourceUrl={song.audioUrl} />
+        <SongAudioPlayer songId={song.id} title={song.title} sourceUrl={song.audioUrl} recordingAvailable={song.audioAvailable !== false} />
       </div>
       {featuredPhotos.length ? <PhotoGallery title={featuredPlace!.shortName} photos={featuredPhotos} song /> : <div className="song-no-place-image"><AudioLines size={36} /><span>{tiedPlaces[0]?.place ? `${tiedPlaces[0].place.shortName} için doğrulanmış fotoğraf yok.` : 'Bu eser için kesin tarihî mekân bağlantısı doğrulanmadı.'}</span><small>Yanlış konum veya mekân fotoğrafı eklenmedi.</small></div>}
       <div className="detail-body">

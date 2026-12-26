@@ -23,13 +23,21 @@ async function main() {
   const results = [];
 
   for (const song of songs) {
+    if (song.audioAvailable === false) {
+      results.push({
+        title: song.title,
+        publishedTitle: 'Doğrulanmış ses kaydı listelenmemiş',
+        publisher: 'Repertuvar / kayıt arşivi',
+        noRecording: true,
+      });
+      continue;
+    }
     if (!song.audioId) {
       results.push({
         title: song.title,
-        publishedTitle: 'Video kaydı listelenmemiş',
-        publisher: 'Repertuvar kaynağı',
-        titleMatch: false,
-        noRecording: true,
+        publishedTitle: 'Haricî yayın sayfası listelenmiş',
+        publisher: new URL(song.audioUrl).hostname,
+        externalSource: true,
       });
       continue;
     }
@@ -65,11 +73,13 @@ async function main() {
   }
 
   for (const result of results) {
-    process.stdout.write(`${result.noRecording ? 'Kayıt yok' : result.titleMatch ? 'Künye eşleşti' : 'Başlık farklı'} · ${result.title} — ${result.publishedTitle} · ${result.publisher}\n`);
+    const status = result.noRecording ? 'Kayıt yok' : result.externalSource ? 'Haricî kaynak' : result.titleMatch ? 'YouTube künyesi eşleşti' : 'Başlık farklı';
+    process.stdout.write(`${status} · ${result.title} — ${result.publishedTitle} · ${result.publisher}\n`);
   }
-  const metadataChecked = results.filter((result) => !result.noRecording).length;
+  const metadataChecked = results.filter((result) => !result.noRecording && !result.externalSource).length;
+  const externalSources = results.filter((result) => result.externalSource).length;
   const noListedRecording = results.filter((result) => result.noRecording).length;
-  process.stdout.write(`\nVideo metadata künyesi kontrolü: ${metadataChecked}/${songs.length}; katalogda video kimliği bildirilmemiş eser: ${noListedRecording}. Bu kontrol video başlığı ve yayıncı bilgisini okur. Gömülü ya da ses oynatma durumunu doğrulamaz.\n`);
+  process.stdout.write(`\nYouTube video metadata kontrolü: ${metadataChecked}/${songs.length}; haricî yayın sayfası: ${externalSources}; kontrol edilen kaynaklarda kayıt bulunmayan eser: ${noListedRecording}. Bu kontrol başlık/yayıncı künyesini okur; haricî oynatmayı veya gömülü ses çalmayı doğrulamaz.\n`);
 
   if (failures.length) {
     process.stderr.write(`\nDikkat gerektiren kayıt (${failures.length}):\n${failures.map((failure) => `- ${failure}`).join('\n')}\n`);

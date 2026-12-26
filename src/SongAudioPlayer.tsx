@@ -6,9 +6,10 @@ type SongAudioPlayerProps = {
   songId: string;
   title: string;
   sourceUrl: string;
+  recordingAvailable: boolean;
 };
 
-export function SongAudioPlayer({ songId, title, sourceUrl }: SongAudioPlayerProps) {
+export function SongAudioPlayer({ songId, title, sourceUrl, recordingAvailable }: SongAudioPlayerProps) {
   const { files, setFile, removeFile } = useAuthorizedAudio();
   const file = files.get(songId) ?? null;
   const [objectUrl, setObjectUrl] = useState('');
@@ -27,10 +28,10 @@ export function SongAudioPlayer({ songId, title, sourceUrl }: SongAudioPlayerPro
       <div>
         <span className="story-kind">TÜRKÜYÜ DİNLE</span>
         <strong>{title}</strong>
-        <small>{file ? 'Seçtiğin kayıt bu cihazda açılır.' : 'Yayın bağlantısı dış kaynağı açar. İzinli ses dosyanı seçersen bu sayfada dinleyebilirsin.'}</small>
+        <small>{file ? 'Seçtiğin kayıt bu cihazda açılır.' : recordingAvailable ? 'Yayıncıdaki kayıt sayfası açılır. İzinli ses dosyanı seçersen bu sayfada dinleyebilirsin.' : 'Kontrol edilen arşivde bu eser için ses kaydı bulunamadı.'}</small>
       </div>
       <a className="text-link" href={sourceUrl} target="_blank" rel="noopener noreferrer">
-        {youtubeUrl ? 'YouTube’da dinle' : 'Yayın kaynağını aç'} <ExternalLink size={13} />
+        {recordingAvailable ? youtubeUrl ? 'YouTube’da dinle' : 'Yayıncıda dinle' : 'Kayıt bilgisini gör'} <ExternalLink size={13} />
       </a>
     </div>
 
@@ -39,7 +40,7 @@ export function SongAudioPlayer({ songId, title, sourceUrl }: SongAudioPlayerPro
       <small className="song-player-privacy">{file.name} · Yalnızca bu sekmede kullanılır; siteye yüklenmez.</small>
     </div> : <div className="recording-unavailable" role="status">
       <FileAudio size={18} />
-      <span><strong>Bu sayfada dinlemek için ses dosyası seç.</strong><small>Dosya bu cihazda açılır ve siteye yüklenmez.</small></span>
+      <span><strong>{recordingAvailable ? 'Bu sayfada dinlemek için ses dosyası seç.' : 'Doğrulanmış bir ses kaydı listelenmiyor.'}</strong><small>{recordingAvailable ? 'Dosya bu cihazda açılır ve siteye yüklenmez.' : 'Repertuvar ve nota bilgisi kaynak sayfasında görülebilir.'}</small></span>
     </div>}
 
     <div className="song-player-actions">

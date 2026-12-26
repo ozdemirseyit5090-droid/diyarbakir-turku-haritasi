@@ -51,6 +51,7 @@ export type Song = {
   compositionCredit?: string;
   audioId?: string;
   audioUrl: string;
+  audioAvailable?: boolean;
   storyHeading: string;
   story: string;
   storySources?: LinkSource[];
@@ -347,8 +348,8 @@ export const sources = {
     url: 'https://www.youtube.com/watch?v=SQvkDyzro2w',
   },
   benuseneMusic: {
-    label: 'Bedri Ayseli · Benusen’e Gideyim · YouTube Music sanatçı kataloğu',
-    url: 'https://www.youtube.com/watch?v=ySKGmV07mrs',
+    label: 'Amazon Music · Bedri Ayseli, İbrahim Macit ve Şair M. Kadri Göral · Diyarbakır Türküleri albümü · Aşanlar Müzik',
+    url: 'https://music.amazon.com/tracks/B06Y37H8KW',
   },
   ogulHevselMusic: {
     label: 'TRT Dinle · Diyarbakır Türküleri resmî kataloğu; “Aydıl Aydıl Dilim Yâr” Kubilay Dökmetaş icrası (başlık varyantı; Ayşe Şan tez kaydıyla aynı icra değildir)',
@@ -443,8 +444,8 @@ export const sources = {
     url: 'https://www.youtube.com/watch?v=qWZvIE76ytA',
   },
   makaramAudio: {
-    label: 'Avrupa Müzik · Hasan Yıldırım, Makaram Sarı Bağlar · resmî ses yayını',
-    url: 'https://www.youtube.com/watch?v=_7AIX5kQRZY',
+    label: 'Amazon Music · Hasan Yıldırım, Makaram Sarı Bağlar · Bu Şehrin Geceleri · Avrupa Müzik Yapım',
+    url: 'https://music.amazon.com/tracks/B01C30TWOY',
   },
   madenThesis: {
     label: 'Diyarbakır Türkülerinin İçerik Analizi · Maden Dağı Dumandır, s. 80 ve 109 (PDF s. 90 ve 119)',
@@ -1152,6 +1153,7 @@ const allSongs: Song[] = [
     performer: 'Celal Güzelses',
     recording: 'Türkü Arşivi bu eser için ses kaydı bulunmadığını bildiriyor.',
     audioUrl: sources.newGateHancepekArchive.url,
+    audioAvailable: false,
     storyHeading: 'Üç yer adı ve bir sevda söyleyişi',
     story: 'Bu repertuvar türküsünde Yeni Kapı, Hançepek ve Şeyh Matar adları birlikte anılır. Repertuvar yayını Hançepek’i Yeni Kapı çevresindeki mahalle adı olarak açıklar; Şeyh Matar’ı da Yeni Kapı’daki türbe ile ilişkilendirir. Sözlerdeki hediye ve giyim eşyası imgesi sevda anlatısının parçasıdır. Kaynaklar bu esere ait bağımsız bir yaşanmış aşk olayını doğrulamıyor; bu nedenle olay örgüsü halk rivayeti olarak sunulmuyor.',
     storySources: [sources.newGateHancepekThesis, sources.newGateHancepekArchive],
@@ -1315,8 +1317,7 @@ const allSongs: Song[] = [
     alternateTitle: 'Benüsen’e Gideyim Yârimi Ben Göreyim',
     repertory: 'TRT repertuvarı · no. 327 · Diyarbakır · kaynak kişi: Cemil Değer',
     performer: 'Bedri Ayseli',
-    recording: 'YouTube Music · Bedri Ayseli sanatçı kataloğu',
-    audioId: 'ySKGmV07mrs',
+    recording: 'Amazon Music · Aşanlar Müzik kataloğu',
     audioUrl: sources.benuseneMusic.url!,
     storyHeading: 'Dicle kıyısındaki bahçelere duyulan özlem',
     story: 'Tez, Benüsen’i Yedikardeşler ve Evli Beden burçlarının dışında, Dicle yönündeki yeşil bir mesire alanı olarak tanımlar. Türkünün anlatıcısı sevdiğini görebilmek için Benüsen’e gitmek ister; böylece bahçe ve gezinti yeri özlem anlatısının sahnesine dönüşür. Repertuvar ve tez bu anlatıyı Benüsen adı çevresinde aktarır. Haritadaki durak, aynı adla anılan Ulu Beden Burcu’dur; eski mesire alanının tamamı tek bir işaretle gösterilemez.',
@@ -1408,9 +1409,8 @@ const allSongs: Song[] = [
     title: 'Makaram Sarı Bağlar',
     repertory: 'Diyarbakır yöresi · kaynak kişi: Selahattin Mazlumoğlu · tezde incelenen repertuvar eseri',
     performer: 'Hasan Yıldırım',
-    recording: 'YouTube · Avrupa Müzik resmî ses yayını',
+    recording: 'Amazon Music · Avrupa Müzik Yapım kataloğu',
     audioUrl: sources.makaramAudio.url!,
-    audioId: '_7AIX5kQRZY',
     storyHeading: 'Bağ imgesi içinde sevda ve sitem',
     story: 'Repertükül’de Hüsnü İpekçi ile Suphi Martağan’ın 1999’da derlediği ve Vedat Güldoğan’ın aktardığı sözlü anlatı, türküdeki sevda ve ayrılık temasını Aydın ile Asya’nın hikâyesine bağlar. Terzi Aydın, tahsildar Hulusi Bey’in kızı Asya’ya tutulur. Evlenmek ve işini düzene koymak umuduyla kumaş almak için İstanbul’a gider; dönünce Asya’nın başka bir aileye sözlendiğini öğrenir. Asya da sevdiği kişinin kendisi olduğunu fakat babasına karşı çıkamadığını anlatır. İkisi kaçmaya karar verince Aydın, arkadaşı Salih’ten yardım ister ve buluşmayı Urfa Kapısı’ndaki Sarıkız çevresinde kararlaştırırlar. Aydın ile Asya atla yola çıkar; anlatıya göre Gazi Köşkü’nün arkasından geçip Kurt Kayalıkları yönünde ilerleyerek bir köye sığınırlar. Jandarma köyü bulunca Asya, kendi isteğiyle geldiğini söyleyip Aydın’ın teslim olmasını ister. Aydın teslim olur ve Asya onu bekleyeceğini söyler.',
     storyVariants: [],
