@@ -195,6 +195,10 @@ export const sources = {
     label: 'TRT 1 · Ertekin Şikar, Sen Türkülerini Söyle, 35. bölüm · resmî yayın',
     url: 'https://www.youtube.com/watch?v=XpkrhedkcpE',
   },
+  geyikAvinaArchive: {
+    label: 'Türkü Arşivi · Diyarbakır repertuvar no. 2194 · Celal Güzelses ve Zülküf Altan kayıtları dış arşiv sayfasında listeleniyor',
+    url: 'https://turkuarsivi.com/turku/uc-kardestik-gettik-geyik-avina',
+  },
   newGateMusic: {
     label: 'TRT Radyo · Şeyhmus Esenkuş, Radyo Sanatçıları Türk Halk Müziği Konseri (23.12.2015)',
     url: 'https://www.youtube.com/watch?v=cgZnFlEvzT8',
@@ -1074,10 +1078,9 @@ const allSongs: Song[] = [
     title: 'Üç Kardeştik Gettik Geyik Avına',
     alternateTitle: 'Geyik Avı',
     repertory: 'TRT Türk Halk Müziği repertuvarı · no. 2194 · Diyarbakır · kaynak kişi: Celal Güzelses',
-    performer: 'Ertekin Şikar',
-    recording: 'TRT 1 · Sen Türkülerini Söyle, 35. bölüm · resmî yayın',
-    audioId: 'XpkrhedkcpE',
-    audioUrl: sources.geyikAvinaMusic.url!,
+    performer: 'Celal Güzelses · Zülküf Altan',
+    recording: 'Türkü Arşivi · repertuvar no. 2194 için iki dış kayıt sayfası',
+    audioUrl: sources.geyikAvinaArchive.url!,
     storyHeading: 'Karacadağ’a uzanan av ve kardeş acısı',
     story: 'Repertükül’de Vedat Güldoğan’a atfedilen derleme anlatısına göre, Diyarbakırlı bir avcı topluluğu hafta sonu Karacadağ’a gider. Geyik sürüsünün peşindeki av sırasında Halil’in tüfeğinden çıkan kurşun ağabeyi Ramazan’ı ölümcül biçimde yaralar. Ramazan’ın cenazesi Diyarbakır’a getirilir; aylar sonra aile Halil’den dul kalan yengesiyle evlenmesini ister. Halil bunu kabul etmez, yengesiyle kardeşlik bağını korur ve sonunda kentten ayrılır. Derleme, kardeş acısını ve geride kalanların yasını türkünün anlatısıyla ilişkilendirir. Bu sözlü hikâye, Seniha Güran’dan derlendiği belirtilen anlatı koludur.',
     storySources: [sources.geyikAvinaRecord, sources.contentAnalysisThesis],
@@ -1087,7 +1090,7 @@ const allSongs: Song[] = [
     placeLinks: [
       { placeId: 'karacadag', status: 'sözlü anlatı bağı', confidence: 'yüksek', evidence: 'Repertükül no. 2194 için aktarılan derleme anlatısı avcı grubunun Karacadağ’a gittiğini açıkça söyler; bu, türkü hikâyesidir.' },
     ],
-    sources: [sources.geyikAvinaRecord, sources.contentAnalysisThesis, sources.geyikAvinaMusic, sources.erdag],
+    sources: [sources.geyikAvinaRecord, sources.contentAnalysisThesis, sources.geyikAvinaArchive, sources.geyikAvinaMusic, sources.erdag],
   },
   {
     id: 'haram-sudan-atladim',
