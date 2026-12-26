@@ -717,10 +717,10 @@ export default function App() {
             </div>
             <div className="hero-proof"><span className="proof-stamp"><ShieldCheck size={14} /> EĞİTİM · KÜLTÜREL MİRAS · MÜZİK TURİZMİ</span></div>
           </div>
-          <div className="hero-visual">
-            <img src={publicAsset('/assets/on-gozlu-kemer-yansima.jpg')} alt="On Gözlü Köprü’nün taş kemerleri ve Dicle suyundaki yansımaları" />
+          <div className="hero-visual all-arches">
+            <img src={publicAsset('/assets/on-gozlu-dehderi.jpg')} alt="Dicle kıyısındaki On Gözlü Köprü’nün kemerlerinin tamamını gösteren geniş görünüm" />
             <div className="hero-image-shade" />
-            <div className="hero-photo-caption"><strong>On Gözlü Köprü</strong><small>Fotoğraf: Hasan Hüsnü ALMAS · <a href="https://commons.wikimedia.org/wiki/File:On_G%C3%B6zl%C3%BC_K%C3%B6pr%C3%BC.jpg" target="_blank" rel="noreferrer">Kaynak</a> · CC BY-SA 4.0 · web için yeniden boyutlandırıldı</small></div>
+            <div className="hero-photo-caption"><strong>On Gözlü Köprü</strong><small>Fotoğraf: Dûrzan cîrano · <a href="https://commons.wikimedia.org/wiki/File:Dehder%C3%AE.jpg" target="_blank" rel="noreferrer">Kaynak</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a> · 1280 × 755</small></div>
           </div>
           <div className="hero-side-note">TARİHÎ MERKEZDEN DİCLE VADİSİNE <ArrowDown size={13} /></div>
         </section>

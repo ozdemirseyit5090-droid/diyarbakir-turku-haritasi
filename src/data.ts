@@ -126,6 +126,10 @@ export const sources = {
     label: 'Diyarbakır Kent ve Tanıtım Portalı · Yeni Kapı tarihî tanımı',
     url: 'https://diyarbakir.org.tr/mekan/yeni-kapi/',
   },
+  kirklarPhoto: {
+    label: 'UNESCO · Hevsel Gardens and Kırklar Hill fotoğrafı ve kullanım şartları',
+    url: 'https://whc.unesco.org/en/documents/136336/',
+  },
   ulu: {
     label: 'Kültür Portalı · Diyarbakır Ulu Cami',
     url: 'https://www.kulturportali.gov.tr/turkiye/diyarbakir/gezilecekyer/diyarbakir-ulu-cami',
@@ -507,16 +511,16 @@ const allPlaces: Place[] = [
     sources: [sources.mardinOralHistory],
     },
     photo: photo(
-      '/assets/mardin-kapi-genis-acidan.jpg',
-      'Mardin Kapı’nın sur duvarıyla birlikte geniş görünümü, 1990',
-      'Ziegler175',
+      '/assets/mardin-kapi-2005.jpg',
+      'Mardin Kapı’nın dış cephesindeki kemerli geçit ve sur duvarı, 2005',
+      'Dick Osseman (Dosseman)',
       'CC BY-SA 4.0',
-      'https://commons.wikimedia.org/wiki/File:OTDiyarbakirMardinKapisiS%C3%BCdtor.jpg',
-      '1990 tarihli, kapının cephe ve sur ilişkisini gösteren geniş açı; tarihî olayları belgeleme iddiası taşımaz. Commons dosyasından web için 1280 px sürüm kullanıldı; yalnızca yeniden boyutlandırıldı.',
+      'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_at_Mardin_Kap%C4%B1_2616_in_2005.jpg',
+      'Fotoğrafçı Commons kaydında Mardin Kapı dış cephesi olarak tanımlanır. Commons’ın 1280 px web sürümü kullanıldı.',
     ),
     photos: [
-      photo('/assets/mardin-kapi.jpg', 'Mardin Kapı’nın kemer ve geçiş alanından ayrıntılı görünümü', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_At_Mardin_Kap%C4%B1_in_2024_7117.jpg', 'Commons dosyasından web için 1280 px sürüm kullanıldı; yalnızca yeniden boyutlandırıldı.'),
-      photo('/assets/mardin-kapi-03.jpg', 'Mardin Kapı kemerinin iç yüzünden taş örgü ve geçiş alanı', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_At_Mardin_Kap%C4%B1_in_2024_7118.jpg', 'Commons dosyasından web için 1280 px sürüm kullanıldı; yalnızca yeniden boyutlandırıldı.'),
+      photo('/assets/mardin-kapi-2024-entry.jpg', 'Mardin Kapı’nın taş söveli giriş açıklığı ve ahşap kapısı, 2024', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_At_Mardin_Kap%C4%B1_in_2024_7121.jpg', 'Fotoğrafçı ve çekim konumu Commons kaydında Mardin Kapı olarak belirtilir. Commons’ın 1280 px web sürümü kullanıldı.'),
+      photo('/assets/mardin-kapi-2024-door.jpg', 'Mardin Kapı geçidindeki tarihî ahşap kapının yüzeyi, 2024', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_At_Mardin_Kap%C4%B1_in_2024_7120.jpg', 'Mardin Kapı’da çekilmiş kapı ayrıntısıdır; genel cephe fotoğrafı değildir. Commons’ın 1280 px web sürümü kullanıldı.'),
     ],
   },
   {
@@ -591,7 +595,7 @@ const allPlaces: Place[] = [
     summary: 'Dicle’ye açılan tarihî kapı ve ona bağlanan doğu surları; adı iki Diyarbakır türküsünde geçer.',
     story: {
       heading: 'Dicle’ye açılan geçit',
-      body: 'Yeni Kapı, Diyarbakır surlarının Dicle’ye bakan doğu kapısıdır; Dicle Kapısı ve Su Kapısı adlarıyla da anılır. Diyarbakır Kent ve Tanıtım Portalı kapıyı basık kemerli tek girişli bir geçit olarak tanımlar, yapımını 1240–1241 yıllarına tarihler ve Ulu Cami’deki bir kitabede “Su Kapısı” adıyla geçtiğini aktarır. Bu, çevredeki doğu surlarıyla beraber kenti nehir ve Hevsel yönüne bağlayan tarihî eşiktir.\n\n“Yeni Kapıda Atlılar” ve “Yeni Kapı Hançepek” eserlerinde kapı adı doğrudan geçer. Galerideki iki tarihli kare, kapının çevresindeki doğu sur kesitini farklı açılardan gösterir. Türküdeki atlılar ve sevda anlatısı, kapı adını kentin gündelik ulaşım ve sokak belleğiyle buluşturur.',
+      body: 'Yeni Kapı, Diyarbakır surlarının Dicle’ye bakan doğu kapısıdır; Dicle Kapısı ve Su Kapısı adlarıyla da anılır. Diyarbakır Kent ve Tanıtım Portalı kapıyı basık kemerli tek girişli bir geçit olarak tanımlar, yapımını 1240–1241 yıllarına tarihler ve Ulu Cami’deki bir kitabede “Su Kapısı” adıyla geçtiğini aktarır. Bu, çevredeki doğu surlarıyla beraber kenti nehir ve Hevsel yönüne bağlayan tarihî eşiktir.\n\n“Yeni Kapıda Atlılar” ve “Yeni Kapı Hançepek” eserlerinde kapı adı doğrudan geçer. İncelenen açık lisanslı arşiv kareleri doğu surlarının farklı kesitlerini gösteriyor; kapı açıklığını kesin olarak tanımlamadıkları için bunları galeriden çıkardık. Türküdeki atlılar ve sevda anlatısı, kapı adını kentin gündelik ulaşım ve sokak belleğiyle buluşturur.',
       sources: [sources.newGateHistory, sources.unesco, sources.newGate],
     },
     folkStory: {
@@ -599,17 +603,10 @@ const allPlaces: Place[] = [
       body: 'Türkü Arşivi’nde aktarılan varyanta göre, varlıklı Nevaf Bey’in kızı Necla ile ailenin yanında çalışan Harun birbirini sever; sınıf farkı ve ailenin itirazı kavuşmalarını güçleştirir. Necla’nın ailesi evliliğe razı olmayınca, Harun’a ulaşması için içine altın saklanmış bir tavuk gönderildiği anlatılır. Harun işareti yanlış anlayıp hediyeyi reddeder; Necla başka biriyle nişanlanır ve bu yanlış anlaşılma ayrılığın dönüm noktası olur.\n\nKaynak, anlatının 1999’da Ankara/Sincan’da Yusuf Tapan’ın eşi ve oğlundan derlendiğini bildirir. Bu, türküye eşlik eden sözlü hikâye varyantıdır.',
       sources: [sources.newGateOralStory],
     },
-    photo: photo(
-      '/assets/yeni-kapi.jpg',
-      'Yeni Kapı çevresindeki doğu surlarının dış yüzü',
-      'Dick Osseman (Dosseman)',
-      'CC BY-SA 4.0',
-      'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_East_side_2638_in_2005.jpg',
-      'Commons’ta Yeni Kapı görsel kategorisindedir; açıklama doğu surlarında çekildiğini söyler. Kapı açıklığı bu karede görünmez, fotoğraf sur çevresi bağlamını gösterir. Commons dosyasından web için 1280 px sürüm kullanıldı; yalnızca yeniden boyutlandırıldı.',
-    ),
-    photos: [
-      photo('/assets/yeni-kapi-02.jpg', 'Doğu surlarının Yeni Kapı çevresi için arşiv fotoğrafı, 2005', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_East_side_2637_in_2005.jpg', 'Commons’ta Yeni Kapı görsel kategorisindedir; kapı açıklığının doğrudan fotoğrafı olduğu doğrulanmamıştır. Commons dosyasından web için 1280 px sürüm kullanıldı; yalnızca yeniden boyutlandırıldı.'),
-    ],
+    visualReference: {
+      label: 'Wikimedia Commons · Yeni Kapı arşivi (görüntüler kapıyı doğrulamıyor)',
+      url: sources.newGate.url,
+    },
   },
   {
     id: 'surici-sokaklari',
@@ -733,21 +730,21 @@ const allPlaces: Place[] = [
       sources: [sources.kirklarThesis, sources.guvenThesis],
     },
     photo: photo(
-      '/assets/on-gozlu-kemer-yansima.jpg',
-      'On Gözlü Köprü’nün taş kemerleri ve Dicle suyundaki yansımaları',
-      'Hasan Hüsnü ALMAS',
-      'CC BY-SA 4.0',
-      'https://commons.wikimedia.org/wiki/File:On_G%C3%B6zl%C3%BC_K%C3%B6pr%C3%BC.jpg',
-      'Köprünün kemerleri ve su yansıması görünür; kıyıdaki yeni yapılaşma kadrajda yer almıyor. Commons dosyasından web için 1280 px sürüm kullanıldı; kırpılmadı.',
+      '/assets/on-gozlu-dehderi.jpg',
+      'Dicle kıyısındaki On Gözlü Köprü’nün kemerlerinin tamamını gösteren geniş görünüm',
+      'Dûrzan cîrano',
+      'CC BY-SA 3.0',
+      'https://commons.wikimedia.org/wiki/File:Dehder%C3%AE.jpg',
+      'Fotoğraf künyesi On Gözlü Köprü ve Hevsel Bahçeleri’ni birlikte doğrular. Wikimedia Commons dosyasının 1280 × 755 sürümü kullanıldı.',
     ),
-    photos: [{
-      src: '/assets/on-gozlu-user-river-reflection.jpeg',
-      alt: 'Dicle üzerinde On Gözlü Köprü’nün suya yansıyan kemerleri, kullanıcı fotoğrafı',
-      author: 'Kullanıcı tarafından sağlandı',
-      license: 'Kullanıcı çekim veya yazılı kullanım izni beyanı',
-      sourceLabel: 'Kullanıcı tarafından sağlandı',
-      note: 'Kullanıcı çekim veya yazılı kullanım izni olduğunu beyan etti. Görsel kullanıcı tarafından sağlanan dosyanın kendisidir; yeniden boyutlandırılmadı.',
-    }],
+    photos: [photo(
+      '/assets/on-gozlu-verity.jpg',
+      'On Gözlü Köprü’nün Dicle üzerindeki kemerleri, 2007',
+      'Verity Cridland',
+      'CC BY 2.0',
+      'https://commons.wikimedia.org/wiki/File:OnGozluBridge.jpg',
+      'Wikimedia Commons’ın 1280 px web sürümü kullanıldı. Bu eski karede kadrajın kenarları köprüye yakındır.',
+    )],
   },
   {
     id: 'dicle',
@@ -824,9 +821,14 @@ const allPlaces: Place[] = [
       body: 'Kırklar Ziyareti’ne ilişkin anlatıda, kırk evliyanın dağın içindeki mağarada ibadet ettiğine ve perşembe geceleri güvercin olup mağaraya girdiklerine inanılır. Suzan Suzi rivayetinde çocuğu olmayan varlıklı bir Süryani aile adak adar; doğan kızlarına Suzi adını verir ve her doğum gününde onu Kırklar Ziyareti’ne götürür. Suzi büyüyünce Müslüman komşularının oğlu Adil’le birbirine âşık olur. Bir ziyaret günü hizmetliler kurbanla ilgilenirken birlikte kaçarlar. Rivayetin trajik sonunda Suzi, On Gözlü Köprü yakınında Dicle’de boğulur; Adil ise aklını yitirir. Bu hikâye Kırklar Dağı, ziyaret yeri ve nehir arasındaki halk belleğinde farklı söyleyişlerle yaşar.',
       sources: [sources.kirklarLegendAnalysis, sources.kirklarFolkloreStudy, sources.kirklarThesis, sources.guvenThesis],
     },
-    visualReference: {
-      label: 'UNESCO · Kırklar Dağı fotoğraf künyesi ve kullanım şartları',
-      url: 'https://whc.unesco.org/en/documents/136336/',
+    photo: {
+      src: '/assets/kirklar-hevsel-unesco.webp',
+      alt: 'Hevsel Bahçeleri ve Dicle Vadisi önünde Kırklar Dağı, UNESCO fotoğrafı',
+      author: 'Zeynep Sıla Akıncı',
+      license: 'UNESCO adaylık dosyası · atıf, NoDerivatives',
+      licenseUrl: sources.kirklarPhoto.url,
+      sourceUrl: sources.kirklarPhoto.url,
+      note: '© Diyarbakır Metropolitan Municipality – Site Management Unit. UNESCO’nun sunduğu 1000 × 571 dosya aynen kullanıldı; kırpılmadı, yeniden boyutlandırılmadı veya düzenlenmedi.',
     },
   },
   {
@@ -1443,7 +1445,7 @@ export const featuredPlaceIds = featuredPlaceCandidates.filter((id) => songPlace
 const featuredRank = new Map(featuredPlaceIds.map((id, index) => [id, index]));
 export const places: Place[] = allPlaces
   .filter((place) => songPlaceIds.has(place.id))
-  .map((place) => ['mardin-kapi', 'yeni-kapi', 'hevsel', 'on-gozlu', 'ben-u-sen'].includes(place.id)
+  .map((place) => ['mardin-kapi', 'hevsel', 'on-gozlu', 'ben-u-sen'].includes(place.id)
     ? { ...place, visualReference: sources.goTurkiyeDiyarbakir }
     : place)
   .sort((a, b) => (featuredRank.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (featuredRank.get(b.id) ?? Number.MAX_SAFE_INTEGER));
@@ -1495,13 +1497,13 @@ export const methodologySources: LinkSource[] = [
   sources.karacadağGeography,
   sources.karacadağLegend,
   sources.unesco,
+  sources.kirklarPhoto,
   sources.ministryHeritage,
   sources.trtDiyarbakirPlaylist,
   { label: 'Project OSRM · Route API documentation', url: 'https://project-osrm.org/docs/v26.6.1/http.html' },
   { label: 'OSRM demo server · makul ticari olmayan kullanım, hizmet garantisi yok', url: 'https://github.com/Project-OSRM/osrm-backend/wiki/Demo-server' },
   { label: 'EOxCloudless · Sentinel-2 Cloudless 2025 mozaik bilgisi', url: 'https://new.eox.at/2026/06/eoxcloudless-2025/' },
   { label: 'EOxCloudless · hizmet uçları ve CC BY-NC-SA 4.0 kullanım koşulları', url: 'https://cloudless.eox.at/license-non-commercial' },
-  { label: 'Diyarbakır MEB · Kırklar Dağı fotoğrafı (yeniden kullanım lisansı belirtilmediği için siteye alınmadı)', url: 'https://diyarbakir.meb.gov.tr/meb_iys_dosyalar/2020_02/13115346_lise.pdf#page=96' },
   { label: 'OpenStreetMap · veri lisansı ve atıf koşulları', url: 'https://www.openstreetmap.org/copyright' },
   { label: 'OpenStreetMap Foundation · standart raster kutucukları kullanım politikası', url: 'https://operations.osmfoundation.org/policies/tiles/' },
   { label: 'YouTube Help · videoları gömme ve oynatıcı koşulları', url: 'https://support.google.com/youtube/answer/171780?hl=tr' },

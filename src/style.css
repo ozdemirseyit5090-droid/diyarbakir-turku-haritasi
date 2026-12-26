@@ -77,6 +77,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .hero-photo-index i { width: 3px; height: 3px; margin: 0 4px 2px; display: inline-block; background: #cf9f57; border-radius: 50%; }
 .hero-side-note { position: absolute; right: 28px; bottom: 31px; display: flex; align-items: center; gap: 8px; color: #89877d; font-size: 8px; font-weight: 700; letter-spacing: .12em; writing-mode: vertical-rl; transform: rotate(180deg); }
 
+/* The full bridge span must remain visible in the home feature. */
+.hero-visual.all-arches { height: auto; min-height: 0; aspect-ratio: auto; display: flex; flex-direction: column; background: #24342d; }
+.hero-visual.all-arches > img { width: 100%; height: auto; aspect-ratio: 1280 / 755; object-fit: contain; filter: none; }
+.hero-visual.all-arches .hero-image-shade { display: none; }
+.hero-visual.all-arches .hero-photo-caption { position: static; padding: 12px 15px 13px; color: #fff; background: #24342d; }
+.hero-visual.all-arches .hero-photo-caption strong { font-size: 20px; }
+.hero-visual.all-arches .hero-photo-caption small { line-height: 1.45; }
+
 .workspace-section, .method-section { max-width: 1480px; margin: 0 auto; padding: 84px clamp(24px, 5vw, 60px) 90px; scroll-margin-top: 75px; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 29px; }
 .section-heading .eyebrow { margin-bottom: 9px; }
@@ -814,7 +822,6 @@ body { background: var(--paper); color: var(--ink); }
 .story-heading h3 { font-size: 19px; }
 .variant-card small, .song-recording small { font-size: 12px; }
 .detail-photo img { height: 490px; min-height: 490px; }
-.detail-photo img[src*="kirklar-dagi-cizim"] { object-fit: contain; background: #eee9da; }
 .detail-photo figcaption { padding: 12px 16px; line-height: 1.55; }
 .photo-note { font-size: 12px; }
 .photo-placeholder, .song-no-place-image { min-height: 490px; }
@@ -835,7 +842,6 @@ body { background: var(--paper); color: var(--ink); }
   .method-summary p { font-size: 14px; line-height: 1.7; }
   .map-search input, .catalogue-search input { font-size: 14px; }
   .detail-photo img { height: 270px; min-height: 270px; }
-  .detail-photo img[src*="kirklar-dagi-cizim"] { object-fit: contain; }
   .photo-placeholder, .song-no-place-image { min-height: 230px; }
   .song-catalogue-list { grid-template-columns: 1fr; }
   .song-option-copy strong { font-size: 14px; }
