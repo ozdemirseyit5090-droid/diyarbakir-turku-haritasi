@@ -5,7 +5,6 @@ import type { Place } from './data';
 import { categoryInfo } from './data';
 import { streetFallbackUrl, preloadStreetAtlas } from './localStreetLayer';
 import { arcgisImageryKey, localSatelliteUrl, satelliteAttribution, satelliteTileUrl, satelliteFallbackUrl, preloadSatelliteCache } from './satelliteLayer';
-import { findRecentSatellite, recentAttribution, satelliteRegion } from './recentSatellite';
 import { cityDetailAttribution, cityDetailBounds, cityDetailTiles } from './diyarbakirImagery';
 import type { RouteResult } from './routes';
 
@@ -24,10 +23,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
   const mapRef = useRef<L.Map | null>(null);
   const switchLayerRef = useRef<((layer: 'streets' | 'satellite') => void) | null>(null);
   const retryLayerRef = useRef<(() => void) | null>(null);
-  const refreshSatelliteRef = useRef<((mode: 'recent' | 'mosaic') => void) | null>(null);
   const arcgisKeyRef = useRef(arcgisImageryKey);
-  const changeArcgisKeyRef = useRef<((key: string) => void) | null>(null);
-  const satelliteModeRef = useRef<'recent' | 'mosaic'>('mosaic');
   const baseLayerRef = useRef<'streets' | 'satellite'>('satellite');
   const markerLayersRef = useRef<Map<string, L.Marker>>(new Map());
   const routeLayerRef = useRef<L.GeoJSON | null>(null);
@@ -40,11 +36,6 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
   const [zoom, setZoom] = useState(14);
   const [detailStatus, setDetailStatus] = useState<'loading' | 'ready' | 'partial' | 'unavailable'>('loading');
   const [detailInView, setDetailInView] = useState(true);
-  const [satelliteMode, setSatelliteMode] = useState<'recent' | 'mosaic'>('mosaic');
-  const [arcgisKey, setArcgisKey] = useState(arcgisImageryKey);
-  const [keyInput, setKeyInput] = useState('');
-  const [keyStatus, setKeyStatus] = useState<'idle' | 'checking' | 'error'>('idle');
-  const [recentInfo, setRecentInfo] = useState<{ status: 'loading' | 'ready' | 'unavailable'; date?: string }>({ status: 'loading' });
 
   useEffect(() => { callbackRef.current = onSelect; }, [onSelect]);
 
@@ -99,76 +90,8 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       .on('load', () => {
         setDetailStatus(detailLoads ? (detailErrors ? 'partial' : 'ready') : 'unavailable');
       });
-    let recentUrl: string | null = null;
-    let request: AbortController | null = null;
-    let refreshTimer: number | undefined;
-    let lastRegion: string | null = null;
-    imagery.getTileUrl = (coords: L.Coords) => recentUrl
-      ? L.Util.template(recentUrl, { x: coords.x, y: coords.y, z: coords.z })
-      : (arcgisKeyRef.current ? null : localSatelliteUrl(coords))
-        ?? L.Util.template(satelliteTileUrl(arcgisKeyRef.current), { x: coords.x, y: coords.y, z: coords.z });
-    const changeImagerySource = (url: string | null) => {
-      const wasVisible = map.hasLayer(imagery);
-      if (map.hasLayer(cityDetail)) map.removeLayer(cityDetail);
-      if (wasVisible) map.removeLayer(imagery);
-      recentUrl = url;
-      imagery.options.maxNativeZoom = url ? 14 : arcgisKeyRef.current ? 19 : 14;
-      imagery.options.attribution = url ? recentAttribution : satelliteAttribution(arcgisKeyRef.current);
-      if (wasVisible) imagery.addTo(map);
-      if (wasVisible && !url && !arcgisKeyRef.current) cityDetail.addTo(map);
-    };
-    changeArcgisKeyRef.current = (key) => {
-      arcgisKeyRef.current = key;
-      if (!recentUrl) changeImagerySource(null);
-    };
-    const refreshSatellite = (mode: 'recent' | 'mosaic', force = false) => {
-      if (mode === 'mosaic') {
-        request?.abort();
-        request = null;
-        lastRegion = null;
-        if (refreshTimer) window.clearTimeout(refreshTimer);
-        if (recentUrl) changeImagerySource(null);
-        return;
-      }
-      const center = map.getCenter();
-      const region = satelliteRegion(center)?.id ?? 'outside';
-      if (!force && lastRegion === region) return;
-      request?.abort();
-      if (refreshTimer) window.clearTimeout(refreshTimer);
-      lastRegion = region;
-      if (recentUrl) changeImagerySource(null);
-      if (region === 'outside') {
-        setRecentInfo({ status: 'unavailable' });
-        return;
-      }
-      const controller = new AbortController();
-      request = controller;
-      setRecentInfo({ status: 'loading' });
-      const timeout = window.setTimeout(() => controller.abort(), 20000);
-      void findRecentSatellite(center, controller.signal).then(({ date, url }) => {
-        if (request !== controller || satelliteModeRef.current !== 'recent') return;
-        changeImagerySource(url);
-        setRecentInfo({ status: 'ready', date });
-      }).catch(() => {
-        if (request !== controller || satelliteModeRef.current !== 'recent') return;
-        lastRegion = null;
-        if (recentUrl) changeImagerySource(null);
-        setRecentInfo({ status: 'unavailable' });
-      }).finally(() => window.clearTimeout(timeout));
-    };
-    refreshSatelliteRef.current = (mode) => refreshSatellite(mode, true);
-    map.on('moveend', () => {
-      if (satelliteModeRef.current !== 'recent' || baseLayerRef.current !== 'satellite') return;
-      if (refreshTimer) window.clearTimeout(refreshTimer);
-      refreshTimer = window.setTimeout(() => refreshSatellite('recent'), 800);
-    });
-    const refreshWhenVisible = () => {
-      if (!document.hidden && satelliteModeRef.current === 'recent' && baseLayerRef.current === 'satellite') {
-        refreshSatellite('recent', true);
-      }
-    };
-    const refreshInterval = window.setInterval(refreshWhenVisible, 30 * 60 * 1000);
-    document.addEventListener('visibilitychange', refreshWhenVisible);
+    imagery.getTileUrl = (coords: L.Coords) => (arcgisKeyRef.current ? null : localSatelliteUrl(coords))
+      ?? L.Util.template(satelliteTileUrl(arcgisKeyRef.current), { x: coords.x, y: coords.y, z: coords.z });
     let activeLayer: L.GridLayer = imagery;
     let errors = 0;
     let hasLoadedTile = false;
@@ -182,7 +105,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       if (statusTimer) window.clearTimeout(statusTimer);
       statusTimer = window.setTimeout(() => {
         setMapStatus(hasVisibleData() ? 'partial' : 'fallback');
-      }, recentUrl ? 30000 : 8000);
+      }, 8000);
     };
     const onTileLoad = (event: L.TileEvent) => {
       if (event.target !== activeLayer) return;
@@ -191,7 +114,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
     };
     const onTileError = (event: L.TileErrorEvent) => {
       if (event.target !== activeLayer) return;
-      if (event.tile instanceof HTMLImageElement && !event.tile.dataset.fallback && !(activeLayer === imagery && (arcgisKeyRef.current || recentUrl))) {
+      if (event.tile instanceof HTMLImageElement && !event.tile.dataset.fallback && !(activeLayer === imagery && arcgisKeyRef.current)) {
         const tile = event.tile;
         tile.dataset.fallback = 'true';
         const fallback = activeLayer === imagery
@@ -236,7 +159,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       reducedDetail = false;
       setMapStatus('loading');
       next.addTo(map);
-      if (next === imagery && !recentUrl && !arcgisKeyRef.current) cityDetail.addTo(map);
+      if (next === imagery && !arcgisKeyRef.current) cityDetail.addTo(map);
       waitForVisibleLayer();
     };
     switchLayerRef.current = (layer) => switchLayer(layer === 'streets' ? tiles : imagery);
@@ -255,13 +178,6 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       window.clearTimeout(invalidateTimer);
       window.clearTimeout(preloadTimer);
       resizeObserver?.disconnect();
-      request?.abort();
-      request = null;
-      window.clearInterval(refreshInterval);
-      document.removeEventListener('visibilitychange', refreshWhenVisible);
-      if (refreshTimer) window.clearTimeout(refreshTimer);
-      refreshSatelliteRef.current = null;
-      changeArcgisKeyRef.current = null;
       if (statusTimer) window.clearTimeout(statusTimer);
       tiles.off('tileload', onTileLoad).off('tileerror', onTileError).off('loading', onLoading).off('load', onLayerLoaded);
       imagery.off('tileload', onTileLoad).off('tileerror', onTileError).off('loading', onLoading).off('load', onLayerLoaded);
@@ -275,20 +191,9 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
   }, []);
 
   useEffect(() => {
-    satelliteModeRef.current = satelliteMode;
-    refreshSatelliteRef.current?.(satelliteMode);
-  }, [satelliteMode]);
-
-  useEffect(() => {
     const map = mapRef.current;
-    const previous = baseLayerRef.current;
     baseLayerRef.current = baseLayer;
-    if (map) {
-      switchLayerRef.current?.(baseLayer);
-      if (previous !== baseLayer && baseLayer === 'satellite' && satelliteModeRef.current === 'recent') {
-        refreshSatelliteRef.current?.('recent');
-      }
-    }
+    if (map) switchLayerRef.current?.(baseLayer);
   }, [baseLayer]);
 
   useEffect(() => {
@@ -389,30 +294,6 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
     }
   }, [selectedId, places, route]);
 
-  const applyArcgisKey = async () => {
-    const key = keyInput.trim();
-    if (!key) return;
-    setKeyStatus('checking');
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 12000);
-    try {
-      const url = L.Util.template(satelliteTileUrl(key), { z: 14, x: 10023, y: 6325 });
-      const response = await fetch(url, { signal: controller.signal });
-      if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) throw new Error('Görüntü alınamadı.');
-      const bitmap = await createImageBitmap(await response.blob());
-      bitmap.close();
-      changeArcgisKeyRef.current?.(key);
-      setArcgisKey(key);
-      setKeyInput('');
-      setKeyStatus('idle');
-      setSatelliteMode('mosaic');
-    } catch {
-      setKeyStatus('error');
-    } finally {
-      window.clearTimeout(timeout);
-    }
-  };
-
   return (
     <div className="map-workbench">
       <div className="map-layer-switch" role="group" aria-label="Harita görünümü">
@@ -425,39 +306,14 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
           else setBaseLayer('satellite');
         }}>Uydu görüntüsü</button>
       </div>
-      {baseLayer === 'satellite' && <div className="satellite-mode-switch" role="group" aria-label="Uydu görüntüsü kaynağı">
-        <button type="button" aria-pressed={satelliteMode === 'recent'} onClick={() => {
-          if (satelliteMode === 'recent') refreshSatelliteRef.current?.('recent');
-          else setSatelliteMode('recent');
-        }}>Son çekim</button>
-        <button type="button" aria-pressed={satelliteMode === 'mosaic'} onClick={() => setSatelliteMode('mosaic')}>{arcgisKey ? 'Esri uydu' : 'Bölgesel uydu'}</button>
-      </div>}
-      {baseLayer === 'satellite' && <details className="satellite-provider-settings">
-        <summary>Eski Esri uydu görünümü</summary>
-        {arcgisKey ? <p>Esri World Imagery etkin. <button type="button" onClick={() => {
-          changeArcgisKeyRef.current?.(''); setArcgisKey(''); setKeyStatus('idle'); setSatelliteMode('mosaic');
-        }}>Sentinel görünümüne dön</button></p> : <>
-          <p>Önceki yüksek ayrıntılı görünüm için ArcGIS erişim anahtarı gerekir. Anahtar bu oturumda kullanılır ve kaydedilmez. <a href="https://developers.arcgis.com/documentation/security-and-authentication/api-key-authentication/" target="_blank" rel="noreferrer">ArcGIS rehberi</a></p>
-          <form onSubmit={(event) => { event.preventDefault(); void applyArcgisKey(); }}>
-            <label>ArcGIS anahtarı <input type="password" value={keyInput} onChange={(event) => { setKeyInput(event.target.value); setKeyStatus('idle'); }} autoComplete="off" required /></label>
-            <button type="submit" disabled={keyStatus === 'checking'}>{keyStatus === 'checking' ? 'Kontrol ediliyor…' : 'Esri görünümünü aç'}</button>
-          </form>
-          {keyStatus === 'error' && <p role="alert">Esri görüntüsüne erişilemedi. Anahtarın basemap erişimini ve bağlantıyı kontrol edin.</p>}
-        </>}
-      </details>}
     <div className="map-frame" aria-label="Diyarbakır etkileşimli kültür atlası">
       <div ref={hostRef} data-zoom={zoom} className={`map-canvas ${baseLayer === 'satellite' ? 'satellite-active' : ''}`} role="region" aria-label="Diyarbakır haritası. Haritaya alternatif olarak yer listesi de kullanılabilir." />
-      {baseLayer === 'satellite' && <div className="satellite-indicator" aria-hidden="true">Uydu · {satelliteMode === 'recent' && recentInfo.status === 'ready' ? 'NASA HLS' : arcgisKey ? 'ArcGIS Imagery' : satelliteMode === 'mosaic' && detailInView && zoom >= 14 && (detailStatus === 'ready' || detailStatus === 'partial') ? 'Maxar + Sentinel' : 'Sentinel-2 · 2025'}</div>}
+      {baseLayer === 'satellite' && <div className="satellite-indicator" aria-hidden="true">Uydu · {arcgisKeyRef.current ? 'ArcGIS Imagery' : detailInView && zoom >= 14 && (detailStatus === 'ready' || detailStatus === 'partial') ? 'Maxar + Sentinel' : 'Sentinel-2 · 2025'}</div>}
       {mapStatus === 'fallback' && <div className="map-offline-note" role="status">Harita yüklenemedi. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
       {mapStatus === 'partial' && <div className="map-offline-note" role="status">Bazı harita parçaları yüklenemedi. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
       {mapStatus === 'reduced' && <div className="map-offline-note" role="status">Bazı uydu parçaları yerel, düşük ayrıntılı görüntüden gösteriliyor. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
     </div>
-      {baseLayer === 'satellite' && <div className="map-satellite-credit" role="status">{satelliteMode === 'recent'
-        ? recentInfo.status === 'ready'
-          ? <>NASA HLS / Sentinel-2 · Seçilen çekim günü {new Date(`${recentInfo.date}T12:00:00Z`).toLocaleDateString('tr-TR', { timeZone: 'UTC' })}. Bulut ve veri boşlukları olabilir. Canlı video değildir. <a href="https://hls.gsfc.nasa.gov/" target="_blank" rel="noreferrer">Kaynak</a></>
-          : recentInfo.status === 'loading' ? 'Son çekim aranıyor. Bu sırada ayrıntılı mozaik gösteriliyor.'
-            : <>Son çekim alınamadı. Ayrıntılı mozaik gösteriliyor. <button type="button" onClick={() => refreshSatelliteRef.current?.('recent')}>Yeniden dene</button></>
-        : arcgisKey
+      {baseLayer === 'satellite' && <div className="map-satellite-credit" role="status">{arcgisKeyRef.current
         ? 'ArcGIS görüntüsü gösteriliyor. Çekim tarihi ve ayrıntı düzeyi bölgeye göre değişebilir.'
         : detailInView && zoom >= 14 && (detailStatus === 'ready' || detailStatus === 'partial')
           ? <>Diyarbakır merkezinde Maxar / Vantor · 18.06.2022, deprem öncesi görüntü · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a> · <a href="https://api.imagery.hotosm.org/stac/collections/maxar-opendata" target="_blank" rel="noreferrer">OpenAerialMap kayıtları</a>. Kapsam dışında Sentinel-2 gösterilir.</>

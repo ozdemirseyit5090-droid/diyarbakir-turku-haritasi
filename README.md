@@ -20,10 +20,10 @@ npm run preview
 
 ## Güncel içerik
 
-- Atlas: 10 kaynaklı durak, 11 ilişkili türkü ve 3 kültür rotası.
+- Atlas: 10 kaynaklı durak, 12 ilişkili türkü ve 3 kültür rotası.
 - Bağlar ilçesi ve Hamravat atlas durağı olarak yer almaz. “Makaram Sarı Bağlar” repertuvar başlıklı türküdür; kaynaklı hikâye bağı Gazi Köşkü’ne kuruludur.
 - Türkü anlatısı, tarihî mekân anlatısı ve halk rivayeti ayrı gösterilir. Kanıtlanmamış rivayetler tarihî olay gibi sunulmaz.
-- Her türküde yayın kaynağına bağlantı ve cihazdan izinli ses dosyası seçerek dinleme seçeneği bulunur. Seçilen dosya sunucuya gönderilmez ve seçenek kapatıldığında bırakılır. Dış yayınların site içinde oynatılması bu sürümde sunulmaz.
+- Her türkü kartında yayın ya da repertuvar kaynak sayfası bağlantısı ve cihazından izinli ses dosyası seçerek dinleme alanı bulunur. Seçilen dosya sayfa açıkken bellekte kalır, sunucuya gönderilmez ve sayfa yenilenince silinir. “Yeni Kapı Hançepek” için Türkü Arşivi’nde yayımlanmış kayıt bulunmadığı bildiriliyor.
 - Fotoğraflarda kaynak ve lisans künyesi bulunur. Kırklar Dağı için UNESCO görsel kaydına bağlantı verilir. Yeniden kullanım izni doğrulanmış bir fotoğraf bulunana kadar başka bir yerin fotoğrafı gösterilmez.
 
 ## Yerel fotoğraf seçimi

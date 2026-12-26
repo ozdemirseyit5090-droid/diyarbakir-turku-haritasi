@@ -272,7 +272,7 @@ function SongDetail({ song, onPlay, isPlaying, onPlace }: { song: Song; onPlay: 
             <button className={`button ${isPlaying ? 'button-playing' : 'button-primary'} button-full play-song-button`} onClick={() => onPlay(song)}>
               {isPlaying ? <><Pause size={16} fill="currentColor" /> Dinleme seçeneklerini kapat</> : <><Play size={16} fill="currentColor" /> Dinleme seçenekleri</>}
             </button>
-            {isPlaying && <SongAudioPlayer key={song.id} title={song.title} sourceUrl={song.audioUrl} />}
+            {isPlaying && <SongAudioPlayer songId={song.id} title={song.title} sourceUrl={song.audioUrl} hasOnlineRecording={Boolean(song.audioId)} />}
         </>
 
         <div className="evidence-block">
@@ -718,9 +718,9 @@ export default function App() {
             <div className="hero-proof"><span className="proof-stamp"><ShieldCheck size={14} /> EĞİTİM · KÜLTÜREL MİRAS · MÜZİK TURİZMİ</span></div>
           </div>
           <div className="hero-visual">
-            <img src={publicAsset('/assets/on-gozlu-kopru.jpg')} alt="On Gözlü Köprü üzerinde yürüyen ziyaretçiler ve Dicle Nehri; Vincent Vega, CC BY-SA 4.0" />
+            <img src={publicAsset('/assets/on-gozlu-user-crop-v2.jpg')} alt="On Gözlü Köprü’nün kemerlerini ve Dicle kıyısını gösteren, kullanıcı tarafından sağlanan fotoğraf" />
             <div className="hero-image-shade" />
-            <div className="hero-photo-caption"><strong>On Gözlü Köprü</strong><small>Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:OnGozluKopruAksam.jpg" target="_blank" rel="noopener noreferrer">Vincent Vega · Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></small></div>
+            <div className="hero-photo-caption"><strong>On Gözlü Köprü</strong><small>Fotoğraf: kullanıcı tarafından sağlandı · çekim veya yazılı kullanım izni beyan edildi</small></div>
           </div>
           <div className="hero-side-note">TARİHÎ MERKEZDEN DİCLE VADİSİNE <ArrowDown size={13} /></div>
         </section>

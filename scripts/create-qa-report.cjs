@@ -16,12 +16,13 @@ async function main() {
     '## Doğrulama sınırları',
     '',
     '- Durakların koordinat kaynakları aşağıdaki tabloda listelenir. İki bağlantı bulunması saha ölçümü anlamına gelmez; geniş alan ve ilçe pinleri yaklaşık/temsilî olarak açıklanır.',
-    `- ${songs.length} türkü kartında yayın bağlantısı ve cihazdan izinli ses dosyası seçme seçeneği bulunur. Dış yayınların site içinde oynatılması sunulmaz. Yerel dosyanın ses biçimi tarayıcı tarafından desteklenmelidir.`,
-    '- On Gözlü Köprü’nün ana fotoğrafı Vincent Vega’nın Wikimedia Commons’ta CC BY-SA 4.0 ile yayımladığı 25 Haziran 2021 tarihli görseldir. Galeride ayrıca kullanıcı tarafından sağlanan, kullanım izni beyan edilmiş ikinci görsel vardır; bu beyan bağımsız şekilde incelenmiş bir belge değildir.',
-    '- Kırklar Dağı için UNESCO adaylık dosyasındaki “Hevsel Gardens and Kırklar Hill” fotoğrafı tek görsel kaydıdır. Dosya isteği bu denetimde HTTP 403 verdi. Fotoğraf yüklenemezse galeri Hevsel veya başka bir konuma ait yedek fotoğraf göstermez; kullanıcıya kaynak görselin yüklenemediğini bildirir. Diyarbakır MEB PDF’sinde Veysi Arçaçık’a atfedilen başka bir Kırklar Dağı fotoğrafı yer alır, ancak yeniden kullanım lisansı belirtilmediğinden kopyalanmamıştır.',
-    '- Bağlar ilçesi ve Hamravat atlas duraklarından, rota seçeneklerinden, kaynak sayfasından ve kullanılmayan görsel dosyalarından kaldırıldı. “Makaram Sarı Bağlar” adıyla bir repertuvar türküsü kalır; bu ad Bağlar ilçesi durağı değildir ve kaynaklı anlatı bağı Gazi Köşkü ile ilgilidir. Eşleşen gömülebilir kaydı doğrulanamayan eserler katalogdan çıkarıldı; Dört Ayaklı Minare de doğrulanmış oynatılabilir türkü bağı bulunmadığından durak listesinde yer almıyor.',
+    `- ${songs.length} türkü kartı yayın kaynağı bağlantısı ve kullanıcının cihazından izinli ses kaydı seçme alanı içerir. Seçilen kayıt sekme açıkken bellekte kalır; dosya sunucuya gönderilmez ve sayfa yenilenince seçim temizlenir.`,
+    '- On Gözlü Köprü galerisinde ve Suriçi için seçilen Dört Ayaklı Minare fotoğrafında kullanıcı kullanım izni beyanı bulunur. Beyan belgesi ayrıca incelenmedi.',
+    '- 25 Aralık ZIP’inde iki broşür fotoğrafı vardı. Okunabilen QR kodları bir GoTürkiye Diyarbakır sayfasına, bir Instagram hesabına ve artık bulunamayan bir kısa bağlantıya gidiyor. GoTürkiye sayfası “All Rights Reserved” bildiriyor; Instagram gönderileri için yeniden kullanım lisansı doğrulanmadı. Bu kaynaklardan fotoğraf kopyalanmadı.',
+    '- Kırklar Dağı için yeniden kullanım lisansı doğrulanmış fotoğraf bulunmadığından dokuz durakta fotoğraf, Kırklar’da kaynak bağlantısı vardır. UNESCO’daki ilgili görsel kaydı kullanım izni ve atıf şartı ile türev eser yasağı bildirir. Görsel sitede yeniden yayımlanmaz.',
+    '- Bağlar ve Hamravat atlas duraklarından kaldırıldı. “Makaram Sarı Bağlar” repertuvar başlığıdır; bu eserin kaynaklı durak bağı Gazi Köşkü’dür.',
     '- Uydu katmanı EOxCloudless Sentinel-2 Cloudless 2025 yıllık bulutsuz mozaiğidir; sağlayıcı 2025 sürümünü 15 Haziran 2026’da yayımladığını bildirir. EOxCloudless kullanım şartlarına göre 2018–2025 WM(T)S verisi CC BY-NC-SA 4.0 ile ticari olmayan kullanım ve bağlantılı atıf gerektirir. Uydu katmanı HTTP istek testiyle 200 ve image/jpeg döndürdü; bu, her istemcide bütün görünür kutucukların yüklenmesini garanti etmez.',
-    '- GitHub deposu, özel domain veya HTTPS yayın adresi bağlı değil. Bu nedenle canlı QR kodlar ve herkese açık doğrudan bağlantılar henüz üretilemez.',
+    '- Chrome masaüstünde OSM ve uydu katmanı art arda değiştirildi; harita görünür kaldı. Uydu haritası üç yakınlaştırma adımında da yüklendi. Boş kare gösteren “Son çekim / NASA HLS” seçeneği arayüzden kaldırıldı. Bu deneme şehir merkezi ve masaüstü görünümüyle sınırlıdır; GPS, her durak ve dış rota servisi baştan sona sınanmadı.',
     '',
     '## Durak bazında kayıt',
     '',
@@ -35,9 +36,11 @@ async function main() {
       const kind = photo.mediaType === 'illustration' ? 'Çizim' : 'Fotoğraf';
       const source = photo.sourceUrl ?? photo.sourceLabel ?? 'kaynak belirtilmedi';
       return `${kind}: ${photo.author}; ${photo.license}; ${source}`;
-    }).join('<br>');
+    }).join('<br>') || (place.visualReference?.url
+      ? `Fotoğraf eklenmedi; görsel kaydı ve kullanım koşulları: [${place.visualReference.label}](${place.visualReference.url})`
+      : 'Doğrulanmış ve yeniden kullanım koşulu uygun fotoğraf bulunmadı');
     const relatedSongs = songs.filter((song) => song.placeLinks.some((link) => link.placeId === place.id));
-    const related = relatedSongs.map((song) => `${song.title} (yayın bağlantısı ve yerel ses seçimi)`).join('<br>');
+    const related = relatedSongs.map((song) => `${song.title} (yayın kaynağı ve yerel ses seçimi)`).join('<br>');
     const sourceText = (source, context) => `${context}: ${source.url ? `[${source.label}](${source.url})` : source.label}`;
     const storySources = [
       ...(place.story.sources ?? []).map((source) => sourceText(source, 'Mekân tarihçesi')),
@@ -54,15 +57,43 @@ async function main() {
 
   lines.push(
     '',
+    '## Türkü kayıtları ve yayın künyeleri',
+    '',
+    '| Türkü | Kaynak kişi / icra | Yayın künyesi kontrolü | Kaynak |',
+    '|---|---|---|---|',
+  );
+  for (const song of songs) {
+    let publication = song.audioId ? 'Künye kontrol ediliyor' : 'Katalog kaynağında yayımlanmış ses kaydı bildirilmemiş';
+    if (song.audioId) {
+      try {
+        const oembed = `https://www.youtube.com/oembed?url=${encodeURIComponent(song.audioUrl)}&format=json`;
+        const response = await fetch(oembed, { signal: AbortSignal.timeout(15000) });
+        if (response.ok) {
+          const metadata = await response.json();
+          publication = `Metadata HTTP ${response.status} · ${metadata.title ?? 'başlık yok'} · ${metadata.author_name ?? 'yayıncı yok'}`;
+        } else {
+          publication = `Metadata HTTP ${response.status} · oynatma doğrulanmadı`;
+        }
+      } catch {
+        publication = 'Metadata isteği zaman aşımına uğradı · oynatma doğrulanmadı';
+      }
+    }
+    const sources = [...new Map([...(song.sources ?? []), ...(song.storySources ?? [])].map((source) => [`${source.label}|${source.url ?? ''}`, source])).values()];
+    const sourceList = sources.map((source) => source.url ? `[${source.label}](${source.url})` : source.label).join('<br>');
+    const cell = (value) => String(value ?? '').replaceAll('|', '\\|').replaceAll('\n', ' ');
+    lines.push(`| ${cell(song.title)} | ${cell(song.performer)} | ${cell(publication)} | ${cell(sourceList)} |`);
+  }
+
+  lines.push(
+    '',
     '## Kontroller',
     '',
     '- `npm run audit:data`: içerik kimlikleri, gerekli kaynak künyeleri, görsel dosyaları, türkü-durak bağları ve rota durakları kontrol edilir.',
     '- `npm run build`: TypeScript ve üretim derlemesi başarıyla tamamlandı.',
-    '- GitHub Pages depo alt dizini için üretim derlemesi ve kaynak sayfaları kontrol edildi.',
-    '- Dört yerel `/kaynak/.../` sayfası HTTP 200 döndürdü.',
-    '- Yerel Chrome oturumunda sokak ve uydu düğmeleri kullanıldı. Her iki katmanda dokuz harita kutucuğu yüklendi. Türkü seçeneklerinde yayın bağlantısı ve yerel dosya alanı görüldü. İzinli ses dosyası sağlanmadığı için sesin kendisi denenmedi.',
-    '- Yerel ses dosyası ile gerçek oynatma bu rapor hazırlanırken denenmedi. Kullanıcının izinli bir dosya seçmesi gerekir.',
-    '- OSM yaya ağı üzerinde Kapılardan Suriçi’ne ve Kırklar–On Gözlü–Dicle yürüyüş rotaları hesaplandı. Otomobil rotası Mardin Kapı–On Gözlü Köprü arasındaki OSM yol ağı üzerinden OSRM ile denetlendi; bu, saha erişilebilirliği veya trafik garantisi değildir.',
+    '- GitHub Pages dağıtımı, canlı alan adı ve herkese açık QR hedefleri bu turda yeniden doğrulanmadı.',
+    '- YouTube metadata kaydı yukarıdaki tabloda her video kimliği için aynı yayın bağlantısından alınır. Metadata yanıtı oynatma testi değildir.',
+    '- Gerçek türkü dosyaları seçilmedi veya oynatılmadı. Bu projede yetkili yerel ses dosyası bulunmadığından, 11 sesli kayıt için cihazdan dosya seçilerek yapılacak oynatma kontrolü bekliyor.',
+    '- Veri kontrolü iki yerel yaya rotası ve üç rota kaydı buldu. Bu turda rota servislerinin ve sürüş/yürüyüş çizgilerinin canlı tarayıcı denemesi yapılmadı.',
     '',
     'Bu rapor, kontrol edilmeyen bir maddeyi tamamlandı olarak işaretlemez.'
   );

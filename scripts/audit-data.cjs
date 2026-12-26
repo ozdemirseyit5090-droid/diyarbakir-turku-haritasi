@@ -46,8 +46,7 @@ async function main() {
     if (!song.story?.trim()) issues.push(`${song.title}: türkü anlatısı eksik.`);
     if (!song.sources?.length) issues.push(`${song.title}: repertuvar/kayıt kaynağı eksik.`);
     if (!song.placeLinks?.length) issues.push(`${song.title}: ilişkili durak yok.`);
-    if (!song.audioId) issues.push(`${song.title}: site içi oynatıcı için doğrulanmış YouTube video kimliği yok.`);
-    if (song.audioId && !song.audioUrl) issues.push(`${song.title}: gömülü kayıt kaynağı eksik.`);
+    if (!song.audioUrl) issues.push(`${song.title}: resmî yayın veya repertuvar bağlantısı eksik.`);
     if (song.audioId && !/^[\w-]{11}$/.test(song.audioId)) issues.push(`${song.title}: YouTube video kimliği biçimi geçersiz.`);
     if (song.audioId && !song.audioUrl.includes(`v=${song.audioId}`)) issues.push(`${song.title}: oynatma bağlantısı video kimliğiyle eşleşmiyor.`);
     if (!/^https:\/\//i.test(song.audioUrl)) issues.push(`${song.title}: dinleme/künye bağlantısı HTTPS değil.`);
@@ -90,11 +89,10 @@ async function main() {
     return;
   }
 
-  const embedded = songs.filter((song) => song.audioId).length;
   const photoPlaces = places.filter((place) => [place.photo, ...(place.photos ?? [])].some((photo) => photo && photo.mediaType !== 'illustration')).length;
   const illustratedPlaces = places.filter((place) => [place.photo, ...(place.photos ?? [])].some((photo) => photo?.mediaType === 'illustration')).length;
   const checkedWalking = routes.filter((route) => route.recommendedMode === 'walking').length;
-  process.stdout.write(`İçerik kontrolü temiz: ${songs.length} türkü, ${places.length} durak (${photoPlaces} fotoğraflı, ${illustratedPlaces} çizimli), ${routes.length} rota; ${checkedWalking} yerel yaya rotası hesaplandı; ${embedded} YouTube kaynak kimliği.\n`);
+  process.stdout.write(`İçerik kontrolü temiz: ${songs.length} türkü, ${places.length} durak (${photoPlaces} fotoğraflı, ${illustratedPlaces} çizimli), ${routes.length} rota; ${checkedWalking} yerel yaya rotası hesaplandı. Ses dosyası ve yayın kaynakları ayrıca denetlenir.\n`);
 }
 
 main().catch((error) => {

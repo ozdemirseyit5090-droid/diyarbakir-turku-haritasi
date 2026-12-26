@@ -632,7 +632,14 @@ const allPlaces: Place[] = [
       body: 'Tarım ve Orman Bakanlığının Diyarbakır Tarım Dergisi, Mardin Kapı ile Urfa Kapı arasındaki sur çevresinde anlatılan Haramsu geleneğini kaydeder: özellikle çarşamba günleri kadın ve genç kızların su kanalından atlayıp dilek dilediği aktarılır. Dergide bu gelenekle ilişkili yerel bir ezgi de kaydedilmiştir. Anlatı, Suriçi’nin sur kenarındaki sözlü ve gündelik kültürünü yansıtır.',
       sources: [sources.hevselFolklore],
     },
-    photo: photo('/assets/surici-dort-ayakli-minare.jpg', 'Suriçi’nde Dört Ayaklı Minare, Şeyh Matar Camii ve çevresindeki sokak', 'H.H.ALMAS', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:D%C3%B6rt_Ayakl%C4%B1_Minare.jpg', '2022 tarihli fotoğraf web için yeniden boyutlandırıldı.'),
+    photo: {
+      src: '/assets/dort-ayakli-kullanici.jpg',
+      alt: 'Suriçi’ndeki Dört Ayaklı Minare ve Şeyh Matar Camii, kullanıcı tarafından sağlanan fotoğraf',
+      author: 'Kullanıcı tarafından sağlandı',
+      license: 'Kullanıcı çekim veya yazılı kullanım izni beyanı',
+      sourceLabel: 'Kullanıcı tarafından sağlandı',
+      note: 'Kullanıcı çekim veya yazılı kullanım izni olduğunu beyan etti.',
+    },
     photos: [
       photo('/assets/surici-sokak-01.jpg', 'Diyarbakır Suriçi’nde gündelik hayatın sürdüğü taş döşeli dar sokak', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_0037_in_2007.jpg', 'Suriçi içinde bir sokak sahnesi; repertuvarda adı geçen kesin sokak olarak tanımlanmıyor.'),
       photo('/assets/surici-gece-1535.jpg', 'Suriçi’nde akşam ışığında taş döşeli sokak, 2025', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_in_2025_1535.jpg', 'Fotoğraf web için yeniden boyutlandırıldı.'),
@@ -725,14 +732,14 @@ const allPlaces: Place[] = [
       body: 'Suzan Suzi rivayetinin yaygın kolunda, çocuk sahibi olamayan varlıklı bir Süryani aile Kırklar Ziyareti’nde adak adar; doğan kız çocuklarına Suzi adı verilir ve aile her yıl onu ziyarete götürür. Suzi büyüdüğünde komşularının oğlu Adil’le birbirine âşık olur. Bir ziyaret sırasında birlikte kaçtıkları, ardından Dicle’de trajik biçimde ayrıldıkları anlatılır. Bazı söyleyişlerde Suzi’nin boğulduğu yer On Gözlü Köprü çevresidir; başka varyantlarda olay Dicle kıyısında geçer. İstanbul Üniversitesi tezinde aktarılan 1947 anlatısında ise Gazi Köşkü’nden Kırklar Dağı’na giden yedi kişilik grup, dönüşte yükselen Dicle sularında On Gözlü Köprü’den nehre düşer.',
       sources: [sources.kirklarThesis, sources.guvenThesis],
     },
-    photo: photo(
-      '/assets/on-gozlu-hevsel-panorama.jpg',
-      'On Gözlü Köprü, Dicle ve Hevsel çevresinin geniş peyzaj görünümü',
-      'Dûrzan cîrano',
-      'CC BY-SA 3.0',
-      'https://commons.wikimedia.org/wiki/File:Dehder%C3%AE.jpg',
-      '2011 tarihli fotoğraf web için yeniden boyutlandırıldı.',
-    ),
+    photo: {
+      src: '/assets/on-gozlu-user-crop-v2.jpg',
+      alt: 'On Gözlü Köprü’nün kemerlerini ve Dicle kıyısındaki peyzajı gösteren kullanıcı fotoğrafı',
+      author: 'Kullanıcı tarafından sağlandı',
+      license: 'Kullanıcı çekim veya yazılı kullanım izni beyanı',
+      sourceLabel: 'Kullanıcı tarafından sağlandı',
+      note: 'Kullanıcı çekim veya yazılı kullanım izni olduğunu beyan etti.',
+    },
     photos: [photo(
       '/assets/on-gozlu-kemer-yansima.jpg',
       'On Gözlü Köprü’nün taş kemerleri ve Dicle suyundaki yansımaları',
@@ -740,14 +747,14 @@ const allPlaces: Place[] = [
       'CC BY-SA 4.0',
       'https://commons.wikimedia.org/wiki/File:On_G%C3%B6zl%C3%BC_K%C3%B6pr%C3%BC.jpg',
       'Fotoğraf web için yeniden boyutlandırıldı.',
-    ), {
-      src: '/assets/on-gozlu-user-crop-v2.jpg',
-      alt: 'On Gözlü Köprü’nün Dicle üzerindeki kemerlerini gösteren, kullanıcı tarafından sağlanan fotoğraf',
-      author: 'Fotoğrafçı belirtilmedi',
-      license: 'Kullanıcı çekim veya yazılı izin beyanı',
-      sourceLabel: 'Kullanıcı tarafından sağlandı',
-      note: 'Kullanıcı çekim veya yazılı kullanım izni olduğunu beyan etti; izin belgesi bağımsız olarak incelenmedi.',
-    }],
+    ), photo(
+      '/assets/on-gozlu-hevsel-panorama.jpg',
+      'On Gözlü Köprü ve Hevsel peyzajının nehir vadisi içindeki geniş görünümü',
+      'Dûrzan cîrano',
+      'CC BY-SA 3.0',
+      'https://commons.wikimedia.org/wiki/File:Dehder%C3%AE.jpg',
+      'Fotoğraf köprü ve çevresindeki vadinin geniş açısını gösterir.',
+    )],
   },
   {
     id: 'dicle',
@@ -825,7 +832,7 @@ const allPlaces: Place[] = [
       sources: [sources.kirklarLegendAnalysis, sources.kirklarFolkloreStudy, sources.kirklarThesis, sources.guvenThesis],
     },
     visualReference: {
-      label: 'UNESCO · Kırklar Dağı ve Hevsel görsel kaydı',
+      label: 'UNESCO · Kırklar Dağı fotoğraf künyesi ve kullanım şartları',
       url: 'https://whc.unesco.org/en/documents/136336/',
     },
   },
@@ -1122,6 +1129,22 @@ const allSongs: Song[] = [
     sources: [sources.bulbulSong, sources.bulbulMusic, sources.repertoireIndex],
   },
   {
+    id: 'yeni-kapi-hancepek',
+    title: 'Yeni Kapı Hançepek',
+    repertory: 'TRT Müzik Dairesi repertuvarı · no. 2219 · Diyarbakır · nota: Mehmet Özbek',
+    performer: 'Celal Güzelses',
+    recording: 'Türkü Arşivi bu eser için ses kaydı bulunmadığını bildiriyor.',
+    audioUrl: sources.newGateHancepekArchive.url,
+    storyHeading: 'Üç yer adı ve bir sevda söyleyişi',
+    story: 'Bu repertuvar türküsünde Yeni Kapı, Hançepek ve Şeyh Matar adları birlikte anılır. Repertuvar yayını Hançepek’i Yeni Kapı çevresindeki mahalle adı olarak açıklar; Şeyh Matar’ı da Yeni Kapı’daki türbe ile ilişkilendirir. Sözlerdeki hediye ve giyim eşyası imgesi sevda anlatısının parçasıdır. Kaynaklar bu esere ait bağımsız bir yaşanmış aşk olayını doğrulamıyor; bu nedenle olay örgüsü halk rivayeti olarak sunulmuyor.',
+    storySources: [sources.newGateHancepekThesis, sources.newGateHancepekArchive],
+    placeLinks: [
+      { placeId: 'yeni-kapi', status: 'sözlerinde doğrudan geçiyor', confidence: 'yüksek', evidence: 'TRT repertuvar yayını ve tez, Yeni Kapı adını eserin başlığında ve açıklamasında kaydeder.' },
+      { placeId: 'surici-sokaklari', status: 'sözlerinde doğrudan geçiyor', confidence: 'yüksek', evidence: 'Repertuvar yayını Hançepek’i Yeni Kapı çevresindeki mahalle adı olarak açıklar.' },
+    ],
+    sources: [sources.newGateHancepekThesis, sources.newGateHancepekThesisRecord, sources.newGateHancepekArchive],
+  },
+  {
     id: 'carsida-bal-var',
     title: 'Çarşıda Bal Var',
     repertory: 'TRT repertuvarı · no. 514 · Diyarbakır · kaynak kişi: Selahattin Mazlumoğlu',
@@ -1403,7 +1426,7 @@ const curatedPlaceIds = new Set([
   'on-gozlu', 'karacadag', 'surici-sokaklari', 'dicle', 'gazi-kosku',
 ]);
 const curatedSongOrder = [
-  'mardin-kapi', 'uc-kardestik-geyik-avina', 'yeni-kapi', 'benusene-gideyim',
+  'mardin-kapi', 'uc-kardestik-geyik-avina', 'yeni-kapi', 'yeni-kapi-hancepek', 'benusene-gideyim',
   'suzan-suzi', 'ogul-bugun-duman-almis-hevseli', 'diyarbekir-sad-akar',
   'diyarbekir-kuceleri', 'yeni-kapinin-yokusu', 'haram-sudan-atladim', 'makaram-sari-baglar',
 ];
@@ -1413,7 +1436,6 @@ export const songs: Song[] = allSongs
   .filter((song) => curatedSongIds.has(song.id))
   .sort((a, b) => (curatedSongRank.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (curatedSongRank.get(b.id) ?? Number.MAX_SAFE_INTEGER))
   .map((song) => ({ ...song, placeLinks: song.placeLinks.filter((link) => curatedPlaceIds.has(link.placeId)) }))
-  .filter((song) => Boolean(song.audioId))
   .filter((song) => song.placeLinks.length > 0);
 
 // Only places with an actual song-to-place record can enter the atlas. Curated

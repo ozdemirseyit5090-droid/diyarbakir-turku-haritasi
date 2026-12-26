@@ -12,6 +12,7 @@ function normalize(value) {
     })
     .join('')
     .toLocaleLowerCase('tr-TR')
+    .replace(/[’'`´]/g, '')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 }
@@ -19,51 +20,60 @@ function normalize(value) {
 async function main() {
   const { songs } = await import(pathToFileURL(path.join(root, 'src/data.ts')).href);
   const failures = [];
-  const headers = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/136.0.0.0 Safari/537.36',
-  };
+  const results = [];
 
   for (const song of songs) {
     if (!song.audioId) {
-      failures.push(`${song.title}: site içi YouTube kimliği yok.`);
+      results.push({
+        title: song.title,
+        publishedTitle: 'Video kaydı listelenmemiş',
+        publisher: 'Repertuvar kaynağı',
+        titleMatch: false,
+        noRecording: true,
+      });
+      continue;
+    }
+    if (!song.audioUrl.includes(`v=${song.audioId}`)) {
+      failures.push(`${song.title}: yayın adresi ve kayıt kimliği eşleşmiyor.`);
       continue;
     }
 
     try {
-      const oembedUrl = `https://www.youtube.com/oembed?url=${encodeURIComponent(song.audioUrl)}&format=json`;
-      const oembedResponse = await fetch(oembedUrl);
-      if (!oembedResponse.ok) {
-        failures.push(`${song.title}: YouTube oEmbed HTTP ${oembedResponse.status}.`);
+      const metadataUrl = `https://www.youtube.com/oembed?url=${encodeURIComponent(song.audioUrl)}&format=json`;
+      const response = await fetch(metadataUrl, { signal: AbortSignal.timeout(15000) });
+      if (!response.ok) {
+        failures.push(`${song.title}: YouTube yayın künyesine erişilemiyor (HTTP ${response.status}).`);
         continue;
       }
-      const metadata = await oembedResponse.json();
+
+      const metadata = await response.json();
       const publishedTitle = normalize(metadata.title ?? '');
       const expectedTitles = [song.title, song.alternateTitle].filter(Boolean).map(normalize);
-      if (!expectedTitles.some((title) => publishedTitle.includes(title))) {
-        failures.push(`${song.title}: YouTube başlığı eşleşmiyor (“${metadata.title ?? 'başlık yok'}”).`);
-      }
-
-      const watchResponse = await fetch(`https://www.youtube.com/watch?v=${song.audioId}`, { headers });
-      const html = await watchResponse.text();
-      const statusIndex = html.indexOf('"playabilityStatus":{');
-      const statusBlock = statusIndex >= 0 ? html.slice(statusIndex, statusIndex + 800) : '';
-      const status = statusBlock.match(/"status":"([^"]+)"/);
-      const playableInEmbed = statusBlock.match(/"playableInEmbed":(true|false)/);
-      if (!watchResponse.ok || status?.[1] !== 'OK' || playableInEmbed?.[1] !== 'true') {
-        failures.push(`${song.title}: YouTube gömme durumu doğrulanmadı (HTTP ${watchResponse.status}; ${status?.[1] ?? 'durum yok'}; playableInEmbed=${playableInEmbed?.[1] ?? 'bilinmiyor'}).`);
-      } else {
-        process.stdout.write(`OK · ${song.title} — ${metadata.title} · gömmeye açık\n`);
-      }
+      const normalizedRecording = normalize(song.recording ?? '');
+      const matchedTitle = expectedTitles.find((expected) => publishedTitle.includes(expected))
+        ?? (normalizedRecording.includes(publishedTitle) ? publishedTitle : undefined);
+      results.push({
+        title: song.title,
+        publishedTitle: metadata.title ?? 'Başlık bilgisi yok',
+        publisher: metadata.author_name ?? 'Yayıncı bilgisi yok',
+        titleMatch: Boolean(matchedTitle),
+      });
+      if (!matchedTitle) failures.push(`${song.title}: yayın başlığı farklı (${metadata.title ?? 'başlık yok'}); varyantı elle karşılaştır.`);
     } catch (error) {
-      failures.push(`${song.title}: YouTube denetimi sırasında ağ hatası (${error.message}).`);
+      failures.push(`${song.title}: yayın künyesi kontrol edilemedi (${error.message}).`);
     }
   }
 
+  for (const result of results) {
+    process.stdout.write(`${result.noRecording ? 'Kayıt yok' : result.titleMatch ? 'Künye eşleşti' : 'Başlık farklı'} · ${result.title} — ${result.publishedTitle} · ${result.publisher}\n`);
+  }
+  const metadataChecked = results.filter((result) => !result.noRecording).length;
+  const noListedRecording = results.filter((result) => result.noRecording).length;
+  process.stdout.write(`\nVideo metadata künyesi kontrolü: ${metadataChecked}/${songs.length}; katalogda video kimliği bildirilmemiş eser: ${noListedRecording}. Bu kontrol video başlığı ve yayıncı bilgisini okur. Gömülü ya da ses oynatma durumunu doğrulamaz.\n`);
+
   if (failures.length) {
-    process.stderr.write(`YouTube denetimi başarısız (${failures.length} sorun):\n${failures.map((failure) => `- ${failure}`).join('\n')}\n`);
+    process.stderr.write(`\nDikkat gerektiren kayıt (${failures.length}):\n${failures.map((failure) => `- ${failure}`).join('\n')}\n`);
     process.exitCode = 1;
-  } else {
-    process.stdout.write(`YouTube denetimi temiz: ${songs.length} kayıt başlık ve gömülü oynatma izniyle eşleşti.\n`);
   }
 }
 
