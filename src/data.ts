@@ -512,11 +512,11 @@ const allPlaces: Place[] = [
       'Ziegler175',
       'CC BY-SA 4.0',
       'https://commons.wikimedia.org/wiki/File:OTDiyarbakirMardinKapisiS%C3%BCdtor.jpg',
-      '1990 tarihli, kapının cephe ve sur ilişkisini gösteren geniş açı; tarihî olayları belgeleme iddiası taşımaz.',
+      '1990 tarihli, kapının cephe ve sur ilişkisini gösteren geniş açı; tarihî olayları belgeleme iddiası taşımaz. Commons dosyasından web için 1280 px sürüm kullanıldı; yalnızca yeniden boyutlandırıldı.',
     ),
     photos: [
-      photo('/assets/mardin-kapi.jpg', 'Mardin Kapı’nın kemer ve geçiş alanından ayrıntılı görünümü', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_At_Mardin_Kap%C4%B1_in_2024_7117.jpg'),
-      photo('/assets/mardin-kapi-03.jpg', 'Mardin Kapı kemerinin iç yüzünden taş örgü ve geçiş alanı', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_At_Mardin_Kap%C4%B1_in_2024_7118.jpg'),
+      photo('/assets/mardin-kapi.jpg', 'Mardin Kapı’nın kemer ve geçiş alanından ayrıntılı görünümü', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_At_Mardin_Kap%C4%B1_in_2024_7117.jpg', 'Commons dosyasından web için 1280 px sürüm kullanıldı; yalnızca yeniden boyutlandırıldı.'),
+      photo('/assets/mardin-kapi-03.jpg', 'Mardin Kapı kemerinin iç yüzünden taş örgü ve geçiş alanı', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_At_Mardin_Kap%C4%B1_in_2024_7118.jpg', 'Commons dosyasından web için 1280 px sürüm kullanıldı; yalnızca yeniden boyutlandırıldı.'),
     ],
   },
   {
@@ -605,10 +605,10 @@ const allPlaces: Place[] = [
       'Dick Osseman (Dosseman)',
       'CC BY-SA 4.0',
       'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_East_side_2638_in_2005.jpg',
-      'Commons’ta Yeni Kapı görsel kategorisindedir; açıklama doğu surlarında çekildiğini söyler. Kapı açıklığı bu karede görünmez, fotoğraf sur çevresi bağlamını gösterir.',
+      'Commons’ta Yeni Kapı görsel kategorisindedir; açıklama doğu surlarında çekildiğini söyler. Kapı açıklığı bu karede görünmez, fotoğraf sur çevresi bağlamını gösterir. Commons dosyasından web için 1280 px sürüm kullanıldı; yalnızca yeniden boyutlandırıldı.',
     ),
     photos: [
-      photo('/assets/yeni-kapi-02.jpg', 'Doğu surlarının Yeni Kapı çevresi için arşiv fotoğrafı, 2005', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_East_side_2637_in_2005.jpg', 'Commons’ta Yeni Kapı görsel kategorisindedir; kapı açıklığının doğrudan fotoğrafı olduğu doğrulanmamıştır.'),
+      photo('/assets/yeni-kapi-02.jpg', 'Doğu surlarının Yeni Kapı çevresi için arşiv fotoğrafı, 2005', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_East_side_2637_in_2005.jpg', 'Commons’ta Yeni Kapı görsel kategorisindedir; kapı açıklığının doğrudan fotoğrafı olduğu doğrulanmamıştır. Commons dosyasından web için 1280 px sürüm kullanıldı; yalnızca yeniden boyutlandırıldı.'),
     ],
   },
   {
@@ -638,11 +638,11 @@ const allPlaces: Place[] = [
       'Dick Osseman (Dosseman)',
       'CC BY-SA 4.0',
       'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_0037_in_2007.jpg',
-      '2007 tarihli Suriçi sokak sahnesi; Hançepek veya başka belirli bir sokak olarak tanımlanmıyor.',
+      '2007 tarihli Suriçi sokak sahnesi; Hançepek veya başka belirli bir sokak olarak tanımlanmıyor. Commons dosyasından web için 1280 px sürüm kullanıldı; yalnızca yeniden boyutlandırıldı.',
     ),
     photos: [
-      photo('/assets/surici-sokak-02.jpg', 'Suriçi’nde taş döşeli dar sokak ve eski kent dokusu', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_2739_in_2005.jpg', '2005 tarihli Suriçi sokak görünümü.'),
-      photo('/assets/surici-sokak-03.jpg', 'Suriçi’nde akşam ışığında taş döşeli sokak, 2025', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_in_2025_1538.jpg', '2025 tarihli sokak görünümü; belirli bir tarihî olay noktası olarak tanımlanmıyor.'),
+      photo('/assets/surici-sokak-02.jpg', 'Suriçi’nde taş döşeli dar sokak ve eski kent dokusu', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_2739_in_2005.jpg', '2005 tarihli Suriçi sokak görünümü. Commons dosyasından web için 1280 px sürüm kullanıldı; yalnızca yeniden boyutlandırıldı.'),
+      photo('/assets/surici-sokak-03.jpg', 'Suriçi’nde akşam ışığında taş döşeli sokak, 2025', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_in_2025_1538.jpg', '2025 tarihli sokak görünümü; belirli bir tarihî olay noktası olarak tanımlanmıyor. Commons dosyasından web için 1280 px sürüm kullanıldı; yalnızca yeniden boyutlandırıldı.'),
     ],
   },
   {
@@ -738,7 +738,7 @@ const allPlaces: Place[] = [
       'Hasan Hüsnü ALMAS',
       'CC BY-SA 4.0',
       'https://commons.wikimedia.org/wiki/File:On_G%C3%B6zl%C3%BC_K%C3%B6pr%C3%BC.jpg',
-      'Köprünün kemerleri ve su yansıması görünür; kıyıdaki yeni yapılaşma kadrajda yer almıyor.',
+      'Köprünün kemerleri ve su yansıması görünür; kıyıdaki yeni yapılaşma kadrajda yer almıyor. Commons dosyasından web için 1280 px sürüm kullanıldı; kırpılmadı.',
     ),
     photos: [{
       src: '/assets/on-gozlu-user-river-reflection.jpeg',

@@ -18,6 +18,7 @@ async function main() {
     '- Durakların koordinat kaynakları aşağıdaki tabloda listelenir. İki bağlantı bulunması saha ölçümü anlamına gelmez; geniş alan ve ilçe pinleri yaklaşık/temsilî olarak açıklanır.',
     `- ${songs.length} türkü kartı yayın kaynağı bağlantısı ve kullanıcının cihazından izinli ses kaydı seçme alanı içerir. Seçilen kayıt sekme açıkken bellekte kalır; dosya sunucuya gönderilmez ve sayfa yenilenince seçim temizlenir.`,
     '- Suriçi Sokakları galerisi üç ayrı sokak fotoğrafından oluşur; üçü de Commons künyesinde Dick Osseman adına CC BY-SA 4.0 olarak listelenmiştir. Dört Ayaklı Minare fotoğrafı bu sokak galerisinden çıkarılmıştır.',
+    '- Bu turda yenilenen Commons fotoğraflarının yerel kopyaları 1280 px web sürümüdür; yalnızca yeniden boyutlandırma uygulanmıştır. Fotoğraf tablosunda her görselin değişiklik notu da listelenir.',
     '- On Gözlü Köprü galerisinde Hasan Hüsnü ALMAS imzalı, Commons’ta CC BY-SA 4.0 olarak yayımlanan yansıma fotoğrafı ilk sıradadır. İkinci kullanıcı fotoğrafı için kullanıcı çekim veya yazılı izin beyanı verdi; belge ayrıca görülmedi.',
     '- 22 Aralık ZIP’indeki fotoğraflar görsel olarak tek tek incelendi: Dört Ayaklı Minare, On Gözlü Köprü ve Malabadi Köprüsü doğru tanındı; uzak peyzaj fotoğrafının tam mekânı belirlenemedi. Mekânı doğrulanamayan peyzaj fotoğrafı Kırklar Dağı’na bağlanmadı. Apartmanların göründüğü iki On Gözlü fotoğrafı galeride kullanılmıyor.',
     '- 25 Aralık ZIP’inde iki broşür fotoğrafı vardı. Okunabilen QR kodları bir GoTürkiye Diyarbakır sayfasına, bir Instagram hesabına ve artık bulunamayan bir kısa bağlantıya gidiyor. GoTürkiye sayfası “All Rights Reserved” bildiriyor; Instagram gönderileri için yeniden kullanım lisansı doğrulanmadı. Bu kaynaklardan fotoğraf kopyalanmadı.',
@@ -37,7 +38,7 @@ async function main() {
     const photoText = photos.map((photo) => {
       const kind = photo.mediaType === 'illustration' ? 'Çizim' : 'Fotoğraf';
       const source = photo.sourceUrl ?? photo.sourceLabel ?? 'kaynak belirtilmedi';
-      return `${kind}: ${photo.author}; ${photo.license}; ${source}`;
+      return `${kind}: ${photo.author}; ${photo.license}; ${source}${photo.note ? `; not: ${photo.note}` : ''}`;
     }).join('<br>') || (place.visualReference?.url
       ? `Fotoğraf eklenmedi; görsel kaydı ve kullanım koşulları: [${place.visualReference.label}](${place.visualReference.url})`
       : 'Doğrulanmış ve yeniden kullanım koşulu uygun fotoğraf bulunmadı');
