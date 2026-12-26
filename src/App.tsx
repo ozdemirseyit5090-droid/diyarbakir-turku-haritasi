@@ -720,7 +720,7 @@ export default function App() {
           <div className="hero-visual">
             <img src={publicAsset('/assets/on-gozlu-kemer-yansima.jpg')} alt="On Gözlü Köprü’nün taş kemerleri ve Dicle suyundaki yansımaları" />
             <div className="hero-image-shade" />
-            <div className="hero-photo-caption"><strong>On Gözlü Köprü</strong><small>Fotoğraf: Hasan Hüsnü ALMAS · <a href="https://commons.wikimedia.org/wiki/File:On_G%C3%B6zl%C3%BC_K%C3%B6pr%C3%BC.jpg" target="_blank" rel="noreferrer">Kaynak</a> · CC BY-SA 4.0</small></div>
+            <div className="hero-photo-caption"><strong>On Gözlü Köprü</strong><small>Fotoğraf: Hasan Hüsnü ALMAS · <a href="https://commons.wikimedia.org/wiki/File:On_G%C3%B6zl%C3%BC_K%C3%B6pr%C3%BC.jpg" target="_blank" rel="noreferrer">Kaynak</a> · CC BY-SA 4.0 · web için yeniden boyutlandırıldı</small></div>
           </div>
           <div className="hero-side-note">TARİHÎ MERKEZDEN DİCLE VADİSİNE <ArrowDown size={13} /></div>
         </section>
