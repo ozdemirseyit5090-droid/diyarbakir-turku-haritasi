@@ -655,7 +655,7 @@ const allPlaces: Place[] = [
       url: sources.newGate.url,
     },
     photo: photo(
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Diyarbak%C4%B1r_Outside_walls_East_side_2637_in_2005.jpg?width=1280',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Diyarbak%C4%B1r_Outside_walls_East_side_2637_in_2005.jpg/1280px-Diyarbak%C4%B1r_Outside_walls_East_side_2637_in_2005.jpg',
       'Yeni Kapı yönündeki doğu sur hattından bir görünüm; kaynak bu karede belirli kapı açıklığını ayırt etmiyor',
       'Dick Osseman (Dosseman)',
       'CC BY-SA 4.0',
@@ -665,11 +665,11 @@ const allPlaces: Place[] = [
       '2005-09-23',
     ),
     photos: [photo(
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Diyarb%C4%B1r_Outside_walls_East_side_2638_in_2005.jpg?width=1280',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Diyarbak%C4%B1r_Outside_walls_East_side_2638_in_2005.jpg/1280px-Diyarbak%C4%B1r_Outside_walls_East_side_2638_in_2005.jpg',
       'Yeni Kapı çevresindeki doğu dış surlarının ikinci görünümü, 2005',
       'Dick Osseman (Dosseman)',
       'CC BY-SA 4.0',
-      'https://commons.wikimedia.org/wiki/File:Diyarb%C4%B1r_Outside_walls_East_side_2638_in_2005.jpg',
+      'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_East_side_2638_in_2005.jpg',
       'Commons dosyası doğu surlarında Keçi Burcu’ndan kuzeye yürüyüş serisindendir ve Yeni Kapı kategorisindedir. Kaynak kareyi kapı açıklığı olarak doğrulamaz; bu nedenle görsel sur hattı diye etiketlenir.',
       'photo',
       '2005-09-23',
@@ -928,7 +928,6 @@ const allPlaces: Place[] = [
       photo('/assets/gazi-kosku.jpg', 'Gazi Köşkü bahçesi ve çevresindeki taş duvar', 'Vincent Vega', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:GaziKoskuBahcesi.jpg'),
       photo('/assets/gazi-kosku-ic.jpg', 'Gazi Köşkü’nün geleneksel oturma düzeni sergilenen iç mekânı', 'Cemallamec', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Gazi_Pavillion_2.jpg'),
       photo('https://commons.wikimedia.org/wiki/Special:FilePath/GaziKoskuAtaturkHeykeli.jpg?width=960', 'Gazi Köşkü bahçesindeki Atatürk heykeli, 2021', 'Vincent Vega', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:GaziKoskuAtaturkHeykeli.jpg', 'Commons kaydı fotoğrafı Gazi Köşkü bahçesindeki heykel olarak adlandırır; ana yapı fotoğrafı yerine bahçedeki ayrı bir ayrıntıyı gösterir.', 'photo', '2021-03-13'),
-      photo('https://commons.wikimedia.org/wiki/Special:FilePath/GaziKoskundenDiyarbakirSurlari.jpg?width=1280', 'Gazi Köşkü’nden Diyarbakır surlarına bakan 2021 tarihli görünüm', 'Vincent Vega', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:GaziKoskundenDiyarbakirSurlari.jpg', 'Commons başlığı ve açıklaması bu görünümün Gazi Köşkü’nden Diyarbakır surlarına baktığını söyler; tarihî köşkün manzara ilişkisini gösterir.', 'photo', '2021-03-13'),
     ],
   },
   {

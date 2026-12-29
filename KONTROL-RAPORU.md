@@ -1,5 +1,14 @@
 # Diyarbakır’ın Türkü Haritası · Kontrol raporu
 
+## Galeri ve Yeni Kapı türküleri · 29 Aralık 2026 ek kontrolü
+
+Bu ek, aşağıdaki eski durak tablosundaki Yeni Kapı ve Kırklar görsel notlarının güncel karşılığıdır.
+
+- Gazi Köşkü galerisinden `GaziKoskundenDiyarbakirSurlari.jpg` kaldırıldı.
+- Yeni Kapı’daki 2005 tarihli Commons doğu sur fotoğraflarının 2637 ve 2638 web görüntüleri doğrudan Wikimedia görsel adreslerine geçirildi. Önceki 2638 kaynak URL’sinde dosya adı yanlış kodlandığından görsel bulunamıyordu. İki görsel adresi HTTP 200 verdi; Commons dosya kayıtları fotoğrafçı Dosseman, 23 Eylül 2005 çekim tarihi ve CC BY-SA 4.0 lisansını bildiriyor. Kaynak fotoğrafları belirli kapı açıklığı olarak tanımlamadığından galeride yalnız doğu sur hattı olarak etiketlenir. [2637 dosya kaydı](https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_East_side_2637_in_2005.jpg) · [2638 dosya kaydı](https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_East_side_2638_in_2005.jpg)
+- `npm run audit:youtube` sonucunda “Yeni Kapıda Atlılar” için TRT Radyo başlığı eşleşen yayın kaydı bulundu; bu metadata kontrolü gerçek oynatmayı kanıtlamaz. “Yeni Kapı Hançepek” için doğrulanmış yayın kaydı yoktur; “Yeni Kapının Yokuşu” için yalnız TRT Dinle katalog bağlantısı listelenir, site içi gömülü ses doğrulanmamıştır. İki eser de izinsiz/haricî ses çalmaz ve oynatıcıda “Kayıt yakında” gösterir. Başlıklarında Yeni Kapı geçtiği ve repertuvar kaynakları bunu desteklediği için durak bağlantıları korunmuştur.
+- Commons’ta “Kırklar Dağı Diyarbakır” için arama yapıldı; mekânı ve yeniden kullanım lisansı ayrı ayrı doğrulanabilen yakın plan fotoğraf bulunamadı. Bu nedenle yeni görsel eklenmedi; Kırklar Tepesi ile Hevsel’i birlikte gösteren, UNESCO’nun atıf ve türev oluşturmama koşullu fotoğrafı korunuyor: [UNESCO · Hevsel Gardens and Kırklar Hill](https://whc.unesco.org/en/documents/136336).
+
 ## 29 Aralık 2026 güncel CBS ve doğrulama ekleri
 
 - Harita; Mekânlar, Surlar (yaklaşık), Hevsel (yaklaşık), Mesafe ölç ve GeoJSON indirme kontrolleriyle genişletildi. Surlar ve Hevsel için çizilen alanlar kesin sınır değildir ve arayüzde “yaklaşık” olarak gösterilir.
@@ -29,15 +38,15 @@ Kapsam: 10 durak, 12 türkü, 3 rota.
 
 - Durakların koordinat kaynakları aşağıdaki tabloda listelenir. İki bağlantı bulunması saha ölçümü anlamına gelmez; geniş alan ve ilçe pinleri yaklaşık/temsilî olarak açıklanır.
 - 12 türkü ayrıntısında oynatıcı fotoğraf ve hikâyeden önce görünür. Video kimliği bulunan kayıtlar YouTube iframe oynatıcısında, kullanıcının başlatmasıyla açılır; izinli yerel ses seçeneği dosyayı sunucuya yüklemez.
-- “Yeni Kapı Hançepek” için kaynaklarda tekil yayımlanmış ses kaydı bildirilmediğinden eşleşmeyen bir video gösterilmez; repertuvar bağlantısı ve isteğe bağlı yerel dosya seçimi sunulur.
+- “Yeni Kapı Hançepek” için doğrulanmış ses kaydı bulunmadığından eşleşmeyen video ya da kullanıcı dosyası seçimi sunulmaz; oynatıcı “Kayıt yakında” der.
 - Suriçi Sokakları galerisi üç ayrı sokak fotoğrafından oluşur; üçü de Commons künyesinde Dick Osseman adına CC BY-SA 4.0 olarak listelenmiştir. Dört Ayaklı Minare fotoğrafı bu sokak galerisinden çıkarılmıştır.
 - On Gözlü Köprü galerisi farklı kıyı ve zamanlardaki Commons karelerine ek olarak kullanıcının verdiği üç ayrı kadrajı gösterir: geniş panorama, köprü yürüyüş seviyesi ve kuşbakışı. Fotoğrafçı/çekim günü kullanıcı dosyalarında yoktur; 02 ve 13 numaralı dosyalar SHA-256 olarak birebir aynı olduğundan bir kez yer aldı.
 - Mardin Kapı galerisine Commons’ın kaynaklı kapı fotoğraflarının yanında kullanıcıdan gelen iki dönemli kapı kolajı eklendi. Dosya adı Mardin Kapı diyor; özgün yayın sayfası ve tam konum bağımsız doğrulanamadı.
-- Yeni Kapı galerisi Commons sur hattı ve haber fotoğraflarına ek olarak kullanıcının paylaştığı güncel kemerli geçit karesini içerir. Kullanıcı dosyasındaki yer etiketi var; özgün yayın kaynağı bulunmadığından konum bağımsız doğrulanamadı.
+- Yeni Kapı galerisinde iki Commons doğu sur hattı fotoğrafı bulunur. Bu kareler kapı açıklığını göstermiyor diye tanımlanmaz; fotoğrafçı, tarih ve CC BY-SA 4.0 bilgileri kaynak dosyalarında yer alır. 2638 görsel URL’sindeki hatalı kodlama düzeltilmiştir.
 - 22 Aralık ZIP’indeki fotoğraflar görsel olarak tek tek incelendi: Dört Ayaklı Minare, On Gözlü Köprü ve Malabadi Köprüsü doğru tanındı; uzak peyzaj fotoğrafının tam mekânı belirlenemedi. Mekânı doğrulanamayan peyzaj fotoğrafı Kırklar Dağı’na bağlanmadı. Apartmanların göründüğü iki On Gözlü fotoğrafı galeride kullanılmıyor.
 - 25 Aralık ZIP’indeki broşür QR’ları GoTürkiye Diyarbakır sayfasına, Gezsen Diyarbakır Instagram hesabına ve https://tga.tr/r/!Fq3 kısa bağlantısına çözüldü. Kısa bağlantı genel “TGA Short URL” sayfasına yöneliyor; belirli bir fotoğraf arşivi açmıyor. GoTürkiye “All Rights Reserved” bildiriyor; Instagram paylaşımlarında ve broşürdeki basılı fotoğraflarda ayrıca açık lisans/izin doğrulanmadığı için kopyalanmadı.
 - Diyarbakır İl Kültür ve Turizm Müdürlüğü’nün “Fotoğraf ve Videolar” arşivi incelendi. T.C. Kültür ve Turizm Bakanlığı kullanım koşulları, site görsellerinin izinsiz yayımlanamayacağını ve kişisel olmayan kullanım izinlerinin yazılı talep edilmesini söylüyor. Bu arşivden siteye görsel kopyalanmadı; iki resmî bağlantı Kaynakça’da yer alır.
-- Kırklar galerisi UNESCO’nun Kırklar/Hevsel panoraması, gece vadisi, iki haber sayfasındaki ayrı dağ görselleri ve farklı tarih/açılardan iki vadi karesi içerir. Haber fotoğraflarında kaynakta bulunmayan çekim tarihi/fotoğrafçı bilgisi uydurulmaz; yayıncı lisansı belirtilmediyse bu durum ayrıca yazılır.
+- Kırklar galerisi UNESCO’nun Hevsel Bahçeleri ile Kırklar Tepesi’ni birlikte gösteren fotoğrafını içerir. Commons aramasında, mekânı ve yeniden kullanım lisansı ayrı ayrı doğrulanabilen yakın plan bulunmadığından başka kare eklenmedi.
 - Kullanıcının paylaştığı 13 JPEG dosyasında ham bayt düzeyinde C2PA/JUMBF belirteci ve EXIF APP1 bölümü bulunmadı. Bu tarama C2PA imzası olmadığını gösterir; yapay zekâ üretimini kesin dışlamaz. 02/13 aynı SHA-256; 11/12 aynı Hevsel manzarasının iki farklı boyutudur. On bir tekil dosya kopyalandı; ikinci kopyalar tekrar eklenmedi.
 - Karacadağ galerisi açık Commons peyzaj karelerine, iki haber sayfasının kış görsellerine ve kullanıcının verdiği dört ayrı karlı plato/tepe/pist fotoğrafına sahiptir. Kullanıcı dosyalarındaki kesin çekim noktası ve özgün kaynak sayfası doğrulanamadı olarak görünür.
 - Bağlar ve Hamravat atlas duraklarından kaldırıldı. “Makaram Sarı Bağlar” repertuvar başlığıdır; bu eserin kaynaklı durak bağı Gazi Köşkü’dür.
@@ -45,6 +54,8 @@ Kapsam: 10 durak, 12 türkü, 3 rota.
 - Chrome masaüstünde OSM ve uydu katmanı art arda değiştirildi; harita görünür kaldı. Uydu haritası üç yakınlaştırma adımında da yüklendi. Boş kare gösteren “Son çekim / NASA HLS” seçeneği arayüzden kaldırıldı. Bu deneme şehir merkezi ve masaüstü görünümüyle sınırlıdır; GPS, her durak ve dış rota servisi baştan sona sınanmadı.
 
 ## Durak bazında kayıt
+
+Bu tablo önceki denetimlerin tarihsel kayıtlarını da içerir. Yeni Kapı, Kırklar Dağı ve Gazi Köşkü fotoğrafları için yukarıdaki 29 Aralık 2026 ek kontrolü güncel galeriyi ve eski tablodaki geçersiz kayıtları geçersiz kılar.
 
 | Durak | Fotoğraf/çizim ve künyesi | İlişkili türküler | Hikâye kaynakları | Konum kaynağı |
 |---|---|---|---|---|
