@@ -2,12 +2,21 @@
 
 Bu rapordaki en yeni tarihli ek güncel durumu belirtir. Alttaki eski kayıtlar önceki denetimlerin tarihsel notlarıdır; katalog sayısı ve arayüz davranışı bakımından güncel bölümle çelişebilir.
 
+## Güncel katalog ve arayüz · 30 Aralık 2026
+
+- Diyarbakır Surları ayrı atlas durağı katalogdan ve GeoJSON katmanından çıkarıldı; Mardin Kapı Şen Olur ile Surlar arasındaki özel ilişki ve Surlara ait QR kayıtları kaldırıldı.
+- Mekân ve türkü sayfalarındaki güven/ilişki kartları kaldırıldı. Kaynaklardaki diğer türkü–mekân ilişkileri veri kaydında korunur, ziyaretçi arayüzünde gösterilmez.
+- Birincil mekân fotoğrafı olmayan türkü detayındaki boş görsel alanı kaldırıldı; doğrulanmış birincil görsel varsa mevcut galerisi korunur.
+- `npm run audit:data` ve `npm run build` geçti. Yerel tarayıcıda 10 mekân ve 10 türkü sekmesi kontrol edildi; ilişki kartı veya işaretli boş görsel alanı görünmedi. QR dışa aktarımı 10 durak üretti ve Surlar hedefi kalmadı.
+- Bu değişiklikler yerel çalışma ağacındadır; GitHub Pages'e yayımlanmadı.
+
 ## Güncel katalog ve türkü–mekân ilişkileri · 29 Aralık 2026
 
 - Güncel katalog 10 türkü içerir. “Yeni Kapının Yokuşu”, yalnız TRT Dinle katalog bağlantısı bulunduğu, sitede çalınabilen resmî gömme veya yazılı izinli ses doğrulanmadığı için katalogdan çıkarıldı. Haricî hizmetten ses indirilmedi; kaynak ve sıra girdisi ile izin formundaki bekleyen dosya adı da kaldırıldı.
+- 29 Aralık 2026 araştırma ekinde Diyarbakır Surları durağı etkinleştirildi; bu kayıtla atlas 11 durağa çıktı. “Mardin Kapı Şen Olur” yalnız kapı adının sur sistemine ait olması nedeniyle Surlar durağına düşük güvenli, bağlamsal bağla ilişkilendirildi. Makaledeki kale yapım rivayeti türkü hikâyesi veya tarihî olay gibi sunulmaz.
 - Bir türkü birden fazla durağa bağlanabilir. Türkü ve durak sayfaları tüm kayıtlı ilişkileri güven etiketi, ilişki türü ve kanıt açıklamasıyla gösterir. Türkü detayında yalnız birincil doğrudan bağın fotoğrafı ve hikâyesi öne çıkar; başka durakların içeriği ana anlatıya karışmaz.
 - Yeni Kapı’nın ayrı kaynaklandırılmış halk rivayeti kaydı yoktur; durak kartı bunu açıkça belirtir ve doğrulanmamış anlatı eklemez. Bu, bölgede başka rivayet bulunmadığı iddiası değildir.
-- `npm run audit:data` geçti: 10 türkü, 10 durak ve 3 rota. `npm run audit:youtube` 9/10 video metadata kaydını eşleştirdi; bir kayıt haricî sayfa olarak listeleniyor. Metadata denetimi sesin gömülü oynadığını veya kullanım iznini kanıtlamaz. `npm run build` geçti.
+- `npm run audit:data` geçti: 10 türkü, 11 durak ve 3 rota. `npm run audit:youtube` 9/10 video metadata kaydını eşleştirdi; bir kayıt haricî sayfa olarak listeleniyor. Metadata denetimi sesin gömülü oynadığını veya kullanım iznini kanıtlamaz. `npm run build` geçti.
 - Yerel tarayıcıda Yeni Kapı durağındaki rivayet uyarısı ve tek aktif türküsü, Kırklar türküsündeki yüksek ve orta güvenli iki ayrı bağ, Haram Sudan Atladım türküsündeki düşük güvenli bağ kontrol edildi. 375 px mobil görünümde yatay taşma görülmedi; anlatı ve kaynak metinleri daha rahat okunacak boyuta getirildi. Gerçek sesli oynatma test edilmedi.
 - `96d98a3` GitHub `main` dalına gönderildi; Pages dağıtımının Actions run 7 sonucu başarılıdır. Canlı sitede 10/10 katalog kaydı ve yeni “Türkünün mekân bağlantıları” alanı görüldü; “Yeni Kapının Yokuşu” aktif katalogda yoktur. Canlı sesli oynatma ayrıca test edilmedi.
 - Bu ek, tüm tarihî iddiaların veya kaynakların yeniden akademik doğrulamadan geçtiğini ileri sürmez.
@@ -49,6 +58,14 @@ Bu ek, aşağıdaki eski durak tablosundaki Yeni Kapı ve Kırklar görsel notla
 Güncelleme: 2026-12-28 · Kaynak kayıtları src/data.ts üzerinden üretildi.
 
 Kapsam: 10 durak, 11 türkü, 3 rota.
+
+## Kaynaklı kale rivayetleri · 29 Aralık 2026
+
+- DergiPark’taki Arafat Yaz makalesinin tam metni, doğrudan PDF sayfalarında incelendi. Diyarbakır ve Harput kalelerinin harçları hakkındaki anlatı s. 115’te (PDF s. 11), İçkale’nin kuzeydoğusundaki iki mezarla ilgili Arap-İnci / Bacı-Kardeş anlatısı s. 116’da (PDF s. 12) aktarılıyor. [Makale künyesi ve DOI](https://dergipark.org.tr/tr/pub/kurdiname/article/1077097) · [tam metin](https://dergipark.org.tr/tr/download/article-file/2267497).
+- Harç rivayeti Surlar durağına “halk rivayeti” etiketiyle eklendi. Mardin Kapı türküsü bu durağa düşük güvenli bağlamsal ilişkiyle bağlandı; kaynak, türkünün kale yapım efsanesini anlattığını göstermiyor.
+- Arap-İnci / Bacı-Kardeş anlatısı İçkale’deki mezarlara ilişkindir; ilgili kayıt ziyaretçi kataloğuna durak olarak eklenmedi çünkü bu yerle bağlantılı bir türkü için güvenilir kanıt bulunmadı. Hikâye masaüstü TXT’de “araştırma kaydı” olarak kalır; tarihî kayıtlardaki mezar kimlikleriyle rivayet adları ayrıdır.
+- Makale Yeni Kapı’ya özgü ayrı bir halk rivayeti vermedi; bu durağa yeni anlatı eklenmedi. Başka bir Atatürk Üniversitesi tez kaydı için bulunan AVESIS bağlantısı araştırma sırasında 404 verdi; içeriği doğrulanamadığı için proje verisine alınmadı.
+- Surların harita yayılımı OpenStreetMap relation 1356759’un yaklaşık sınır kutusuyla kesikli alan olarak gösterilir; kutu surların kesin sınırı değil, belirli bir kapı/giriş/rota hedefi de değildir. Metinler kaynak sayfalarının kısa özeti/parafrazıdır; tez veya makale metni kopyalanmadı. `scripts/export-content.cjs` araştırma TXT’sine, ilgili türkü bağı doğrulanamadığı için henüz ziyaretçi kataloğunda olmayan İçkale rivayetini de ekler.
 
 ## Doğrulama sınırları
 

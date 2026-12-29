@@ -5,7 +5,7 @@ export const placeGeoJSON = {
     "coordinateOrder": "GeoJSON longitude,latitude",
     "sources": "Per-feature coordinateSource and coordinateNote in properties",
     "license": "Coordinates retain each source record terms; attribution in feature properties",
-    "accessedAt": "2026-12-27"
+    "accessedAt": "2026-12-29"
   },
   "features": [
     {
@@ -256,6 +256,6 @@ export const placeGeoJSON = {
         "coordinateNote": "Köşk konumunun yaklaşık atlas işareti. Türkü anlatısındaki kişilerin burada bulunduğuna dair kesin kanıt değildir.",
         "coordinateApproximate": true
       }
-    },
+    }
   ]
 };

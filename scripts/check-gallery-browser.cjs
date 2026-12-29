@@ -48,7 +48,7 @@ async function main() {
   try {
     for (const width of [390, 1365]) {
       await call('Emulation.setDeviceMetricsOverride', { width, height: 850, deviceScaleFactor: 1, mobile: false });
-      for (const place of ['on-gozlu', 'hevsel', 'surlar', 'surici-sokaklari']) {
+      for (const place of ['on-gozlu', 'hevsel', 'surici-sokaklari']) {
         const url = new URL(process.env.ATLAS_URL || 'http://127.0.0.1:4175/');
         url.searchParams.set('gallery-check', `${width}-${place}`);
         url.hash = `durak/${place}`;

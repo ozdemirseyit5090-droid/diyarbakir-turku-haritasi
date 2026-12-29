@@ -4,7 +4,7 @@ const { pathToFileURL } = require('node:url');
 
 const root = path.resolve(__dirname, '..');
 async function main() {
-const { places, songs, routes, methodologySources } = await import(pathToFileURL(path.join(root, 'src/data.ts')).href);
+const { places, songs, routes, methodologySources, unlinkedPlaceResearch } = await import(pathToFileURL(path.join(root, 'src/data.ts')).href);
 const lines = [];
 
 function add(value = '') {
@@ -132,6 +132,19 @@ songs.forEach((song, index) => {
   sourceList(song.sources, 'Türkü, repertuvar ve icra kaynakları');
 });
 
+if (unlinkedPlaceResearch.length) {
+  heading('Araştırma kaydı · henüz ziyaretçi kataloğunda olmayan rivayetler', 2);
+  for (const place of unlinkedPlaceResearch) {
+    heading(`${place.name} — kaynaklı araştırma notu`, 3);
+    add(`Tarihî anlatı · ${place.story.heading}:`);
+    textBlock(place.story.body);
+    add(`Halk rivayeti — ${place.folkStory.heading}:`);
+    textBlock(place.folkStory.body);
+    sourceList(place.folkStory.sources, 'Rivayet kaynakları');
+    sourceList(place.story.sources, 'Tarihî anlatı kaynakları');
+  }
+}
+
 heading('Hazır kültür rotaları', 2);
 for (const route of routes) {
   heading(route.title, 3);
@@ -150,7 +163,9 @@ add('');
 sourceList(methodologySources, 'Yöntem ve genel bibliyografya');
 add('Bu döküm sitenin seçili içerik ve kaynak kayıtlarının metin kopyasıdır.');
 
-const destination = path.join(root, 'Diyarbakirin-Turku-Haritasi-Teslim-Icerigi.txt');
+const destination = process.argv[2]
+  ? path.resolve(process.argv[2])
+  : path.join(root, 'Diyarbakirin-Turku-Haritasi-Teslim-Icerigi.txt');
 fs.writeFileSync(destination, `${lines.join('\r\n')}\r\n`, 'utf8');
 process.stdout.write(`Yazıldı: ${destination}\nTürkü: ${songs.length} · Durak: ${places.length} · Karakter: ${lines.join('\n').length}\n`);
 }

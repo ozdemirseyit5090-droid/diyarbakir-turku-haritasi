@@ -5,7 +5,7 @@
     "coordinateOrder": "GeoJSON longitude,latitude",
     "sources": "Per-feature coordinateSource and coordinateNote in properties",
     "license": "Coordinates retain each source record terms; attribution in feature properties",
-    "accessedAt": "2026-12-27"
+    "accessedAt": "2026-12-29"
   },
   "features": [
     {

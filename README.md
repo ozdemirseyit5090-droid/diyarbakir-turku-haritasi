@@ -15,7 +15,7 @@ npm run build
 ## Güncel içerik ve ses
 
 - Atlas: 10 kaynaklı durak, 10 türkü kaydı ve 3 kültür rotası.
-- Tarihî anlatı ile rivayet ayrı gösterilir; kaynaklandırılmış rivayet yoksa doğrulanmamış anlatı eklenmez. Bir türkü birden çok durağa bağlanabilir: doğrudan, rivayet ve bağlamsal ilişkilerin güven düzeyi ile kanıtı hem türkü hem durak sayfasında görünür. Türkü sayfasında yalnız birincil doğrudan bağın hikâyesi/fotoğrafı öne çıkar; diğer duraklar ayrı kanıt kartı ve bağlantı olarak kalır.
+- Tarihî anlatı ile rivayet ayrı gösterilir; kaynaklandırılmış rivayet yoksa doğrulanmamış anlatı eklenmez. Türkü ve mekân kayıtlarındaki ilişki verisi korunur; ziyaretçi sayfalarında güven/ilişki kartları gösterilmez.
 - Türküler görünür YouTube IFrame Player API oynatıcısıyla çalar. Gömülebilen resmî kayıt yoksa “Kayıt yakında” gösterilir. Yalnız yazılı izinli kayıt `public/audio/` altında `localAudioPath` ile eklenebilir; kullanıcıya dosya seçtirilmez.
 - Fotoğraf için kadraj, fotoğrafçı, kaynak, lisans ve biliniyorsa çekim tarihi verilir. Doğrulanamayan alanlar açıkça belirtilir.
 

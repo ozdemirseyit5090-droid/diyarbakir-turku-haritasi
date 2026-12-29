@@ -157,6 +157,10 @@ export const sources = {
     label: 'Kültür Portalı · Diyarbakır Surları',
     url: 'https://www.kulturportali.gov.tr/turkiye/diyarbakir/kulturenvanteri/diyarbakir-surlari',
   },
+  innerCitadelLegend: {
+    label: 'Arafat Yaz · “Tesadüf ve Efsanelerle Biçimlenmiş Diyarbakır Kalesi”, Kurdiname, sayı 6 (2022), s. 116 (PDF s. 12); Arap-İnci / Bacı-Kardeş rivayeti',
+    url: 'https://dergipark.org.tr/tr/download/article-file/2267497#page=12',
+  },
   newGate: {
     label: 'Wikimedia Commons · Yeni Kapı Diyarbakır görsel arşivi',
     url: 'https://commons.wikimedia.org/wiki/Category:Yeni_Kap%C4%B1_Diyarbak%C4%B1r',
@@ -703,35 +707,6 @@ const allPlaces: Place[] = [
     ],
   },
   {
-    id: 'surlar',
-    name: 'Diyarbakır Surları',
-    shortName: 'Surlar',
-    district: 'Sur · tarihî kent çevresi',
-    coordinates: [37.9140, 40.2300],
-    coordinateSource: osmCoordinate([37.9140, 40.2300]),
-    coordinateNote: 'Surlar bir çizgi ve alan bütünüdür; haritadaki işaret temsilî bir atlas odağıdır.',
-    category: 'BES',
-    tags: ['UNESCO', 'kent savunması', 'kapılar ve burçlar'],
-    summary: 'Burçları, kapıları ve yazıtlarıyla tarihî kenti çevreleyen bazalt savunma yapısı.',
-    story: {
-      heading: 'Kenti çevreleyen bazalt çizgi',
-      body: 'Diyarbakır surları, kentin bazalt platosundaki tarihî merkezini çevreleyen uzun bir savunma hattıdır. UNESCO alan tanımında surların yaklaşık 5,8 kilometrelik çevresi; burçlar, kapılar ve farklı dönemlere ait yazıtlarla birlikte ele alınır. İçkale bu savunma sisteminin kuzeydoğudaki çekirdeğidir. Duvarların dışındaki Dicle Vadisi, Hevsel Bahçeleri ve On Gözlü Köprü de aynı kültürel peyzajın parçasıdır.\n\nBu bütün, kenti sadece bir kale duvarı olarak değil; geçitleri, gözetleme noktaları, yamaçları ve suyla ilişkisi olan yaşayan bir yerleşim olarak okumayı sağlar. Surlar boyunca her bölüm aynı tarihte yapılmış değildir; farklı dönemlerde eklenmiş, onarılmış veya yeniden kullanılmış izler taşır. Haritadaki işaret bu nedenle tek bir burcu değil, sur hattının yaklaşık odağını gösterir.',
-      sources: [sources.unesco, sources.walls, sources.ministryHeritage],
-    },
-    photo: photo(
-      '/assets/surlar-cami-panorama.jpg',
-      'Diyarbakır Suriçi’nde sur kalıntıları ve caminin kent silueti',
-      'H.H.ALMAS',
-      'CC BY-SA 4.0',
-      'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Surlar%C4%B1_ve_Cami.jpg',
-      '2018 tarihli görünüm; fotoğraf web için yeniden boyutlandırıldı.',
-    ),
-    photos: [
-      photo('/assets/diyarbakir-surlari.jpg', 'Diyarbakır surlarının bazalt taş örgüsü', 'Roni Bayram', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbakir_Surlari.jpg'),
-      photo('/assets/surlar-02.jpg', 'Diyarbakır surlarının şehir içinden görünen bir bölümü', 'Hedda Gabler (Commons kullanıcı adı)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Diyarbakir_city_walls_2008.jpg'),
-    ],
-  },
-  {
     id: 'hevsel',
     name: 'Hevsel Bahçeleri',
     shortName: 'Hevsel',
@@ -964,6 +939,12 @@ const allPlaces: Place[] = [
       heading: 'Amida’nın katmanlı yerleşimi',
       body: 'İçkale, Diyarbakır Kalesi’nin kuzeydoğu kesiminde, Dicle yatağına hâkim Fis Kayası üzerindeki tarihî çekirdektir. Alan, yalnızca çevresi duvarla çevrilmiş bir kale değildir: Amida Höyük’teki arkeolojik yerleşim izleri, idare yapıları, ibadet mekânları ve farklı dönemlerden kalan kamu yapıları aynı sınırlar içinde üst üste gelir. Kültür Portalı envanteri, höyükte MÖ 6. binyıla kadar giden buluntulara ulaşıldığını bildirir; bu bulgular yerleşim geçmişinin çok eski olduğunu gösterir, bugünkü tüm yapıların o tarihte yapıldığı anlamına gelmez.\n\nİçkale’nin konumu, savunma ve yönetim bakımından belirleyiciydi: kayalık eşik, Dicle vadisini ve çevre yolları görmeye elverişli bir noktadaydı. UNESCO alanı İçkale’yi, Amida Höyük’ü ve dış surları aynı tarihî peyzajın bileşenleri olarak kaydeder. Haritadaki işaret bu büyük arkeolojik alanın yaklaşık merkezidir; tek bir kazı noktasını veya güncel giriş kapısını göstermez.',
       sources: [sources.innerCitadel, sources.unesco],
+    },
+    folkStory: {
+      heading: 'Arap-İnci / Bacı-Kardeş rivayeti',
+      kind: 'HALK RİVAYETİ · TARİHÎ KİŞİLER OLDUĞU DOĞRULANMADI',
+      body: 'Arafat Yaz’ın makalesi, İçkale’nin kuzeydoğu köşesine yakın surlarda bulunan iki eski mezarla ilgili farklı anlatıları birbirinden ayırır. Makale, mezarların tarihî kayıtlarda XI. yüzyıl Mervanî emiri Nasırüddevle Mansur ve eşi Sittünnisa ile ilişkilendirildiğini; daha sonraki halk rivayetinde ise Arap ve İnci adlı iki sevgilinin kavuşmalarına engel olunduğunu, ölene dek birbirlerine sadık kaldıklarını ve yan yana gömüldüklerini aktarır. Rivayetteki adlar, mezarların tarihî kimliği veya belgelenmiş bir aşk olayı olarak doğrulanmış değildir.',
+      sources: [sources.innerCitadelLegend],
     },
     photo: photo('/assets/ic-kale.jpg', 'Diyarbakır İçkale’deki tarihî yapı ve sur kalıntıları', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_%C4%B0%C3%A7kale_during_restoration_7820.jpg', 'Arşiv fotoğrafı restorasyon dönemini gösterir; bugünkü ziyaret koşullarını göstermez.'),
     photos: [photo('/assets/ic-kale-02.jpg', 'Diyarbakır İçkale’de yer alan sur ve kale yapısının başka bir görünümü', 'R. Prazeres', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Inner_Fortress_Diyarbakir_DSCF8057.jpg', 'İçkale alanından arşiv fotoğrafı; çalışma ve çadır örtüleri kadraja girebilir.')],
@@ -1589,11 +1570,18 @@ export const places: Place[] = allPlaces
     const geometry = placeGeometryById.get(place.id);
     return {
       ...place,
-      ...(geometry ? { coordinates: geometry.coordinates, coordinateSource: geometry.coordinateSource ?? place.coordinateSource, coordinateNote: geometry.coordinateNote ?? place.coordinateNote, coordinateApproximate: geometry.approximate } : {}),
+      ...(geometry ? {
+        coordinates: geometry.coordinates,
+        coordinateSource: geometry.coordinateSource ?? place.coordinateSource,
+        coordinateNote: geometry.coordinateNote ?? place.coordinateNote,
+        coordinateApproximate: geometry.approximate,
+      } : {}),
       ...(['mardin-kapi', 'hevsel', 'on-gozlu', 'ben-u-sen'].includes(place.id) ? { visualReference: sources.goTurkiyeDiyarbakir } : {}),
     };
   })
   .sort((a, b) => (featuredRank.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (featuredRank.get(b.id) ?? Number.MAX_SAFE_INTEGER));
+
+export const unlinkedPlaceResearch: Place[] = allPlaces.filter((place) => !songPlaceIds.has(place.id) && Boolean(place.folkStory));
 
 export const routes: CultureRoute[] = [
   {

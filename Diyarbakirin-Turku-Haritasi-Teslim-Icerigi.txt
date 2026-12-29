@@ -964,6 +964,41 @@ Türkü, repertuvar ve icra kaynakları:
 - Çimen Kaçmaz · Diyarbakır Türkülerinin İçerik Analizi, Dicle Üniversitesi yüksek lisans tezi, 2025 · YÖK tez no. 984869 (resmî YÖK PDF) — https://tez.yok.gov.tr/UlusalTezMerkezi/TezGoster?key=CtwiQkYvArAb95Ufpfs_vu8JpKbm4Acq5RCRSEd4sW2q3JwTBmLadVuzTie7r5xL
 - Amazon Music · Hasan Yıldırım, Makaram Sarı Bağlar · Bu Şehrin Geceleri · Avrupa Müzik Yapım — https://music.amazon.com/tracks/B01C30TWOY
 
+## Araştırma kaydı · henüz ziyaretçi kataloğunda olmayan rivayetler
+
+### İçkale · Amida Höyük — kaynaklı araştırma notu
+
+Tarihî anlatı · Amida’nın katmanlı yerleşimi:
+İçkale, Diyarbakır Kalesi’nin kuzeydoğu kesiminde, Dicle yatağına hâkim Fis Kayası üzerindeki tarihî çekirdektir. Alan, yalnızca çevresi duvarla çevrilmiş bir kale değildir: Amida Höyük’teki arkeolojik yerleşim izleri, idare yapıları, ibadet mekânları ve farklı dönemlerden kalan kamu yapıları aynı sınırlar içinde üst üste gelir. Kültür Portalı envanteri, höyükte MÖ 6. binyıla kadar giden buluntulara ulaşıldığını bildirir; bu bulgular yerleşim geçmişinin çok eski olduğunu gösterir, bugünkü tüm yapıların o tarihte yapıldığı anlamına gelmez.
+
+İçkale’nin konumu, savunma ve yönetim bakımından belirleyiciydi: kayalık eşik, Dicle vadisini ve çevre yolları görmeye elverişli bir noktadaydı. UNESCO alanı İçkale’yi, Amida Höyük’ü ve dış surları aynı tarihî peyzajın bileşenleri olarak kaydeder. Haritadaki işaret bu büyük arkeolojik alanın yaklaşık merkezidir; tek bir kazı noktasını veya güncel giriş kapısını göstermez.
+
+Halk rivayeti — Arap-İnci / Bacı-Kardeş rivayeti:
+Arafat Yaz’ın makalesi, İçkale’nin kuzeydoğu köşesine yakın surlarda bulunan iki eski mezarla ilgili farklı anlatıları birbirinden ayırır. Makale, mezarların tarihî kayıtlarda XI. yüzyıl Mervanî emiri Nasırüddevle Mansur ve eşi Sittünnisa ile ilişkilendirildiğini; daha sonraki halk rivayetinde ise Arap ve İnci adlı iki sevgilinin kavuşmalarına engel olunduğunu, ölene dek birbirlerine sadık kaldıklarını ve yan yana gömüldüklerini aktarır. Rivayetteki adlar, mezarların tarihî kimliği veya belgelenmiş bir aşk olayı olarak doğrulanmış değildir.
+
+Rivayet kaynakları:
+- Arafat Yaz · “Tesadüf ve Efsanelerle Biçimlenmiş Diyarbakır Kalesi”, Kurdiname, sayı 6 (2022), s. 116 (PDF s. 12); Arap-İnci / Bacı-Kardeş rivayeti — https://dergipark.org.tr/tr/download/article-file/2267497#page=12
+
+Tarihî anlatı kaynakları:
+- Kültür Portalı · İçkale ve Amida Höyük envanteri — https://www.kulturportali.gov.tr/turkiye/diyarbakir/kulturenvanteri/ckale
+- UNESCO Dünya Mirası Merkezi · Diyarbakır Kalesi ve Hevsel Bahçeleri — https://whc.unesco.org/en/list/1488/
+
+### Sülüklü Han — kaynaklı araştırma notu
+
+Tarihî anlatı · Kuyudan hana kalan ad:
+Sülüklü Han, Gazi Caddesi’ne açılan tarihî çarşı çevresinde, avlu etrafında örgütlenmiş bir Osmanlı ticaret yapısıdır. Diyarbakır Kent ve Tanıtım Portalı hanı 1683’e tarihler ve yapımını Hanilioğlu Mahmut Çelebi ile kız kardeşi Atike Hatun’a bağlar. Kazancılar Sokağı üzerindeki konumu nedeniyle Kazancılar Hanı adıyla da anılmıştır.
+
+Avludaki kuyu, yapının halk belleğinde kalan adını açıklar: yerel anlatıya göre kuyudan tedavi amacıyla kullanılan sülükler çıkarılırmış. Bu ad öyküsü tarihî yapıyla ilgili yerel hafıza unsurudur; elimizdeki kaynaklarda kuyu kullanımını doğrulayan bağımsız bir tıp veya arşiv kaydı olarak sunulmaz. Bugünkü kafe ve ziyaret kullanımı, yapının eski ticaret işlevinden farklı olsa da avlu düzeni han yapısını okumayı sürdürür.
+
+Halk rivayeti — Avlu kuyusundan çıkarıldığı söylenen sülükler:
+Hanla ilgili yerel anlatı, avludaki kuyudan tedavi amacıyla kullanılan sülüklerin çıkarıldığını ve “Sülüklü Han” adının buradan geldiğini söyler. Anlatı yapının adını açıklayan kent belleği unsurudur; bugün erişilebilen kaynaklar kuyunun geçmişte hangi hastalıklarda, kimlerce ve ne kadar süre kullanıldığını bağımsız kayıtlarla doğrulamıyor. Bu yüzden hikâye, yapı tarihiyle aynı kesinlikte sunulmuyor.
+
+Rivayet kaynakları:
+- Diyarbakır Kent ve Tanıtım Portalı · Sülüklü Han — https://diyarbakir.org.tr/mekan/diyarbakir-suluklu-han/
+
+Tarihî anlatı kaynakları:
+- Diyarbakır Kent ve Tanıtım Portalı · Sülüklü Han — https://diyarbakir.org.tr/mekan/diyarbakir-suluklu-han/
+
 ## Hazır kültür rotaları
 
 ### Kapılardan Suriçi’ne
