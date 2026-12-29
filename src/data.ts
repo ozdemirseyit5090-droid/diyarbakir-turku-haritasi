@@ -445,14 +445,6 @@ export const sources = {
     label: 'UNESCO Dünya Mirası Merkezi · Diyarbakır tarihî suriçi ve kültürel peyzajı',
     url: 'https://whc.unesco.org/en/list/1488/',
   },
-  newGateHancepekThesis: {
-    label: 'Onur Küçükuncular · Diyarbakır Müzik Kültürü ve Celal Güzelses’in T.R.T. Repertuvarındaki Eserlerine Yönelik Tespitler · İnönü Üniversitesi, 2019 · Nota Örneği 30, s. 146 (PDF s. 158)',
-    url: 'https://abakus.inonu.edu.tr/bitstreams/a99d7ebc-3dfc-456e-92bc-5f180a6df85e/download#page=158',
-  },
-  newGateHancepekThesisRecord: {
-    label: 'Tezara · Onur Küçükuncular’ın tez künyesi ve özeti · tez no. 551776',
-    url: 'https://tezara.org/theses/551776',
-  },
   ogulHevselThesis: {
     label: 'Diyarbakır Türkülerinin İçerik Analizi · Oğul Bugün Duman Almış Hevseli, s. 82 (PDF s. 92)',
     url: 'https://tezara.org/theses/984869',
@@ -647,7 +639,7 @@ const allPlaces: Place[] = [
     summary: 'Dicle’ye açılan tarihî kapı ve ona bağlanan doğu surları; adı iki Diyarbakır türküsünde geçer.',
     story: {
       heading: 'Dicle’ye açılan geçit',
-      body: 'Yeni Kapı, Diyarbakır surlarının Dicle’ye bakan doğu kapısıdır; Dicle Kapısı ve Su Kapısı adlarıyla da anılır. Diyarbakır Kent ve Tanıtım Portalı kapıyı basık kemerli tek girişli bir geçit olarak tanımlar, yapımını 1240–1241 yıllarına tarihler ve Ulu Cami’deki bir kitabede “Su Kapısı” adıyla geçtiğini aktarır. Bu, çevredeki doğu surlarıyla beraber kenti nehir ve Hevsel yönüne bağlayan tarihî eşiktir.\n\n“Yeni Kapıda Atlılar”, “Yeni Kapı Hançepek” ve “Yeni Kapının Yokuşu” repertuvar eserleri bu durağa bağlanır. İlk iki eserin başlığında Yeni Kapı adı açıkça geçer; üçüncü eser de Yeni Kapı yokuşunu adlandırır. İlişkili türkü kartları ve kaynakları aşağıda gösterilir. Galerideki 2005 fotoğrafı doğu sur hattı dizisindendir; kaynak kapı açıklığını bu karede tanımlamadığı için görsel kapının kendisi olarak sunulmaz.',
+      body: 'Yeni Kapı, Diyarbakır surlarının Dicle’ye bakan doğu kapısıdır; Dicle Kapısı ve Su Kapısı adlarıyla da anılır. Diyarbakır Kent ve Tanıtım Portalı kapıyı basık kemerli tek girişli bir geçit olarak tanımlar, yapımını 1240–1241 yıllarına tarihler ve Ulu Cami’deki bir kitabede “Su Kapısı” adıyla geçtiğini aktarır. Bu, çevredeki doğu surlarıyla beraber kenti nehir ve Hevsel yönüne bağlayan tarihî eşiktir.\n\n“Yeni Kapıda Atlılar” ve “Yeni Kapının Yokuşu” repertuvar eserlerinin başlıkları Yeni Kapı adını doğrudan içerir; bu iki eser durağın türkü listesinde yer alır. Galerideki 2005 fotoğrafları doğu sur hattı dizisindendir; kaynak kapı açıklığını bu karelerde tanımlamadığı için görseller kapının kendisi olarak sunulmaz.',
       sources: [sources.newGateHistory, sources.unesco, sources.newGate],
     },
     visualReference: {
@@ -1312,23 +1304,6 @@ const allSongs: Song[] = [
     sources: [sources.bulbulSong, sources.bulbulMusic],
   },
   {
-    id: 'yeni-kapi-hancepek',
-    title: 'Yeni Kapı Hançepek',
-    repertory: 'TRT Müzik Dairesi repertuvarı · no. 2219 · Diyarbakır · nota: Mehmet Özbek',
-    performer: 'Celal Güzelses',
-    recording: 'İzinli/gömülebilir kayıt doğrulanmadı.',
-    audioUrl: sources.newGateHancepekThesis.url,
-    audioAvailable: false,
-    storyHeading: 'Üç yer adı ve bir sevda söyleyişi',
-    story: 'İnönü Üniversitesi’nde 2019’da sunulan tez, eseri Diyarbakır müzik repertuvarı içinde nota örneği olarak verir. Bu kaynak Hançepek ve Yeni Kapı adlarının repertuvarla ilişkisini destekler. Bağımsız bir yaşanmış aşk olayı veya doğrulanmış ses yayını belirlenemediği için ek öykü ya da dinleme kaydı gösterilmiyor.',
-    storySources: [sources.newGateHancepekThesis],
-    placeLinks: [
-      { placeId: 'yeni-kapi', status: 'sözlerinde doğrudan geçiyor', confidence: 'yüksek', evidence: 'Türkü başlığında Yeni Kapı adı geçer; 2019 İnönü Üniversitesi tezinde eser nota örneğiyle kayıtlıdır.' },
-      { placeId: 'surici-sokaklari', status: 'sözlerinde doğrudan geçiyor', confidence: 'yüksek', evidence: 'Başlıktaki Hançepek adı tezde repertuvar eserinin adı olarak geçer; pin belirli bir ev/sokağı değil Suriçi-Hançepek durağını gösterir.' },
-    ],
-    sources: [sources.newGateHancepekThesis],
-  },
-  {
     id: 'carsida-bal-var',
     title: 'Çarşıda Bal Var',
     repertory: 'TRT repertuvarı · no. 514 · Diyarbakır · kaynak kişi: Selahattin Mazlumoğlu',
@@ -1612,7 +1587,7 @@ const curatedPlaceIds = new Set([
   'on-gozlu', 'karacadag', 'surici-sokaklari', 'dicle', 'gazi-kosku',
 ]);
 const curatedSongOrder = [
-  'mardin-kapi', 'uc-kardestik-geyik-avina', 'yeni-kapi', 'yeni-kapi-hancepek', 'benusene-gideyim',
+  'mardin-kapi', 'uc-kardestik-geyik-avina', 'yeni-kapi', 'benusene-gideyim',
   'suzan-suzi', 'ogul-bugun-duman-almis-hevseli', 'diyarbekir-sad-akar',
   'diyarbekir-kuceleri', 'yeni-kapinin-yokusu', 'haram-sudan-atladim', 'makaram-sari-baglar',
 ];

@@ -167,7 +167,7 @@ function PlaceDetail({
   onAddStop: (place: Place) => void;
 }) {
   const category = categoryInfo[place.category];
-  const related = songs.flatMap((song) => song.placeLinks.filter((link) => link.placeId === place.id).map((link) => ({ link, song })));
+  const related = songs.flatMap((song) => song.placeLinks.filter((link) => link.placeId === place.id && link.confidence === 'yüksek').map((link) => ({ link, song })));
   const mapLink = place.coordinateSource;
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place.coordinates[0]},${place.coordinates[1]}`;
   const galleryPhotos = [place.photo, ...(place.photos ?? [])].filter((photo): photo is PhotoCredit => Boolean(photo)).slice(0, 12);
@@ -222,7 +222,10 @@ function PlaceDetail({
 }
 
 function SongDetail({ song, onPlace }: { song: Song; onPlace: (place: Place) => void }) {
-  const tiedPlaces = song.placeLinks.map((link) => ({ link, place: places.find((place) => place.id === link.placeId) })).filter((item) => item.place);
+  const primaryLink = song.placeLinks.find((link) => link.confidence === 'yüksek');
+  const tiedPlaces = primaryLink
+    ? [{ link: primaryLink, place: places.find((place) => place.id === primaryLink.placeId) }].filter((item) => item.place)
+    : [];
   const featured = tiedPlaces.find(({ place }) => place?.photo);
   const featuredPlace = featured?.place;
   const featuredPhotos = featuredPlace ? [featuredPlace.photo, ...(featuredPlace.photos ?? [])].filter((photo): photo is PhotoCredit => Boolean(photo)).slice(0, 12) : [];
@@ -270,7 +273,7 @@ function SongDetail({ song, onPlace }: { song: Song; onPlace: (place: Place) => 
         <QRCodeShare kind="turku" id={song.id} title={song.title} />
 
         <div className="evidence-block">
-          <div className="block-label"><MapPinned size={14} /> ATLASTAKİ İLİŞKİLİ DURAKLAR</div>
+          <div className="block-label"><MapPinned size={14} /> DOĞRUDAN TÜRKÜ – MEKÂN BAĞI</div>
           {tiedPlaces.length ? tiedPlaces.map(({ place }) => {
             if (!place) return null;
             return <button className="related-place" key={place.id} onClick={() => onPlace(place)}><span>⌖</span><strong>{place.shortName}</strong><ArrowRight size={14} /></button>;
@@ -413,14 +416,10 @@ function SongCatalogue({ songsList, selectedSong, onSelectSong, onPlace }: {
     <div className="catalogue-panel">
       <div className="panel-eyebrow"><AudioLines size={14} /> TÜRKÜ ARŞİVİ · {songsList.length} KAYIT</div>
       <h2>Türkü arşivi</h2>
-      <p className="panel-lede">Türküleri, ilişkili durakları, hikâyeleri ve yayın kayıtlarını birlikte keşfet.</p>
+      <p className="panel-lede">Türküleri ve kayıtlarını keşfet; yalnız doğrudan doğrulanmış mekân bağı ilgili durağın hikâyesiyle gösterilir.</p>
       <label className="catalogue-search"><Search size={15} /><span className="sr-only">Türkü arşivinde ara</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Türkü, sanatçı veya hikâyede ara" />{query && <button type="button" aria-label="Türkü aramasını temizle" onClick={() => setQuery('')}><X size={14} /></button>}</label>
       <p className="catalogue-count" aria-live="polite">{visibleSongs.length} / {songsList.length} türkü gösteriliyor</p>
-      <div className="catalogue-detail-wrap">
-        <span className="eyebrow">SEÇİLİ TÜRKÜ · MEKÂN, HİKÂYE VE KAYNAKLAR</span>
-        <SongDetail song={selectedSong} onPlace={onPlace} />
-      </div>
-      <div className="song-catalogue-list">
+      <div className="song-catalogue-list" id="song-catalogue-list" aria-label="Türkü seç">
         {visibleSongs.map((song, index) => {
           const option = <>
             <span className="song-order">{String(index + 1).padStart(2, '0')}</span>
@@ -428,11 +427,16 @@ function SongCatalogue({ songsList, selectedSong, onSelectSong, onPlace }: {
             {selectedSong.id === song.id ? <AudioLines size={16} /> : <BookOpen size={15} />}
           </>;
           const className = `song-option ${selectedSong.id === song.id ? 'is-active' : ''}`;
-          return <button type="button" className={className} key={song.id} onClick={() => onSelectSong(song)}>{option}</button>;
+          return <button type="button" className={className} key={song.id} onClick={() => onSelectSong(song)} aria-pressed={selectedSong.id === song.id}>{option}</button>;
         })}
         {!visibleSongs.length && <p className="catalogue-empty">Bu aramayla eşleşen türkü yok. Başlığı, sanatçıyı veya başka bir sözcüğü deneyin.</p>}
       </div>
-      <p className="catalogue-limit"><ShieldCheck size={14} /> Her kayıt için kaynaklar ve mekân bağlantısı ayrı gösterilir.</p>
+      <div className="catalogue-detail-wrap">
+        <span className="eyebrow">SEÇİLİ TÜRKÜ · SES, ANLATI VE KAYNAKLAR</span>
+        <button type="button" className="text-link catalogue-return" onClick={() => document.getElementById('song-catalogue-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}><BookOpen size={14} /> Türkü listesine dön</button>
+        <SongDetail song={selectedSong} onPlace={onPlace} />
+      </div>
+      <p className="catalogue-limit"><ShieldCheck size={14} /> Orta ve düşük güvenli dolaylı bağlar, başka bir durağın hikâyesi veya fotoğrafı olarak gösterilmez.</p>
     </div>
   );
 }

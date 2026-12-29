@@ -32,7 +32,6 @@ Ben, yukarıda belirtilen hak sahibi/yetkili temsilci olarak, bu kaydın DİTÜR
 - `mardin-kapi-sen-olur.mp3` — Mardin Kapı Şen Olur
 - `uc-kardestik-gettik-geyik-avina.mp3` — Üç Kardeştik Gettik Geyik Avına
 - `yeni-kapida-atlilar.mp3` — Yeni Kapıda Atlılar
-- `yeni-kapi-hancepek.mp3` — Yeni Kapı Hançepek
 - `benusene-gideyim.mp3` — Benüsen’e Gideyim
 - `kirklar-daginin-duzu.mp3` — Kırklar Dağı’nın Düzü
 - `ogul-bugun-duman-almis-hevseli.mp3` — Oğul Bugün Duman Almış Hevseli

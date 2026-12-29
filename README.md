@@ -14,8 +14,8 @@ npm run build
 
 ## Güncel içerik ve ses
 
-- Atlas: 10 kaynaklı durak, 12 türkü kaydı ve 3 kültür rotası.
-- Tarihî anlatı ile rivayet ayrı gösterilir. Güven kuralı: başlıkta/sözde açık yer adı yüksek, yalnız rivayet orta, bağlamsal çıkarım düşük.
+- Atlas: 10 kaynaklı durak, 11 türkü kaydı ve 3 kültür rotası.
+- Tarihî anlatı ile rivayet ayrı gösterilir. Türkü detayında yalnız başlıkta/sözde doğrudan geçen yüksek güvenli birincil mekânın hikâyesi ve fotoğrafı sunulur; rivayet ve bağlamsal ilişkiler başka durak içeriği gibi gösterilmez.
 - Türküler görünür YouTube IFrame Player API oynatıcısıyla çalar. Gömülebilen resmî kayıt yoksa “Kayıt yakında” gösterilir. Yalnız yazılı izinli kayıt `public/audio/` altında `localAudioPath` ile eklenebilir; kullanıcıya dosya seçtirilmez.
 - Fotoğraf için kadraj, fotoğrafçı, kaynak, lisans ve biliniyorsa çekim tarihi verilir. Doğrulanamayan alanlar açıkça belirtilir.
 

@@ -2,12 +2,15 @@
 
 ## Galeri ve Yeni Kapı türküleri · 29 Aralık 2026 ek kontrolü
 
-Bu ek, aşağıdaki eski durak tablosundaki Yeni Kapı ve Kırklar görsel notlarının güncel karşılığıdır.
+Bu ek, aşağıdaki eski durak tablosundaki Yeni Kapı ve Kırklar görsel notları ile Yeni Kapı Hançepek katalog/türkü bağlantılarının güncel karşılığıdır; alt tablolarda kalan Hançepek satırları tarihsel kayıttır, yürürlükteki katalog kapsamı değildir.
 
 - Gazi Köşkü galerisinden `GaziKoskundenDiyarbakirSurlari.jpg` kaldırıldı.
 - Yeni Kapı’daki 2005 tarihli Commons doğu sur fotoğraflarının 2637 ve 2638 web görüntüleri doğrudan Wikimedia görsel adreslerine geçirildi. Önceki 2638 kaynak URL’sinde dosya adı yanlış kodlandığından görsel bulunamıyordu. İki görsel adresi HTTP 200 verdi; Commons dosya kayıtları fotoğrafçı Dosseman, 23 Eylül 2005 çekim tarihi ve CC BY-SA 4.0 lisansını bildiriyor. Kaynak fotoğrafları belirli kapı açıklığı olarak tanımlamadığından galeride yalnız doğu sur hattı olarak etiketlenir. [2637 dosya kaydı](https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_East_side_2637_in_2005.jpg) · [2638 dosya kaydı](https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_East_side_2638_in_2005.jpg)
-- `npm run audit:youtube` sonucunda “Yeni Kapıda Atlılar” için TRT Radyo başlığı eşleşen yayın kaydı bulundu; bu metadata kontrolü gerçek oynatmayı kanıtlamaz. “Yeni Kapı Hançepek” için doğrulanmış yayın kaydı yoktur; “Yeni Kapının Yokuşu” için yalnız TRT Dinle katalog bağlantısı listelenir, site içi gömülü ses doğrulanmamıştır. İki eser de izinsiz/haricî ses çalmaz ve oynatıcıda “Kayıt yakında” gösterir. Başlıklarında Yeni Kapı geçtiği ve repertuvar kaynakları bunu desteklediği için durak bağlantıları korunmuştur.
-- Commons’ta “Kırklar Dağı Diyarbakır” için arama yapıldı; mekânı ve yeniden kullanım lisansı ayrı ayrı doğrulanabilen yakın plan fotoğraf bulunamadı. Bu nedenle yeni görsel eklenmedi; Kırklar Tepesi ile Hevsel’i birlikte gösteren, UNESCO’nun atıf ve türev oluşturmama koşullu fotoğrafı korunuyor: [UNESCO · Hevsel Gardens and Kırklar Hill](https://whc.unesco.org/en/documents/136336).
+- “Yeni Kapı Hançepek” doğrulanmış dinleme kaydı bulunmadığından katalogdan çıkarıldı; kayda özgü kullanılmayan kaynak tanımları ve izin formu dosya adı da kaldırıldı. Yeni Kapı durağında artık “Yeni Kapıda Atlılar” ve “Yeni Kapının Yokuşu” yer alır. YouTube metadata kontrolü başlık/yayıncı künyesini okur; gerçek oynatmayı veya ses kullanım iznini kanıtlamaz. “Yeni Kapının Yokuşu” için TRT Dinle katalog sayfası gösterilir, site içi ses doğrulanmamıştır.
+- Türkü kataloğunda liste detaydan önce gösterilir ve detaydan listeye dönüş düğmesi vardır. Türkü sayfası ve durak kartları yalnız yüksek güvenli doğrudan birincil yer bağını kullanır; orta/düşük güvenli bağlar başka bir durağın fotoğrafı, hikâyesi veya doğrudan ilişkili türküsü gibi sunulmaz.
+- Commons/UNESCO aramalarında Kırklar Dağı’nı ayrıca ve kesin gösterdiği, yeniden kullanım lisansı doğrulanabilen yeni fotoğraf bulunamadı. UNESCO’nun [Hevsel Gardens](https://whc.unesco.org/en/documents/136337) adlı başka karesi yerin kaynak kaydında yalnız Hevsel Bahçeleri diye tanımlandığından Kırklar için kullanılmadı. Kırklar için yalnız Hevsel Bahçeleri ile Kırklar Tepesi’ni birlikte tanımlayan, atıf ve türev oluşturmama koşullu mevcut [UNESCO fotoğrafı](https://whc.unesco.org/en/documents/136336) tutuldu; özgün oranı ve kadrajı korunuyor.
+- Değişiklik sonrası `npm run audit:data` 11 türkü, 10 durak ve 3 rota için geçti; `npm run audit:youtube` 9 video künyesi eşleşmesi ve 2 haricî katalog kaydı bildirdi; `npm run build` geçti. Metadata denetimi gerçek oynatmayı kanıtlamaz. Tüm tarihî iddiaların ve her bir kaynak sayfasının bu değişiklikte yeniden akademik doğrulamadan geçtiği iddia edilmemektedir.
+- Yerel tarayıcı kontrolünde Kırklar türküsünün detayında tek mekân anlatısı/fotoğrafı kaldı; orta güvenli On Gözlü Köprü bağı ayrı mekân kartı olarak gösterilmedi. On Gözlü Köprü durağında yalnız orta güvenli Suzan Suzi bağı doğrudan türkü ilişkisi gibi gösterilmedi. 390 px mobil görünümde 11 kayıt, türkü seçimi ve listeye dönüş çalıştı; yatay taşma görülmedi. Bu kontroller yerel tarayıcı testidir, canlı yayın testi değildir.
 
 ## 29 Aralık 2026 güncel CBS ve doğrulama ekleri
 
@@ -15,7 +18,7 @@ Bu ek, aşağıdaki eski durak tablosundaki Yeni Kapı ve Kırklar görsel notla
 - Canlı konum yalnız ziyaretçi izin verdiğinde alınır; doğruluk dairesi ve konum işareti haritada gösterilir. Konum numarası kaynağa/servise ek bilgi olarak gönderilir; tarayıcı oturumunda izlenir.
 - Harita çizimi Leaflet canvas yerine SVG/DOM katmanına alındı; oluşturulan çizim hatası düzeltildi.
 - Kaynak/lisans künyesi doğrulanmamış kullanıcı ve haber görselleri aktif galerilerden çıkarıldı. 10 durakta lisanslı veya lisans durumu açıkça belirtilen görsel kayıtları kaldı.
-- `npm run audit:data` geçti: 12 türkü, 10 durak, 3 rota.
+- `npm run audit:data` geçti: 11 türkü, 10 durak, 3 rota.
 - `npm run audit:youtube` yayın künyelerini kontrol etti: 9 YouTube kaydı başlık/yayıncı künyesiyle eşleşti, 2 kayıt haricî yayın olarak listelendi, 1 kaydın doğrulanmış sesi bulunmadı. Bu kontrol ses dosyası telif izni veya gömülü çalma başarısını kanıtlamaz.
 - `npm run build` geçti.
 - Esri anahtarı henüz yapılandırılmadı; anahtar olmadan lisanslı 2022 Maxar/Vantor yedeği ve OpenStreetMap tabanı kullanılır. Anahtar, `.env.local` veya GitHub Actions secret olarak tutulmalıdır.
@@ -32,13 +35,13 @@ Bu ek, aşağıdaki eski durak tablosundaki Yeni Kapı ve Kırklar görsel notla
 
 Güncelleme: 2026-12-28 · Kaynak kayıtları src/data.ts üzerinden üretildi.
 
-Kapsam: 10 durak, 12 türkü, 3 rota.
+Kapsam: 10 durak, 11 türkü, 3 rota.
 
 ## Doğrulama sınırları
 
 - Durakların koordinat kaynakları aşağıdaki tabloda listelenir. İki bağlantı bulunması saha ölçümü anlamına gelmez; geniş alan ve ilçe pinleri yaklaşık/temsilî olarak açıklanır.
-- 12 türkü ayrıntısında oynatıcı fotoğraf ve hikâyeden önce görünür. Video kimliği bulunan kayıtlar YouTube iframe oynatıcısında, kullanıcının başlatmasıyla açılır; izinli yerel ses seçeneği dosyayı sunucuya yüklemez.
-- “Yeni Kapı Hançepek” için doğrulanmış ses kaydı bulunmadığından eşleşmeyen video ya da kullanıcı dosyası seçimi sunulmaz; oynatıcı “Kayıt yakında” der.
+- 11 türkü ayrıntısında oynatıcı fotoğraf ve hikâyeden önce görünür. Video kimliği bulunan kayıtlar YouTube iframe oynatıcısında, kullanıcının başlatmasıyla açılır; izinli yerel ses seçeneği dosyayı sunucuya yüklemez. Bu rapordaki metadata denetimi gerçek sesli oynatmayı kanıtlamaz.
+- “Yeni Kapı Hançepek” aktif katalogdan çıkarılmıştır; önceki katalogda bu kayıt için gömülebilir ses doğrulanmamıştı.
 - Suriçi Sokakları galerisi üç ayrı sokak fotoğrafından oluşur; üçü de Commons künyesinde Dick Osseman adına CC BY-SA 4.0 olarak listelenmiştir. Dört Ayaklı Minare fotoğrafı bu sokak galerisinden çıkarılmıştır.
 - On Gözlü Köprü galerisi farklı kıyı ve zamanlardaki Commons karelerine ek olarak kullanıcının verdiği üç ayrı kadrajı gösterir: geniş panorama, köprü yürüyüş seviyesi ve kuşbakışı. Fotoğrafçı/çekim günü kullanıcı dosyalarında yoktur; 02 ve 13 numaralı dosyalar SHA-256 olarak birebir aynı olduğundan bir kez yer aldı.
 - Mardin Kapı galerisine Commons’ın kaynaklı kapı fotoğraflarının yanında kullanıcıdan gelen iki dönemli kapı kolajı eklendi. Dosya adı Mardin Kapı diyor; özgün yayın sayfası ve tam konum bağımsız doğrulanamadı.

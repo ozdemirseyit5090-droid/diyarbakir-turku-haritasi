@@ -287,7 +287,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .song-option > svg { flex: 0 0 auto; color: #55735e; }
 .catalogue-limit { margin: 17px 0 12px; display: flex; gap: 7px; color: #858276; font-size: 8px; line-height: 1.6; }
 .catalogue-detail-wrap { margin-top: 20px; padding-top: 15px; border-top: 1px solid #e2ddd1; }
+.catalogue-detail-wrap, .song-catalogue-list { scroll-margin-top: 16px; }
 .catalogue-detail-wrap > .eyebrow { font-size: 7px; }
+.catalogue-return { margin-top: 9px; }
 .catalogue-detail-wrap > .song-detail { margin: 9px -18px -18px; border-top: 1px solid #e2ddd1; }
 .catalogue-limit svg { flex: 0 0 auto; color: #71816d; }
 .text-link { display: inline-flex; align-items: center; gap: 7px; padding: 3px 0; border: 0; background: transparent; color: #52735d; font-size: 9px; font-weight: 600; text-decoration: none; cursor: pointer; }
