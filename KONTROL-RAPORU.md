@@ -12,6 +12,15 @@
 - Esri anahtarı henüz yapılandırılmadı; anahtar olmadan lisanslı 2022 Maxar/Vantor yedeği ve OpenStreetMap tabanı kullanılır. Anahtar, `.env.local` veya GitHub Actions secret olarak tutulmalıdır.
 - GitHub Pages yayın testi, mobil cihaz testi ve Esri canlı tabanının gerçek anahtarla çalışması henüz yapılmamış olarak kabul edilmelidir.
 
+## 29 Aralık 2026 canlı GitHub Pages kontrolü
+
+- Yayın adresi `https://ozdemirseyit5090-droid.github.io/diyarbakir-turku-haritasi/` HTTP 200 verdi.
+- Türküler sayfası açıldı; resmî YouTube IFrame oynatıcıları canlı sayfada yüklenir, izinli yerel ses bulunmadığında bu kayıtları kendiliğinden indirmeden “Kayıt yakında” akışına döner.
+- Atlas sayfasında kaldırılan Mekânlar/Surlar/Hevsel/ölçüm/GeoJSON kontrol satırı canlı yayında bulunmadı.
+- Uydu düğmesinde “Maxar uydu” etiketi tarih eki olmadan görüntülendi.
+- Lisanssız kullanıcı/haber görsel metinleri aktif kaynak verisinde bulunmadı.
+- Canlı tarayıcı taramasında eski `mardin-kapi-sen-olur.mp3/.m4a` 404 istekleri görülmedi.
+
 Güncelleme: 2026-12-28 · Kaynak kayıtları src/data.ts üzerinden üretildi.
 
 Kapsam: 10 durak, 12 türkü, 3 rota.
