@@ -4,7 +4,6 @@ import type { FeatureCollection, LineString } from 'geojson';
 import type { Place } from './data';
 import { categoryInfo } from './data';
 import { streetFallbackUrl, preloadStreetAtlas } from './localStreetLayer';
-import { arcgisImageryKey, localSatelliteUrl, satelliteAttribution, satelliteTileUrl, satelliteFallbackUrl, preloadSatelliteCache } from './satelliteLayer';
 import { cityDetailAttribution, cityDetailBounds, cityDetailTiles } from './diyarbakirImagery';
 import type { RouteResult } from './routes';
 
@@ -15,27 +14,26 @@ type Props = {
   routeColor?: string;
   routeStopIds: string[];
   userPosition: [number, number] | null;
+  userAccuracy: number | null;
   onSelect: (place: Place) => void;
 };
 
-export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds, userPosition, onSelect }: Props) {
+export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds, userPosition, userAccuracy, onSelect }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
-  const switchLayerRef = useRef<((layer: 'streets' | 'satellite') => void) | null>(null);
+  const switchLayerRef = useRef<((layer: 'streets' | 'maxar') => void) | null>(null);
   const retryLayerRef = useRef<(() => void) | null>(null);
-  const arcgisKeyRef = useRef(arcgisImageryKey);
-  const baseLayerRef = useRef<'streets' | 'satellite'>('satellite');
+  const baseLayerRef = useRef<'streets' | 'maxar'>('streets');
   const markerLayersRef = useRef<Map<string, L.Marker>>(new Map());
   const routeLayerRef = useRef<L.GeoJSON | null>(null);
   const userMarkerRef = useRef<L.CircleMarker | null>(null);
+  const userAccuracyRef = useRef<L.Circle | null>(null);
   const hadUserPositionRef = useRef(false);
   const previousSelectionRef = useRef<string | null>(null);
   const callbackRef = useRef(onSelect);
   const [mapStatus, setMapStatus] = useState<'loading' | 'online' | 'reduced' | 'partial' | 'fallback'>('loading');
-  const [baseLayer, setBaseLayer] = useState<'streets' | 'satellite'>('satellite');
+  const [baseLayer, setBaseLayer] = useState<'streets' | 'maxar'>('streets');
   const [zoom, setZoom] = useState(14);
-  const [detailStatus, setDetailStatus] = useState<'loading' | 'ready' | 'partial' | 'unavailable'>('loading');
-  const [detailInView, setDetailInView] = useState(true);
 
   useEffect(() => { callbackRef.current = onSelect; }, [onSelect]);
 
@@ -54,7 +52,6 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       markerZoomAnimation: true,
     });
     map.on('zoomend', () => setZoom(map.getZoom()));
-    map.on('moveend', () => setDetailInView(map.getBounds().intersects(L.latLngBounds(cityDetailBounds))));
     L.control.zoom({ position: 'topright' }).addTo(map);
     L.control.scale({ position: 'bottomleft', imperial: false }).addTo(map);
     const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -62,37 +59,16 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap katkıda bulunanları</a> · ODbL',
       updateWhenIdle: true,
     });
-    const imagery = L.tileLayer(satelliteTileUrl(), {
-      maxNativeZoom: arcgisImageryKey ? 19 : 14,
-      maxZoom: 19,
-      attribution: satelliteAttribution(),
-      updateWhenIdle: true,
-    });
-    // Transparent Maxar tiles sit over the global mosaic. Areas outside the
-    // published scene footprints remain visible in the underlying layer.
-    const cityDetail = L.tileLayer(cityDetailTiles, {
+    const imagery = L.tileLayer(cityDetailTiles, {
       minZoom: 14,
-      maxZoom: 19,
       maxNativeZoom: 19,
+      maxZoom: 19,
       bounds: L.latLngBounds(cityDetailBounds),
       attribution: cityDetailAttribution,
       updateWhenIdle: true,
       zIndex: 2,
     });
-    let detailLoads = 0;
-    let detailErrors = 0;
-    cityDetail.on('loading', () => {
-      detailLoads = 0;
-      detailErrors = 0;
-      setDetailStatus('loading');
-    }).on('tileload', () => { detailLoads++; })
-      .on('tileerror', () => { detailErrors++; })
-      .on('load', () => {
-        setDetailStatus(detailLoads ? (detailErrors ? 'partial' : 'ready') : 'unavailable');
-      });
-    imagery.getTileUrl = (coords: L.Coords) => (arcgisKeyRef.current ? null : localSatelliteUrl(coords))
-      ?? L.Util.template(satelliteTileUrl(arcgisKeyRef.current), { x: coords.x, y: coords.y, z: coords.z });
-    let activeLayer: L.GridLayer = imagery;
+    let activeLayer: L.GridLayer = tiles;
     let errors = 0;
     let hasLoadedTile = false;
     let reducedDetail = false;
@@ -114,12 +90,10 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
     };
     const onTileError = (event: L.TileErrorEvent) => {
       if (event.target !== activeLayer) return;
-      if (event.tile instanceof HTMLImageElement && !event.tile.dataset.fallback && !(activeLayer === imagery && arcgisKeyRef.current)) {
+      if (activeLayer === tiles && event.tile instanceof HTMLImageElement && !event.tile.dataset.fallback) {
         const tile = event.tile;
         tile.dataset.fallback = 'true';
-        const fallback = activeLayer === imagery
-          ? satelliteFallbackUrl(event.coords)
-          : streetFallbackUrl(event.coords);
+        const fallback = streetFallbackUrl(event.coords);
         void fallback.then((url) => {
           if (tile.isConnected && event.target === activeLayer) tile.src = url;
         }).catch(() => { /* The visible error message handles uncovered areas. */ });
@@ -142,24 +116,19 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
     };
     tiles.on('tileload', onTileLoad).on('tileerror', onTileError).on('loading', onLoading).on('load', onLayerLoaded);
     imagery.on('tileload', onTileLoad).on('tileerror', onTileError).on('loading', onLoading).on('load', onLayerLoaded);
-    imagery.addTo(map);
-    if (!arcgisKeyRef.current) cityDetail.addTo(map);
+    tiles.addTo(map);
     const switchLayer = (next: L.GridLayer) => {
       if (next === activeLayer) return;
       // A previous GridLayer can still be loading or animating. Remove it
       // before changing zoom limits so street and satellite tiles never mix.
       map.stop();
-      if (map.hasLayer(cityDetail)) map.removeLayer(cityDetail);
       if (map.hasLayer(activeLayer)) map.removeLayer(activeLayer);
       activeLayer = next;
-      // Leaflet scales native z14 satellite tiles at higher zoom levels.
-      // Keep the current zoom when switching between the two base layers.
       errors = 0;
       hasLoadedTile = false;
       reducedDetail = false;
       setMapStatus('loading');
       next.addTo(map);
-      if (next === imagery && !arcgisKeyRef.current) cityDetail.addTo(map);
       waitForVisibleLayer();
     };
     switchLayerRef.current = (layer) => switchLayer(layer === 'streets' ? tiles : imagery);
@@ -169,7 +138,6 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
     mapRef.current = map;
     const invalidateTimer = window.setTimeout(() => map.invalidateSize(), 60);
     const preloadTimer = window.setTimeout(() => {
-      preloadSatelliteCache();
       preloadStreetAtlas();
     }, 1200);
     const resizeObserver = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => map.invalidateSize());
@@ -237,10 +205,22 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
     const map = mapRef.current;
     if (!map) return;
     userMarkerRef.current?.remove();
+    userAccuracyRef.current?.remove();
     userMarkerRef.current = null;
+    userAccuracyRef.current = null;
     if (!userPosition) {
       hadUserPositionRef.current = false;
       return;
+    }
+    if (userAccuracy && Number.isFinite(userAccuracy) && userAccuracy > 0) {
+      userAccuracyRef.current = L.circle(userPosition, {
+        radius: userAccuracy,
+        color: '#2876d0',
+        weight: 1.5,
+        fillColor: '#2876d0',
+        fillOpacity: 0.12,
+        interactive: false,
+      }).addTo(map);
     }
     const marker = L.circleMarker(userPosition, {
       radius: 8,
@@ -250,13 +230,13 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       fillOpacity: 1,
       bubblingMouseEvents: false,
     });
-    marker.bindTooltip('Konumunuz · yalnızca bu oturumda gösteriliyor', { direction: 'top', className: 'map-tooltip' });
+    marker.bindTooltip(`Konumunuz · doğruluk yaklaşık ±${Math.round(userAccuracy ?? 0)} m · yalnızca bu oturumda`, { direction: 'top', className: 'map-tooltip' });
     marker.addTo(map);
     userMarkerRef.current = marker;
     if (!hadUserPositionRef.current) map.panTo(userPosition, { animate: true, duration: 0.35 });
     hadUserPositionRef.current = true;
     return () => { marker.remove(); };
-  }, [userPosition]);
+  }, [userPosition, userAccuracy]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -266,10 +246,15 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
     if (!route || route.coordinates.length < 2) return;
     const data = {
       type: 'FeatureCollection',
-      features: [{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: route.coordinates } }],
+      features: [
+        { type: 'Feature', properties: { kind: 'routed' }, geometry: { type: 'LineString', coordinates: route.coordinates } },
+        ...(route.accessSegments ?? []).map((coordinates) => ({ type: 'Feature' as const, properties: { kind: 'approx' }, geometry: { type: 'LineString' as const, coordinates } })),
+      ],
     } as FeatureCollection<LineString>;
     const layer = L.geoJSON(data, {
-      style: { color: routeColor ?? '#c05d3c', weight: 5, opacity: 0.92, lineCap: 'round', lineJoin: 'round' },
+      style: (feature) => feature?.properties?.kind === 'approx'
+        ? { color: routeColor ?? '#c05d3c', weight: 3, opacity: 0.85, dashArray: '6 8', lineCap: 'round' }
+        : { color: routeColor ?? '#c05d3c', weight: 5, opacity: 0.92, lineCap: 'round', lineJoin: 'round' },
     }).addTo(map);
     routeLayerRef.current = layer;
     const bounds = layer.getBounds();
@@ -301,25 +286,19 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
           if (baseLayer === 'streets' && (mapStatus === 'partial' || mapStatus === 'fallback')) retryLayerRef.current?.();
           else setBaseLayer('streets');
         }}>OpenStreetMap</button>
-        <button type="button" aria-pressed={baseLayer === 'satellite'} onClick={() => {
-          if (baseLayer === 'satellite' && (mapStatus === 'partial' || mapStatus === 'fallback' || mapStatus === 'reduced')) retryLayerRef.current?.();
-          else setBaseLayer('satellite');
-        }}>Uydu görüntüsü</button>
+        <button type="button" aria-pressed={baseLayer === 'maxar'} onClick={() => {
+          if (baseLayer === 'maxar' && (mapStatus === 'partial' || mapStatus === 'fallback' || mapStatus === 'reduced')) retryLayerRef.current?.();
+          else setBaseLayer('maxar');
+        }}>Maxar uydu · 2022</button>
       </div>
     <div className="map-frame" aria-label="Diyarbakır etkileşimli kültür atlası">
-      <div ref={hostRef} data-zoom={zoom} className={`map-canvas ${baseLayer === 'satellite' ? 'satellite-active' : ''}`} role="region" aria-label="Diyarbakır haritası. Haritaya alternatif olarak yer listesi de kullanılabilir." />
-      {baseLayer === 'satellite' && <div className="satellite-indicator" aria-hidden="true">Uydu · {arcgisKeyRef.current ? 'ArcGIS Imagery' : detailInView && zoom >= 14 && (detailStatus === 'ready' || detailStatus === 'partial') ? 'Maxar + Sentinel' : 'Sentinel-2 · 2025'}</div>}
+      <div ref={hostRef} data-zoom={zoom} className={`map-canvas ${baseLayer === 'maxar' ? 'satellite-active' : ''}`} role="region" aria-label="Diyarbakır haritası. Haritaya alternatif olarak yer listesi de kullanılabilir." />
+      {baseLayer === 'maxar' && <div className="satellite-indicator" aria-hidden="true">Uydu · Maxar / Vantor · 2022</div>}
       {mapStatus === 'fallback' && <div className="map-offline-note" role="status">Harita yüklenemedi. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
       {mapStatus === 'partial' && <div className="map-offline-note" role="status">Bazı harita parçaları yüklenemedi. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
       {mapStatus === 'reduced' && <div className="map-offline-note" role="status">Bazı uydu parçaları yerel, düşük ayrıntılı görüntüden gösteriliyor. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
     </div>
-      {baseLayer === 'satellite' && <div className="map-satellite-credit" role="status">{arcgisKeyRef.current
-        ? 'ArcGIS görüntüsü gösteriliyor. Çekim tarihi ve ayrıntı düzeyi bölgeye göre değişebilir.'
-        : detailInView && zoom >= 14 && (detailStatus === 'ready' || detailStatus === 'partial')
-          ? <>Diyarbakır merkezinde Maxar / Vantor · 18.06.2022, deprem öncesi görüntü · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a> · <a href="https://api.imagery.hotosm.org/stac/collections/maxar-opendata" target="_blank" rel="noreferrer">OpenAerialMap kayıtları</a>. Kapsam dışında Sentinel-2 gösterilir.</>
-        : zoom > 14
-          ? 'Sentinel-2 2025 · Görüntü büyütülüyor. 14. düzeyden sonra yeni ayrıntı eklenmez.'
-          : 'Sentinel-2 2025 yıllık uydu mozaiği · Görüntü canlı değildir.'}</div>}
+      {baseLayer === 'maxar' && <div className="map-satellite-credit" role="status">Maxar / Vantor Open Data · 18 Haziran 2022, deprem öncesi görüntü · CC BY-NC 4.0 · yalnız ticari olmayan kullanım. Bu uydu görüntüsü güncel yapı durumunu göstermez.</div>}
     </div>
   );
 }

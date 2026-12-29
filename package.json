@@ -9,6 +9,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "audit:data": "node scripts/audit-data.cjs",
     "audit:youtube": "node scripts/audit-youtube.cjs",
+    "qr:export": "node scripts/export-qr.cjs",
     "photos:prepare": "python scripts/prepare-photo-review.py",
     "photos:review": "node scripts/photo-review.mjs",
     "report:qa": "node scripts/create-qa-report.cjs"

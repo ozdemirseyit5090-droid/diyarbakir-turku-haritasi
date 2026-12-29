@@ -9,7 +9,9 @@ export type PhotoCredit = {
   sourceUrl?: string;
   sourceLabel?: string;
   note?: string;
-  mediaType?: 'photo' | 'illustration';
+  date?: string;
+  accessDate: string;
+  mediaType?: 'photo' | 'illustration' | 'shared';
 };
 export type PlaceStory = {
   heading: string;
@@ -32,6 +34,7 @@ export type Place = {
   coordinateSource: LinkSource;
   coordinateSources?: LinkSource[];
   coordinateNote: string;
+  coordinateApproximate?: boolean;
   visualReference?: LinkSource;
   category: CategoryCode;
   tags: string[];
@@ -40,6 +43,7 @@ export type Place = {
   folkStory?: PlaceStory;
   photo?: PhotoCredit;
   photos?: PhotoCredit[];
+  photoUnavailableReason?: string;
 };
 export type Song = {
   id: string;
@@ -50,6 +54,17 @@ export type Song = {
   recording: string;
   compositionCredit?: string;
   audioId?: string;
+  /** Official third-party embed to show when the YouTube player rejects embedding. */
+  audioFallbackEmbedUrl?: string;
+  audioFallbackProvider?: string;
+  audioFallbackId?: string;
+  audioFallbackSourceUrl?: string;
+  /** Relative path under public/audio for a licensed local recording, when available. */
+  localAudioPath?: string;
+  /** Expected upload name under public/audio; only becomes localAudioPath after rights are documented. */
+  localAudioCandidate?: string;
+  localAudioSource?: LinkSource;
+  localAudioLicense?: string;
   audioUrl: string;
   audioAvailable?: boolean;
   storyHeading: string;
@@ -69,6 +84,17 @@ export type CultureRoute = {
   durationHint: string;
   recommendedMode?: 'walking' | 'driving';
 };
+
+import { placeGeoJSON } from './placesGeoJSON.js';
+const placeGeometryById = new Map<string, { coordinates: [number, number]; approximate: boolean; coordinateSource?: LinkSource; coordinateNote?: string }>(
+  (placeGeoJSON as unknown as { features: Array<{ id?: string; geometry: { coordinates: [number, number] }; properties: { id: string; coordinateApproximate?: boolean; coordinateSource?: LinkSource; coordinateNote?: string } }> }).features
+    .map((feature) => [feature.properties.id || feature.id || '', {
+      coordinates: [feature.geometry.coordinates[1], feature.geometry.coordinates[0]],
+      approximate: Boolean(feature.properties.coordinateApproximate),
+      coordinateSource: feature.properties.coordinateSource,
+      coordinateNote: feature.properties.coordinateNote,
+    }])
+);
 
 export const sources = {
   goTurkiyeDiyarbakir: {
@@ -163,13 +189,13 @@ export const sources = {
     label: 'Repertükül · Mardin Kapı Şen Olur, repertuvar no. 2200; Vedat Güldoğan’ın “Diyarbakır Kültürü”nden aktardığı 2001 sözlü anlatı',
     url: 'https://www.repertukul.com/MARDIN-KAPI-SEN-OLUR-2200',
   },
+  mardinSuryaniStudy: {
+    label: 'İTÜ · Mardin Kapı Şen Olur bölümünde Tarço d-Marde Şaynoyo varyantı ve çevirisi, basılı s. 168–170 (PDF s. 192–194)',
+    url: 'https://polen.itu.edu.tr/server/api/core/bitstreams/24e8f952-a23c-421d-b327-9a630f949bc1/content#page=192',
+  },
   erdag: {
     label: 'Necdet Erdağ · TRT repertuvarındaki Diyarbakır kırık havaları üzerine yüksek lisans tezi, Atatürk Üniversitesi, 2015 · tez no. 397659',
     url: 'https://tezara.org/theses/397659',
-  },
-  repertoireIndex: {
-    label: 'Diyarbakır yöresi için repertuvar dizini · ikincil başlık/no. kontrolü',
-    url: 'https://www.turkuler.com/nota/tumyoreler.asp?s=8&yoresi=D',
   },
   repertukulDiyarbakir: {
     label: 'Repertükül · Diyarbakır yöresi repertuvar dizini',
@@ -184,7 +210,7 @@ export const sources = {
     url: 'https://kbaturkiye.org/place/karacadag/',
   },
   karacadağLegend: {
-    label: 'Şanlıurfa Büyükşehir Belediyesi · Urfa Efsaneleri, Karacadağ efsanesi (PDF s. 69–70)',
+    label: 'Şanlıurfa Büyükşehir Belediyesi · Urfa Efsaneleri, Karacadağ efsanesi (basılı s. 70–71; PDF s. 82–83)',
     url: 'https://www.sanliurfa.bel.tr/files/1/bsb_sonra/il_kultur_mudurlugu/22_urfa_efsaneleri.pdf#page=82',
   },
   geyikAvinaRecord: {
@@ -192,12 +218,8 @@ export const sources = {
     url: 'https://www.repertukul.com/UC-KARDESTIK-GETTIK-GEYIK-AVINA-2194',
   },
   geyikAvinaMusic: {
-    label: 'TRT 1 · Ertekin Şikar, Sen Türkülerini Söyle, 35. bölüm · resmî yayın',
-    url: 'https://www.youtube.com/watch?v=XpkrhedkcpE',
-  },
-  geyikAvinaArchive: {
-    label: 'Türkü Arşivi · Diyarbakır repertuvar no. 2194 · Celal Güzelses ve Zülküf Altan kayıtları dış arşiv sayfasında listeleniyor',
-    url: 'https://turkuarsivi.com/turku/uc-kardestik-gettik-geyik-avina',
+    label: 'Diyarbakır Valiliği · Celal Güzelses, Üç Kardaştık Gittik Geyik Avına (TRT Arşiv)',
+    url: 'https://www.youtube.com/watch?v=CncjW6l3c5I',
   },
   newGateMusic: {
     label: 'TRT Radyo · Şeyhmus Esenkuş, Radyo Sanatçıları Türk Halk Müziği Konseri (23.12.2015)',
@@ -206,6 +228,14 @@ export const sources = {
   newGateAmazonMusic: {
     label: 'Amazon Music · Oğuz Aksaç, Yeni Kapıda Atlılar · Oğuzname & Dalgalar · Ahenk Müzik',
     url: 'https://music.amazon.com/tracks/B00NSRW0IC',
+  },
+  newGateOfficialVideo: {
+    label: 'TRT Radyo · Şeyhmus Esenkuş, Yeni Kapıda Atlılar (resmî alternatif icra)',
+    url: 'https://www.youtube.com/watch?v=cgZnFlEvzT8',
+  },
+  makaramOfficialVideo: {
+    label: 'Avrupa Müzik · Yurtseven Kardeşler, Makaram Sarı Bağlar Ve Çepki (resmî alternatif icra)',
+    url: 'https://www.youtube.com/watch?v=niw00eCW7K0',
   },
   suzanMusic: {
     label: 'Nurettin Rençber Official · Kırklar Dağı’nın Düzü (resmî sanatçı kanalı)',
@@ -335,25 +365,25 @@ export const sources = {
     label: 'Fevziye Alsaç · “Trajedya Mitinin Kahramanı Suzan/Suzi”, International Journal of Turkish Academic Studies, 2(3), 2021, s. 199–210 · efsane çözümlemesi',
     url: 'https://dergipark.org.tr/tr/download/article-file/2110952#page=2',
   },
-  benusenFolkloreMeb: {
-    label: 'Diyarbakır tarihi eğitim dosyası · Ben û Sen efsanesi, s. 23 · halk anlatısı kaydı',
-    url: 'https://alikuscu.meb.k12.tr/meb_iys_dosyalar/21/15/730504/dosyalar/2022_03/27112651_dbakir-tarihi.pdf#page=23',
-  },
-  yusufTapanBiography: {
-    label: 'Biyografya · Yusuf Tapan biyografisi; Şevket Beysanoğlu ve İhsan Işık yayınlarına atıf',
-    url: 'https://www.biyografya.com/tr/biographies/yusuf-tapan-95363285',
-  },
-  newGateSlopeSong: {
-    label: 'Türkü Arşivi · Yeni Kapının Yokuşu, TRT repertuvar no. 2220',
-    url: 'https://turkuarsivi.com/turku/yeni-kapinin-yokusu',
-  },
   newGateSlopeMusic: {
     label: 'TRT Dinle · Muzaffer Ertürk, Yeni Kapının Yokuşu (resmî katalog)',
     url: 'https://www.trtdinle.com/playlist/bulbulun-kanadi-sari-1855980?id=1610249',
   },
-  newGateSlopeVideo: {
-    label: 'Celal Güzelses · “Yenide Kapının Yokuşu” icrası · YouTube yayın kaydı',
-    url: 'https://www.youtube.com/watch?v=SQvkDyzro2w',
+  fourPillaredMinaret: {
+    label: 'T.C. Kültür ve Turizm Bakanlığı · Diyarbakır cami ve kiliseleri · Şeyh Mutahhar / Dört Ayaklı Minare',
+    url: 'https://diyarbakir.ktb.gov.tr/tr-56901/cami-ve-kiliseler.html',
+  },
+  hamravatRegistration: {
+    label: 'Diyarbakır Kültür Varlıklarını Koruma Bölge Kurulu · Hamravat Su Kanalı Kalıntısı tescil kararı 10658, 25.07.2024, s. 1',
+    url: 'https://korumakurullari.ktb.gov.tr/Eklenti/126083%2C10658-diyarbakir-ili-baglar-ilcesi--hashavar-su-kanalip-.pdf?0=#page=1',
+  },
+  hamravatAcademic: {
+    label: 'Yıldırım, Al ve Karadoğan · Diyarbakır kentinin kuruluş yerinde su faktörü ve Hamravat su kaynakları, Les dossiers de l’IFEA, 2026',
+    url: 'https://acikerisim.dicle.edu.tr/items/81c3b69a-4e51-4f43-bdb5-afca0eb82941',
+  },
+  oldBaglarStudy: {
+    label: 'KSÜ Mühendislik Bilimleri Dergisi · Diyarbakır Eski Bağlar bölgesindeki yapı stokunun yapısal olarak değerlendirilmesi, 29(2), 2026',
+    url: 'https://jes.ksu.edu.tr/en/pub/article/1827376',
   },
   benuseneMusic: {
     label: 'Amazon Music · Bedri Ayseli, İbrahim Macit ve Şair M. Kadri Göral · Diyarbakır Türküleri albümü · Aşanlar Müzik',
@@ -407,10 +437,6 @@ export const sources = {
     label: 'Wikimedia Commons · Evli Beden Burcu fotoğrafı, Dosseman, CC BY-SA 4.0',
     url: 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Evli_Beden_Burcu_in_2024_7233.jpg',
   },
-  newGateOralStory: {
-    label: 'Türkü Arşivi · Yeni Kapıda Atlılar, repertuvar no. 3022; Yusuf Tapan’ın eşi ve oğlundan 1999’da derlendiği bildirilen sözlü anlatı',
-    url: 'https://turkuarsivi.com/turku/yeni-kapida-atlilar',
-  },
   hevselFolklore: {
     label: 'T.C. Tarım ve Orman Bakanlığı, Diyarbakır Tarım Dergisi · Hevsel’de Nergizleme ve Haramsu anlatıları, 2021',
     url: 'https://diyarbakir.tarimorman.gov.tr/Belgeler/Diyarbak%C4%B1rda%20Tar%C4%B1m%20Dergisi/EYL%C3%9CL-ARALIK-2021-36.SAYI.pdf#page=43',
@@ -426,10 +452,6 @@ export const sources = {
   newGateHancepekThesisRecord: {
     label: 'Tezara · Onur Küçükuncular’ın tez künyesi ve özeti · tez no. 551776',
     url: 'https://tezara.org/theses/551776',
-  },
-  newGateHancepekArchive: {
-    label: 'Türkü Arşivi · Yeni Kapı Hançepek, repertuvar no. 2219 ve kayıt durumu',
-    url: 'https://turkuarsivi.com/turku/yeni-kapi-hancepek',
   },
   ogulHevselThesis: {
     label: 'Diyarbakır Türkülerinin İçerik Analizi · Oğul Bugün Duman Almış Hevseli, s. 82 (PDF s. 92)',
@@ -485,7 +507,7 @@ export const sources = {
   },
 } satisfies Record<string, LinkSource>;
 
-const photo = (src: string, alt: string, author: string, license: string, sourceUrl: string, note?: string, mediaType: PhotoCredit['mediaType'] = 'photo'): PhotoCredit => ({
+const photo = (src: string, alt: string, author: string, license: string, sourceUrl: string, note?: string, mediaType: PhotoCredit['mediaType'] = 'photo', date?: string): PhotoCredit => ({
   src,
   alt,
   author,
@@ -494,12 +516,15 @@ const photo = (src: string, alt: string, author: string, license: string, source
     : license === 'CC BY 3.0 PL' ? 'https://creativecommons.org/licenses/by/3.0/pl/'
       : license === 'CC BY 3.0' ? 'https://creativecommons.org/licenses/by/3.0/'
         : license === 'CC BY-SA 3.0' ? 'https://creativecommons.org/licenses/by-sa/3.0/'
+          : license === 'CC BY-SA 4.0' ? 'https://creativecommons.org/licenses/by-sa/4.0/'
           : license === 'CC BY 4.0' ? 'https://creativecommons.org/licenses/by/4.0/'
-            : license === 'Public domain' ? 'https://commons.wikimedia.org/wiki/Commons:Licensing'
-              : 'https://creativecommons.org/licenses/by-sa/4.0/',
+          : license === 'Public domain' ? 'https://commons.wikimedia.org/wiki/Commons:Licensing'
+              : undefined,
   sourceUrl,
   note,
   mediaType,
+  date,
+  accessDate: '2026-12-28',
 });
 
 const osmCoordinate = (point: [number, number], feature?: { type: 'node' | 'way' | 'relation'; id: number }): LinkSource => ({
@@ -532,16 +557,21 @@ const allPlaces: Place[] = [
     sources: [sources.mardinOralHistory],
     },
     photo: photo(
-      '/assets/mardin-kapi-2005.jpg',
-      'Mardin Kapı’nın dış cephesindeki kemerli geçit ve sur duvarı, 2005',
+      '/assets/mardin-kapi-2024-entry.jpg',
+      'Mardin Kapı’nın taş söveli giriş açıklığı ve ahşap kapısı, 2024',
       'Dick Osseman (Dosseman)',
       'CC BY-SA 4.0',
-      'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_at_Mardin_Kap%C4%B1_2616_in_2005.jpg',
-      'Fotoğrafçı Commons kaydında Mardin Kapı dış cephesi olarak tanımlanır. Commons’ın 1280 px web sürümü kullanıldı.',
+      'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_At_Mardin_Kap%C4%B1_in_2024_7121.jpg',
+      'Fotoğrafçı ve çekim konumu Commons kaydında Mardin Kapı olarak belirtilir. Commons’ın 1280 px web sürümü kullanıldı.',
+      'photo',
+      '2024-10-12',
     ),
     photos: [
-      photo('/assets/mardin-kapi-2024-entry.jpg', 'Mardin Kapı’nın taş söveli giriş açıklığı ve ahşap kapısı, 2024', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_At_Mardin_Kap%C4%B1_in_2024_7121.jpg', 'Fotoğrafçı ve çekim konumu Commons kaydında Mardin Kapı olarak belirtilir. Commons’ın 1280 px web sürümü kullanıldı.'),
+      photo('/assets/mardin-kapi-2005.jpg', 'Mardin Kapı’nın dış cephesindeki kemerli geçit ve sur duvarı, 2005', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_at_Mardin_Kap%C4%B1_2616_in_2005.jpg', 'Fotoğrafçı Commons kaydında Mardin Kapı dış cephesi olarak tanımlanır. Commons’ın 1280 px web sürümü kullanıldı.', 'photo', '2005-09-23'),
       photo('/assets/mardin-kapi-2024-door.jpg', 'Mardin Kapı geçidindeki tarihî ahşap kapının yüzeyi, 2024', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_At_Mardin_Kap%C4%B1_in_2024_7120.jpg', 'Mardin Kapı’da çekilmiş kapı ayrıntısıdır; genel cephe fotoğrafı değildir. Commons’ın 1280 px web sürümü kullanıldı.'),
+      photo('https://commons.wikimedia.org/wiki/Special:FilePath/Diyarbak%C4%B1r_At_Mardin_Kap%C4%B1_in_2024_7118.jpg?width=1280', 'Mardin Kapı geçidinin içinden dışarıya bakan 2024 görünümü', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_At_Mardin_Kap%C4%B1_in_2024_7118.jpg', 'Commons açıklaması kareyi kapıya girerken veya geçidin içinde çekilmiş fotoğraflardan biri olarak tanımlar; koordinat Mardin Kapı üzerindedir.', 'photo', '2024-10-12'),
+      photo('https://commons.wikimedia.org/wiki/Special:FilePath/Diyarbak%C4%B1r_Outside_walls_South_side_at_Mardin_Kap%C4%B1_in_2025_8669.jpg?width=1280', 'Mardin Kapı’nın güney sur hattındaki geçit ve doğu burcu, 2025', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_South_side_at_Mardin_Kap%C4%B1_in_2025_8669.jpg', 'Commons kaydı kareyi Mardin Kapı’nın güney dış surlarında konumlandırır; anlatımı geçidi ve doğusundaki burçtaki yazı/figürleri belirtir. Fotoğraf 16 Ekim 2025 tarihli; özgün kadraj korunur.', 'photo', '2025-10-16'),
+
     ],
   },
   {
@@ -563,7 +593,7 @@ const allPlaces: Place[] = [
     folkStory: {
       heading: 'Usta ile çırağın Ben û Sen efsanesi',
       body: 'Diyarbakır Kent Portalı’nda aktarılan varyantta bir usta ile kalfa, Yedi Kardeş ve Ulu Beden burçlarını yapıp hangisinin daha güzel olduğunu sınar. Halkın önünde burçları karşılaştırırken usta kalfanın işini üstün görür; ardından surlardan atlar, kalfa da ustasının ardından atlayarak ölür. “Ben mi, sen mi?” diye sorup güzellikte birbirini öne çıkarma sahnesi, yer adının “Ben û Sen” yani “Ben ve Sen” diye açıklanmasına bağlanır. Farklı aktarımlarda anlatının ayrıntıları değişebilir.',
-      sources: [sources.benusenPortal, sources.benusenFolkloreMeb],
+      sources: [sources.benusenPortal],
     },
     photo: photo(
       '/assets/ben-u-sen.jpg',
@@ -576,6 +606,7 @@ const allPlaces: Place[] = [
     photos: [
       photo('/assets/ben-u-sen-02.jpg', 'Ben û Sen (Ulu Beden) Burcu’nun sur hattıyla birlikte panoramik görünümü', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Evli_Beden_Burcu_in_2024_7238_Panorama.jpg'),
       photo('/assets/ben-u-sen-03.jpg', 'Ulu Beden Burcu’nun taş örgüsünü gösteren yakın açı', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Evli_Beden_Burcu_in_2024_7243b.jpg'),
+      photo('https://commons.wikimedia.org/wiki/Special:FilePath/Diyarbak%C4%B1r_Evli_Beden_Burcu_in_2024_7235.jpg?width=1280', 'Ulu Beden Burcu çevresindeki sur dışı peyzaj düzenlemesi ve restore edilen burçlar, 2024', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Evli_Beden_Burcu_in_2024_7235.jpg', 'Commons açıklaması sur dışındaki çevre düzenlemesini ve restore edilen burçları anlatır; GPS noktası Ulu Beden Burcu’nun yaklaşık 0,5 km güneydoğusundadır. Bu kare yakın plan anıt fotoğrafı değil, burcun çevre peyzajına bağlam veren bir görünümüdür.', 'photo', '2024-10-13'),
     ],
   },
   {
@@ -616,18 +647,53 @@ const allPlaces: Place[] = [
     summary: 'Dicle’ye açılan tarihî kapı ve ona bağlanan doğu surları; adı iki Diyarbakır türküsünde geçer.',
     story: {
       heading: 'Dicle’ye açılan geçit',
-      body: 'Yeni Kapı, Diyarbakır surlarının Dicle’ye bakan doğu kapısıdır; Dicle Kapısı ve Su Kapısı adlarıyla da anılır. Diyarbakır Kent ve Tanıtım Portalı kapıyı basık kemerli tek girişli bir geçit olarak tanımlar, yapımını 1240–1241 yıllarına tarihler ve Ulu Cami’deki bir kitabede “Su Kapısı” adıyla geçtiğini aktarır. Bu, çevredeki doğu surlarıyla beraber kenti nehir ve Hevsel yönüne bağlayan tarihî eşiktir.\n\n“Yeni Kapıda Atlılar” ve “Yeni Kapı Hançepek” eserlerinde kapı adı doğrudan geçer. İncelenen açık lisanslı arşiv kareleri doğu surlarının farklı kesitlerini gösteriyor; kapı açıklığını kesin olarak tanımlamadıkları için bunları galeriden çıkardık. Türküdeki atlılar ve sevda anlatısı, kapı adını kentin gündelik ulaşım ve sokak belleğiyle buluşturur.',
+      body: 'Yeni Kapı, Diyarbakır surlarının Dicle’ye bakan doğu kapısıdır; Dicle Kapısı ve Su Kapısı adlarıyla da anılır. Diyarbakır Kent ve Tanıtım Portalı kapıyı basık kemerli tek girişli bir geçit olarak tanımlar, yapımını 1240–1241 yıllarına tarihler ve Ulu Cami’deki bir kitabede “Su Kapısı” adıyla geçtiğini aktarır. Bu, çevredeki doğu surlarıyla beraber kenti nehir ve Hevsel yönüne bağlayan tarihî eşiktir.\n\n“Yeni Kapıda Atlılar”, “Yeni Kapı Hançepek” ve “Yeni Kapının Yokuşu” repertuvar eserleri bu durağa bağlanır. İlk iki eserin başlığında Yeni Kapı adı açıkça geçer; üçüncü eser de Yeni Kapı yokuşunu adlandırır. İlişkili türkü kartları ve kaynakları aşağıda gösterilir. Galerideki 2005 fotoğrafı doğu sur hattı dizisindendir; kaynak kapı açıklığını bu karede tanımlamadığı için görsel kapının kendisi olarak sunulmaz.',
       sources: [sources.newGateHistory, sources.unesco, sources.newGate],
     },
-    folkStory: {
-      heading: 'Yeni Kapıda Atlılar’ın anlatılan sevda öyküsü',
-      body: 'Türkü Arşivi’nde aktarılan varyanta göre, varlıklı Nevaf Bey’in kızı Necla ile ailenin yanında çalışan Harun birbirini sever; sınıf farkı ve ailenin itirazı kavuşmalarını güçleştirir. Necla’nın ailesi evliliğe razı olmayınca, Harun’a ulaşması için içine altın saklanmış bir tavuk gönderildiği anlatılır. Harun işareti yanlış anlayıp hediyeyi reddeder; Necla başka biriyle nişanlanır ve bu yanlış anlaşılma ayrılığın dönüm noktası olur.\n\nKaynak, anlatının 1999’da Ankara/Sincan’da Yusuf Tapan’ın eşi ve oğlundan derlendiğini bildirir. Bu, türküye eşlik eden sözlü hikâye varyantıdır.',
-      sources: [sources.newGateOralStory],
-    },
     visualReference: {
-      label: 'Wikimedia Commons · Yeni Kapı arşivi (görüntüler kapıyı doğrulamıyor)',
+      label: 'Wikimedia Commons · Yeni Kapı doğu sur hattı fotoğraf dizisi (kapı açıklığı kesin değil)',
       url: sources.newGate.url,
     },
+    photo: photo(
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Diyarbak%C4%B1r_Outside_walls_East_side_2637_in_2005.jpg?width=1280',
+      'Yeni Kapı yönündeki doğu sur hattından bir görünüm; kaynak bu karede belirli kapı açıklığını ayırt etmiyor',
+      'Dick Osseman (Dosseman)',
+      'CC BY-SA 4.0',
+      'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_East_side_2637_in_2005.jpg',
+      'Kaynak, fotoğrafı Keçi Burcu’ndan doğuya ve kuzeye yürüyüş sırasında çekilen doğu surları dizisine yerleştiriyor; Commons dosyası Yeni Kapı kategorisinde. Görseli kapının kendisi diye tanımlamıyoruz.',
+      'photo',
+      '2005-09-23',
+    ),
+    photos: [photo(
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Diyarb%C4%B1r_Outside_walls_East_side_2638_in_2005.jpg?width=1280',
+      'Yeni Kapı çevresindeki doğu dış surlarının ikinci görünümü, 2005',
+      'Dick Osseman (Dosseman)',
+      'CC BY-SA 4.0',
+      'https://commons.wikimedia.org/wiki/File:Diyarb%C4%B1r_Outside_walls_East_side_2638_in_2005.jpg',
+      'Commons dosyası doğu surlarında Keçi Burcu’ndan kuzeye yürüyüş serisindendir ve Yeni Kapı kategorisindedir. Kaynak kareyi kapı açıklığı olarak doğrulamaz; bu nedenle görsel sur hattı diye etiketlenir.',
+      'photo',
+      '2005-09-23',
+    ),
+    photo(
+      'https://mucadelegazetesicomtr.teimg.com/mucadelegazetesi-com-tr/uploads/2025/07/diyarbakir-surlarinin-yenikapi.jpg',
+      'Mücadele’nin 2025 haberinde yayımlanan Yeni Kapı geçidi; iki yandaki bazalt sur duvarı',
+      'Mücadele Gazetesi · fotoğrafçı belirtilmemiş',
+      'Yayıncıda lisans bilgisi belirtilmemiş',
+      'https://www.mucadelegazetesi.com.tr/diyarbakir-surlarinin-yenikapisi-manzarasiyla-buyuluyor',
+      'Mücadele sayfası bu kareyi “Yenikapı / Diyarbakır Surları” alt yazısıyla yayımlar; haber, yürüyerek geçilen Yeni Kapı’yı ve Dicle-Hevsel yönünü anlatır. Fotoğrafçı ve çekim günü kaynakta verilmemiştir; 1 Temmuz 2025 sayfa yayın tarihidir.',
+      'photo',
+    ),
+    photo(
+      'https://mucadelegazetesicomtr.teimg.com/mucadelegazetesi-com-tr/uploads/2025/07/yenikapinin-eski-fotografi.jpg',
+      'Mücadele haberinde “Yeni Kapı’nın eski fotoğrafı” diye tanımlanan tarihî görünüm',
+      'Mücadele Gazetesi · özgün fotoğrafçı belirtilmemiş',
+      'Yayıncıda lisans bilgisi belirtilmemiş',
+      'https://www.mucadelegazetesi.com.tr/diyarbakir-surlarinin-yenikapisi-manzarasiyla-buyuluyor',
+      'Görsel kaynağı, Mücadele’nin Yeni Kapı haberinde “Yenikapı’nın eski fotoğrafı” alt başlığı altında sunuluyor. Özgün çekim tarihi ve fotoğrafçı belirlenmemiş; kaynak sayfa yalnızca haber tarihini (1 Temmuz 2025) veriyor.',
+      'photo',
+    ),
+
+    ],
   },
   {
     id: 'surici-sokaklari',
@@ -661,6 +727,9 @@ const allPlaces: Place[] = [
     photos: [
       photo('/assets/surici-sokak-02.jpg', 'Suriçi’nde taş döşeli dar sokak ve eski kent dokusu', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_2739_in_2005.jpg', '2005 tarihli Suriçi sokak görünümü. Commons dosyasından web için 1280 px sürüm kullanıldı; yalnızca yeniden boyutlandırıldı.'),
       photo('/assets/surici-sokak-03.jpg', 'Suriçi’nde akşam ışığında taş döşeli sokak, 2025', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_in_2025_1538.jpg', '2025 tarihli sokak görünümü; belirli bir tarihî olay noktası olarak tanımlanmıyor. Commons dosyasından web için 1280 px sürüm kullanıldı; yalnızca yeniden boyutlandırıldı.'),
+      photo('https://commons.wikimedia.org/wiki/Special:FilePath/Diyarbak%C4%B1r_Street_scene_in_Sur_in_2025_1535.jpg?width=1280', 'Suriçi’nde akşam yürüyüşü sırasında kaydedilmiş taş döşeli sokak ve sıcak ışıklar, 2025', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_in_2025_1535.jpg', 'Commons kaydı bu akşam sokak karesini 17 Ekim 2025 tarihli ve Suriçi koordinatlı olarak verir. Belirli bir tarihî yapı veya olay noktası iddiası taşımaz.', 'photo', '2025-10-17'),
+      photo('https://commons.wikimedia.org/wiki/Special:FilePath/Diyarbak%C4%B1r_Street_scene_in_Sur_in_2025_1503.jpg?width=1280', 'Suriçi’nde akşam ışığında taş döşeli sokak ve kediler, 2025', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Street_scene_in_Sur_in_2025_1503.jpg', 'Commons açıklaması akşam yürüyüşündeki taş döşeli sokak, ışık ve kedilerden söz eder; çekim noktası Suriçi’ndedir. Bu genel Suriçi görünümüdür, Hançepek’e özgü olduğu iddia edilmez.', 'photo', '2025-10-16'),
+
     ],
   },
   {
@@ -721,8 +790,37 @@ const allPlaces: Place[] = [
       'https://commons.wikimedia.org/wiki/File:Hevsel_Bah%C3%A7eleri.jpg',
     ),
     photos: [
-      photo('/assets/hevsel-keremank.jpg', 'Hevsel Bahçeleri’nin açık gökyüzü altında vadi görünümü', 'Keremank', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_-_Hevsel_Bah%C3%A7eleri.jpg', '2022 tarihli fotoğraf web için yeniden boyutlandırıldı.'),
+      photo('https://commons.wikimedia.org/wiki/Special:FilePath/Bax%C3%A7ey%C3%AAn_Hewsel%C3%AA_Amed_2010.JPG?width=1280', 'Hevsel Bahçeleri’nin 2010 tarihli geniş peyzaj görünümü', 'MikaelF', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Bax%C3%A7ey%C3%AAn_Hewsel%C3%AA_Amed_2010.JPG', 'Commons açıklaması “Baxçeyên Hewselê, Amed, 2010” der; fotoğrafçı kendi çekimi olarak paylaşmış, CC BY-SA 3.0 lisansı vermiştir.', 'photo', '2010'),
+      photo('/assets/on-gozlu-dehderi.jpg', 'Hevsel Bahçeleri ile On Gözlü Köprü’nün Dicle vadisindeki telefoto görünümü, 2011', 'Dûrzan cîrano', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Dehder%C3%AE.jpg', 'Commons açıklaması Kürtçe “Hevsel Bahçeleri ve On Gözlü Köprü” der. Kare nehir, bahçe peyzajı ve köprüyü birlikte gösterir; kamera konumu köprü üzerindedir.', 'photo', '2011-06-23'),
       photo('/assets/hevsel-bahceleri.jpg', 'Hevsel Bahçeleri ve Dicle vadisinin kültürel peyzajı', 'Radosław Botev', 'CC BY 3.0 PL', 'https://commons.wikimedia.org/wiki/File:Hevsel_Gardens,_Diyarbak%C4%B1r_(1).jpg'),
+      photo('https://commons.wikimedia.org/wiki/Special:FilePath/Hevsel_Gardens,_Diyarbak%C4%B1r_(2).jpg?width=1280', 'Hevsel Bahçeleri’nin Dicle vadisine bakan başka bir yüksek açıdan görünümü, 2022', 'Radosław Botev · Fundacja Nomos', 'CC BY 3.0 PL', 'https://commons.wikimedia.org/wiki/File:Hevsel_Gardens,_Diyarbak%C4%B1r_(2).jpg', 'Commons sayfası Hevsel Bahçeleri başlığını, 22 Temmuz 2022 tarihini, çekim koordinatını ve Fundacja Nomos’un CC BY 3.0 PL lisansını verir.', 'photo', '2022-07-22'),
+      {
+        src: 'https://whc.unesco.org/document/136336',
+        alt: 'Hevsel Bahçeleri ile Kırklar Tepesi’ni aynı karede gösteren UNESCO dosya fotoğrafı, 2013',
+        author: 'Zeynep Sıla Akıncı · Diyarbakır Büyükşehir Belediyesi Alan Yönetim Birimi',
+        license: 'UNESCO nomination file · attribution, no derivatives',
+        licenseUrl: 'https://whc.unesco.org/en/licenses/13',
+        sourceUrl: 'https://whc.unesco.org/en/documents/136336',
+        sourceLabel: 'UNESCO · Hevsel Gardens and Kırklar Hill',
+        note: 'Bu aynı fotoğraf Kırklar Dağı durağında da yer alır; kaynak başlığı iki peyzajı birlikte tanımlar. Atıf verilir, görsel kırpılmaz veya değiştirilmez.',
+        date: '2013-09-16',
+        accessDate: '2026-12-28',
+        mediaType: 'shared',
+      },
+      {
+        src: 'https://whc.unesco.org/document/136319',
+        alt: 'Diyarbakır Kalesi ile Hevsel Bahçeleri’nin geniş panoramik görünümü, 2013',
+        author: 'Maco Vargas · Diyarbakır Büyükşehir Belediyesi',
+        license: 'UNESCO nomination file · attribution, no derivatives',
+        licenseUrl: 'https://whc.unesco.org/en/licenses/13',
+        sourceUrl: 'https://whc.unesco.org/en/documents/136319',
+        sourceLabel: 'UNESCO · Hevsel Gardens and fortress',
+        note: 'UNESCO kaydı fotoğrafı 16 Mayıs 2013 tarihli ve 6144 × 1768 özgün panoramik dosya olarak listeler. Atıf verilir; oranı, kadrajı ve görsel içeriği değiştirilmez.',
+        date: '2013-05-16',
+        accessDate: '2026-12-28',
+        mediaType: 'photo',
+      },
+
     ],
   },
   {
@@ -756,7 +854,9 @@ const allPlaces: Place[] = [
       'Dûrzan cîrano',
       'CC BY-SA 3.0',
       'https://commons.wikimedia.org/wiki/File:Dehder%C3%AE.jpg',
-      'Fotoğraf künyesi On Gözlü Köprü ve Hevsel Bahçeleri’ni birlikte doğrular. Wikimedia Commons dosyasının 1280 × 755 sürümü kullanıldı.',
+      'Fotoğraf künyesi On Gözlü Köprü ve Hevsel Bahçeleri’ni birlikte doğrular. Wikimedia Commons kaydında çekim tarihi 23 Haziran 2011; 1280 × 755 sürümü kullanıldı.',
+      'photo',
+      '2011-06-23',
     ),
     photos: [
       photo(
@@ -775,6 +875,21 @@ const allPlaces: Place[] = [
         'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Ten-Arched_Bridge_View_from_southeast_side_of_Tigris_in_2025_1117.jpg',
         'Commons kaydında çekim tarihi 24 Ekim 2025 olarak verilir. 1600 px web sürümüne yeniden boyutlandırıldı; değişiklik CC BY-SA 4.0 koşullarıyla paylaşılır.',
       ),
+      photo(
+        'https://upload.wikimedia.org/wikipedia/commons/b/bd/OnGozluKopruAksam.jpg',
+        'On Gözlü Köprü’nün akşam ışığında Dicle üzerindeki görünümü',
+        'Vincent Vega',
+        'CC BY-SA 4.0',
+        'https://commons.wikimedia.org/wiki/File:OnGozluKopruAksam.jpg',
+        'Wikimedia Commons kaydında fotoğrafçı Vincent Vega ve çekim tarihi 25 Haziran 2021 olarak belirtilir. Kaydın koordinatı köprü üzerindedir.',
+        'photo',
+        '2021-06-25',
+      ),
+      photo('https://commons.wikimedia.org/wiki/Special:FilePath/Diyarbak%C4%B1r_Ten-Arched_Bridge_View_from_east_in_2025_9136.jpg?width=1280', 'On Gözlü Köprü’nün doğu kıyısından 2025 gündüz görünümü; köprü üstündeki ziyaretçiler de kadraja giriyor', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Ten-Arched_Bridge_View_from_east_in_2025_9136.jpg', 'Commons kaydı doğu kıyısından çekimi, ziyaretçi gruplarını, 24 Ekim 2025 tarihini ve 37.887195, 40.230050 kamera konumunu veriyor. Bu açı galerideki güneydoğu kıyısı karesinden ayrıdır.', 'photo', '2025-10-24'),
+      photo('https://commons.wikimedia.org/wiki/Special:FilePath/DiyarbakirOnGozluKopruGece.jpg?width=1280', 'On Gözlü Köprü’nün gece görünümü, 2020', 'Chansey', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:DiyarbakirOnGozluKopruGece.jpg', 'Commons başlığı On Gözlü Köprü’yü gece görünümü olarak tanımlar; fotoğraf 17 Ekim 2020 tarihlidir. Dosya sayfasında eser sahibi Chansey, yükleyen hesap Vincent Vega olarak görünür.', 'photo', '2020-10-17'),
+      photo('https://commons.wikimedia.org/wiki/Special:FilePath/Dicle_Bridge%2C_2016.jpg?width=1280', 'On Gözlü Köprü’nün Dicle üzerindeki gündüz görünümü, 2016', 'Hedda Gabler', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Dicle_Bridge,_2016.jpg', 'Commons açıklaması fotoğrafı Diyarbakır’daki On Gözlü Köprü olarak adlandırır; çekim noktası 37.887178, 40.228893 ve OSM way 109232995 ile eşleşir. 1280 px web sürümü kullanılır.', 'photo', '2016-09-04'),
+      photo('https://commons.wikimedia.org/wiki/Special:FilePath/Dicle_Bridge.jpg?width=1280', 'On Gözlü Köprü’nün Dicle üzerinden yandan görünümü, 2016', 'Cemallamec', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Dicle_Bridge.jpg', 'Commons kaydı fotoğrafı Dicle Bridge / On Gözlü Köprü olarak tanımlar; 19 Temmuz 2016 tarihli özgün çekim, 1280 px web sürümü. Bu, galerideki Hedda Gabler karesinden ayrı bir fotoğraftır.', 'photo', '2016-07-19'),
+
     ],
   },
   {
@@ -782,9 +897,9 @@ const allPlaces: Place[] = [
     name: 'Dicle Nehri',
     shortName: 'Dicle Nehri',
     district: 'Sur · Hevsel Vadisi',
-    coordinates: [37.9273066, 40.247941],
-    coordinateSource: { label: 'OpenStreetMap · Dicle kıyısındaki yaya patikası · way 1471689683', url: 'https://www.openstreetmap.org/way/1471689683' },
-    coordinateNote: 'Harita işareti Dicle kıyısına yakın yaya erişim noktasını gösterir.',
+    coordinates: [37.8876, 40.2301],
+    coordinateSource: osmCoordinate([37.8876, 40.2301]),
+    coordinateNote: 'Yaklaşık atlas odağı: Dicle kıyısında, On Gözlü Köprü yakınındaki erişim alanı. Nehir yatağı çizgisel/alan unsurudur; pin kesin kıyı girişi değildir.',
     category: 'DOG',
     tags: ['akarsu', 'Dicle Vadisi', 'Hevsel', 'türkü belleği'],
     summary: 'Diyarbakır’ın doğu yakasında akan, kent ve Hevsel peyzajını biçimlendiren nehir.',
@@ -802,6 +917,7 @@ const allPlaces: Place[] = [
     photos: [
       photo('/assets/dicle-01-commons.jpg', 'Dicle Nehri, vadi ve tarihî köprü görünümü', 'David Stanley', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:The_Tigris_River_(6526105001).jpg'),
       photo('/assets/dicle-03-commons.jpg', 'Dicle Nehri’nin köprü karşısından gün batımına yakın görünümü', 'Kaya Elifnur 72', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Dicle_Nehri_(_Diyarbak%C4%B1r_).jpg'),
+      photo('https://commons.wikimedia.org/wiki/Special:FilePath/Dicle_K%C3%B6pr%C3%BCs%C3%BC%27nden_Dicle_Nehri%27ne_bak%C4%B1%C5%9F.png?width=1280', 'Dicle Köprüsü üzerinden nehre bakan 2024 panoraması', 'KediÇobanı (Commons künyesi; EXIF’te Mehmet Demirci)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Dicle_K%C3%B6pr%C3%BCs%C3%BC%27nden_Dicle_Nehri%27ne_bak%C4%B1%C5%9F.png', 'Commons açıklaması panoramayı Dicle Köprüsü’nden Dicle Nehri’ne bakış olarak adlandırır. Fotoğraf 10 Ağustos 2024 tarihli; Commons yazar alanı KediÇobanı, EXIF ise Mehmet Demirci adını verir. Panoramanın özgün oranını korumak için web sürümü kullanılır.', 'photo', '2024-08-10'),
     ],
   },
   {
@@ -829,6 +945,8 @@ const allPlaces: Place[] = [
     photos: [
       photo('/assets/gazi-kosku.jpg', 'Gazi Köşkü bahçesi ve çevresindeki taş duvar', 'Vincent Vega', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:GaziKoskuBahcesi.jpg'),
       photo('/assets/gazi-kosku-ic.jpg', 'Gazi Köşkü’nün geleneksel oturma düzeni sergilenen iç mekânı', 'Cemallamec', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Gazi_Pavillion_2.jpg'),
+      photo('https://commons.wikimedia.org/wiki/Special:FilePath/GaziKoskuAtaturkHeykeli.jpg?width=960', 'Gazi Köşkü bahçesindeki Atatürk heykeli, 2021', 'Vincent Vega', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:GaziKoskuAtaturkHeykeli.jpg', 'Commons kaydı fotoğrafı Gazi Köşkü bahçesindeki heykel olarak adlandırır; ana yapı fotoğrafı yerine bahçedeki ayrı bir ayrıntıyı gösterir.', 'photo', '2021-03-13'),
+      photo('https://commons.wikimedia.org/wiki/Special:FilePath/GaziKoskundenDiyarbakirSurlari.jpg?width=1280', 'Gazi Köşkü’nden Diyarbakır surlarına bakan 2021 tarihli görünüm', 'Vincent Vega', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:GaziKoskundenDiyarbakirSurlari.jpg', 'Commons başlığı ve açıklaması bu görünümün Gazi Köşkü’nden Diyarbakır surlarına baktığını söyler; tarihî köşkün manzara ilişkisini gösterir.', 'photo', '2021-03-13'),
     ],
   },
   {
@@ -844,7 +962,7 @@ const allPlaces: Place[] = [
     summary: 'Dicle Vadisi’ndeki doğal ve ziyaret belleği; adı Suzan Suzi türküsünde doğrudan geçer.',
     story: {
       heading: 'Dicle kıyısında bir doğal ve kültürel peyzaj',
-      body: 'Kırklar Dağı, Diyarbakır’ın güneybatısında Dicle kıyısı ve Hevsel peyzajına bakan doğal bir yükseltidir. Dağın önemi, Kırklar Ziyareti çevresinde gelişen inanç belleği, Dicle Vadisi’ndeki konumu ve adını doğrudan taşıyan türküyle şekillenir. Haritadaki işaret, dağlık alanın ve ziyaret çevresinin temsilî merkezini gösterir.',
+      body: 'Kırklar Dağı, Diyarbakır kent merkezinin güneyinde, Dicle kıyısı ve Hevsel peyzajına bakan doğal bir yükseltidir. Dağın önemi, Kırklar Ziyareti çevresinde gelişen inanç belleği, Dicle Vadisi’ndeki konumu ve adını doğrudan taşıyan türküyle şekillenir. Haritadaki işaret, dağlık alanın ve ziyaret çevresinin temsilî merkezini gösterir.',
       sources: [sources.kirklarLegendAnalysis, sources.kirklarThesis, sources.guvenThesis],
     },
     folkStory: {
@@ -853,14 +971,74 @@ const allPlaces: Place[] = [
       sources: [sources.kirklarLegendAnalysis, sources.kirklarFolkloreStudy, sources.kirklarThesis, sources.guvenThesis],
     },
     photo: {
-      src: '/assets/kirklar-hevsel-unesco.webp',
-      alt: 'Hevsel Bahçeleri ve Dicle Vadisi önünde Kırklar Dağı, UNESCO fotoğrafı',
+      src: 'https://whc.unesco.org/document/136336',
+      alt: 'Hevsel Bahçeleri’nin üzerinde Kırklar Tepesi; UNESCO dosyasında 16 Eylül 2013 tarihli görünüm',
       author: 'Zeynep Sıla Akıncı',
-      license: 'UNESCO adaylık dosyası · atıf, NoDerivatives',
-      licenseUrl: sources.kirklarPhoto.url,
-      sourceUrl: sources.kirklarPhoto.url,
-      note: '© Diyarbakır Metropolitan Municipality – Site Management Unit. UNESCO’nun sunduğu 1000 × 571 dosya aynen kullanıldı; kırpılmadı, yeniden boyutlandırılmadı veya düzenlenmedi.',
+      license: 'UNESCO nomination file · attribution, no derivatives',
+      licenseUrl: 'https://whc.unesco.org/en/licenses/13',
+      sourceUrl: 'https://whc.unesco.org/en/documents/136336',
+      note: 'UNESCO kaydı fotoğrafı 16.09.2013 tarihli, telif sahibini Diyarbakır Büyükşehir Belediyesi · Alan Yönetim Birimi olarak verir. Yeniden kullanım koşulu atıf ve değişiklik yapmama; görsel özgün oranında ve kırpılmadan gösterilir.',
+      date: '2013-09-16',
+      accessDate: '2026-12-28',
+      mediaType: 'shared',
     },
+    photos: [photo(
+      'https://cdn.diyarbakiryenigun.com/news/16281.jpg',
+      'Kırklar Dağı eteğindeki Dicle Vadisi’nin gece ışıklandırılmış görünümü, 2021',
+      'Diyarbakır Yenigün · fotoğrafçı belirtilmemiş',
+      'Yayıncıda ayrıca lisans bilgisi verilmemiş',
+      'https://diyarbakiryenigun.com/kultur-sanat/dicle-vadisi-isil-isil-91849h',
+      'Diyarbakır Yenigün haberi görüntüyü Kırklar Dağı eteklerindeki Dicle Vadi Parkı ve On Gözlü Köprü–Kırklar Dağı arasındaki alanın gece aydınlatmasıyla ilişkilendirir. Fotoğrafçı ve yeniden kullanım lisansı kaynakta belirtilmemiştir; kare dağın kendisinin yakın planı değil, eteklerindeki vadinin gece görünümüdür.',
+      'photo',
+      '2021-09-08',
+    ),
+    photo(
+      'https://www.diyarbakir.net/cropImages/1280x/olds/diyarbakir-net/uploads/2024/04/krklar-dagi.png',
+      'Diyarbakir.net’in 2024 tarihli Kırklar Dağı haberinde yer alan dağ fotoğrafı; kaynakta çekim açısı ayrıca tarif edilmemiş',
+      'Diyarbakir.net · fotoğrafçı belirtilmemiş',
+      'Yayıncıda lisans bilgisi belirtilmemiş',
+      'https://www.diyarbakir.net/kesfet/diyarbakirin-efsanevi-mekani-kirklar-dagi/754',
+      'Haber gövdesindeki görsel Kırklar Dağı başlığı altında yayımlanmış. Çekim tarihi, fotoğrafçı ve yeniden kullanım lisansı sayfada belirtilmiyor.',
+      'photo',
+    ),
+    photo(
+      'https://www.diyarbakir.net/olds/diyarbakir-net/uploads/2024/04/krklardagi.webp',
+      'Diyarbakir.net haberindeki ikinci Kırklar Dağı görseli; kaynakta çekim açısı ayrıca tarif edilmemiş',
+      'Diyarbakir.net · fotoğrafçı belirtilmemiş',
+      'Yayıncıda lisans bilgisi belirtilmemiş',
+      'https://www.diyarbakir.net/kesfet/diyarbakirin-efsanevi-mekani-kirklar-dagi/754',
+      'Haber sayfası bu görseli Kırklar Dağı başlığıyla sunuyor. Çekim tarihi, fotoğrafçı ve yeniden kullanım lisansı sayfada belirtilmiyor.',
+      'photo',
+    ),
+    photo(
+      'https://image.dha.com.tr/i/dha/75/0x410/694104488f72787d050c4bae.jpg',
+      'DHA’nın 16 Aralık 2025 tarihli haberinde yer alan Dicle Vadisi sisi; metin Kırklar Dağı’nın kısmen görünür kaldığını bildiriyor',
+      'Seyfettin Eken ve Selim Kaya · DHA haber/kamera künyesi',
+      'Yayıncıda lisans bilgisi belirtilmemiş',
+      'https://www.dha.com.tr/yerel-haberler/diyarbakir/dicle-vadisinde-sis-manzarasi-2778541',
+      'DHA haber metni sisli Dicle Vadisi’nde Hevsel, Kırklar Dağı ve On Gözlü Köprü’yü birlikte anıyor; Kırklar’ın bir bölümünün sis altında kaldığını söylüyor. Bu, dağın yakın planı değil, ortak vadi görünümüdür. Haber 16 Aralık 2025 tarihli; fotoğrafın çekim günü ayrıca belirtilmemiş, yeniden kullanım lisansı da sayfada verilmemiş.',
+      'photo',
+    ),
+
+    photo(
+      'https://img.gazeteduvar.com.tr/2/850/479/storage/files/images/2022/01/08/kirklar-9QGL_cover.jpg',
+      'Kırklar Dağı, Dicle ve On Gözlü Köprü çevresini gösteren 2022 tarihli vadi görünümü',
+      'Gazete Duvar · fotoğrafçı belirtilmemiş',
+      'Yayıncıda lisans bilgisi belirtilmemiş',
+      'https://www.gazeteduvar.com.tr/kirklar-dagina-devlet-bahceli-hatira-ormani-haber-1548397',
+      'Gazete Duvar’ın 8 Ocak 2022 tarihli haberi Kırklar Dağı’nı konu alıyor. Kaynak sayfasındaki görsel köprü ve çevre yükseltisini birlikte gösteriyor; fotoğrafçı ve fotoğrafın çekim günü ayrıca belirtilmemiş.',
+      'photo',
+    ),
+    photo(
+      'https://www.tigrishaber.com/d/news/109116.jpg',
+      'Kırklar Dağı, On Gözlü Köprü ve Dicle kıyısındaki park alanının yüksek açıdan görünümü',
+      'Tigris Haber · fotoğrafçı belirtilmemiş',
+      'Yayıncıda lisans bilgisi belirtilmemiş',
+      'https://www.tigrishaber.com/diyarbakir-kirklar-daginda-alt-yapi-calismalari-basladi-72556h.htm',
+      'Tigris Haber’in Kırklar Dağı altyapı çalışmaları haberinde yayımlanan yüksek açı. Kare köprüye ve çevre parkına bakıyor; çekim günü ve fotoğrafçı adı sayfada ayrıca verilmemiş.',
+      'photo',
+    ),
+  ],
   },
   {
     id: 'ic-kale', name: 'İçkale · Amida Höyük', shortName: 'İçkale', district: 'Sur · İçkale',
@@ -917,7 +1095,7 @@ const allPlaces: Place[] = [
     folkStory: {
       heading: 'Avlu kuyusundan çıkarıldığı söylenen sülükler',
       body: 'Hanla ilgili yerel anlatı, avludaki kuyudan tedavi amacıyla kullanılan sülüklerin çıkarıldığını ve “Sülüklü Han” adının buradan geldiğini söyler. Anlatı yapının adını açıklayan kent belleği unsurudur; bugün erişilebilen kaynaklar kuyunun geçmişte hangi hastalıklarda, kimlerce ve ne kadar süre kullanıldığını bağımsız kayıtlarla doğrulamıyor. Bu yüzden hikâye, yapı tarihiyle aynı kesinlikte sunulmuyor.',
-      sources: [sources.suluklu, { label: 'MEB okul dergisi · Sülüklü Han adı ve kuyu anlatısı', url: 'https://yuzuncuyilio.meb.k12.tr/meb_iys_dosyalar/21/17/708533/dosyalar/2019_05/26141109_okul_dergisi.pdf#page=18' }],
+      sources: [sources.suluklu],
     },
     photo: photo('/assets/suluklu-han.jpg', 'Diyarbakır Sülüklü Han’ın tarihî avlusu', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_S%C3%BCl%C3%BCkl%C3%BC_Han_7926.jpg'),
     photos: [photo('/assets/suluklu-han-02.jpg', 'Sülüklü Han’ın 2010 yılında kaydedilmiş avlu görünümü', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_S%C3%BCl%C3%BCkl%C3%BC_Han_7925.jpg')],
@@ -993,7 +1171,35 @@ const allPlaces: Place[] = [
     photo: photo('/assets/karacadag-zanga.jpg', 'Karacadağ’daki Zanga kaya oluşumunun doğal görünümü', 'MikaelF', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Zanga_Qerejdax%C3%AA.jpg', 'Wikimedia Commons dosya sayfası fotoğrafı Karacadağ kategorisinde listeler.'),
     photos: [
       photo('/assets/karacadag-nature-wall.jpg', 'Karacadağ’daki volkanik taşlı doğal peyzaj', 'Mahmud2182', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Nature_stone_wall.jpg', 'Commons açıklamasında Karaca Dağ, Diyarbakır olarak tanımlanır.'),
-      photo('/assets/karacadag-blick-nach-osten.jpg', 'Karapınar yönünden Karacadağ volkanik sırtlarına bakış', 'Christian1311', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Karap%C4%B1nar;_Blick_nach_Osten_auf_Karacada%C4%9F-Berge.JPG', 'Dosya başlığı Karacadağ dağlarını ve volkanik krater sırtını tanımlar.'),
+      photo(
+        'https://www.rudaw.net/Library/Assets/Gallery/Photos/Photos2025/Jan-2025/others/berf-24022025/berf-24022025%20%281%29.jpg',
+        'Karacadağ Kayak Merkezi’nde kar üstünde kızak kayan ziyaretçiler, 24 Şubat 2025',
+        'Rûdaw · fotoğrafçı adı belirtilmemiş',
+        'Yayıncıda ayrıca lisans bilgisi verilmemiş',
+        'https://www.rudaw.net/turkish/kurdistan/240220253',
+        'Rûdaw’ın fotoğraf galerisi Karacadağ Kayak Merkezi’nde kar sonrası ziyaretçi yoğunluğunu ve karlı pistteki kızakçıları gösterir. Fotoğrafçı adı ve yeniden kullanım lisansı sayfada belirtilmemiştir.',
+        'photo',
+        '2025-02-24',
+      ),
+      photo(
+        'https://urfahizmet.com/wp-content/uploads/2025/02/IMG-20250214-WA0054.jpg',
+        'Urfa Hizmet’in kar ve kayak haberi içinde yayımlanan kızak sırası ve karlı pist görüntüsü',
+        'Urfa Hizmet HABER · fotoğrafçı belirtilmemiş',
+        'Yayıncıda lisans bilgisi belirtilmemiş',
+        'https://urfahizmet.com/karacadag-kayak-merkezinde-kar-sevinci.html',
+        'Haberdeki farklı bir fotoğraf karesi; kızaklara oturan ziyaretçileri ve kar yağışı altındaki pist alanını gösteriyor. Makale 14 Şubat 2025 tarihli; fotoğrafın çekim günü, fotoğrafçı ve yeniden kullanım lisansı yayıncıda belirtilmiyor.',
+        'photo',
+      ),
+      photo(
+        'https://urfahizmet.com/wp-content/uploads/2025/02/IMG-20250214-WA0060.jpg',
+        'Urfa Hizmet’in kar ve kayak haberi içinde yayımlanan açık pistte kızak kullanan ziyaretçiler',
+        'Urfa Hizmet HABER · fotoğrafçı belirtilmemiş',
+        'Yayıncıda lisans bilgisi belirtilmemiş',
+        'https://urfahizmet.com/karacadag-kayak-merkezinde-kar-sevinci.html',
+        'Haberdeki ikinci ayrı kış karesi; açık alandaki kızakçıları ve kayak merkezi çevresini gösteriyor. Makale 14 Şubat 2025 tarihli; fotoğrafın çekim günü, fotoğrafçı ve yeniden kullanım lisansı yayıncıda belirtilmiyor.',
+        'photo',
+      ),
+
     ],
   },
   {
@@ -1035,6 +1241,60 @@ const allPlaces: Place[] = [
     },
     photo: photo('/assets/meryem-ana-kilisesi.jpg', 'Diyarbakır Meryem Ana Süryani Kadim Kilisesi’nin taş cephe ve girişi', 'Dosseman', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Virgin_Mary_Church_2909.jpg'),
   },
+  {
+    id: 'dort-ayakli-minare', name: 'Dört Ayaklı Minare · Şeyh Mutahhar Camii', shortName: 'Dört Ayaklı Minare', district: 'Sur · Savaş Mahallesi',
+    coordinates: [37.91064, 40.23765], coordinateSource: { label: 'OpenStreetMap · Şeyh Mutahhar Camii alanı · way 302866276', url: 'https://www.openstreetmap.org/way/302866276' },
+    coordinateNote: 'OpenStreetMap’teki cami alanı koordinatı; minarenin ayrı noktasını değil, cami ve minare alanını yaklaşık olarak gösterir.',
+    category: 'KUL', tags: ['Akkoyunlu', 'cami', 'minare', 'taş mimari'],
+    summary: 'Şeyh Mutahhar Camii’nin dört sütun üzerinde yükselen minaresi.',
+    story: {
+      heading: 'Şeyh Mutahhar Camii’nin dört sütunlu minaresi',
+      body: 'Kültür ve Turizm Bakanlığı, yapıyı Şeyh Mutahhar Camii adıyla kaydeder ve minaresinin kaideden külaha kadar taş bezemelerle işlendiğini belirtir. GAP Bölgesi Turizm Master Planı, minarenin dört sütun üzerine oturduğunu ve halk arasında Dört Ayaklı Minare diye bilindiğini aktarır. Tarihlendirme ve banilik hakkındaki yayınlar farklılaşabildiğinden burada kesin yıl iddiası kurulmamıştır.',
+      sources: [sources.fourPillaredMinaret],
+    },
+    photo: photo(
+      'https://commons.wikimedia.org/wiki/Special:FilePath/D%C3%B6rt_Ayakl%C4%B1_Minare.jpg?width=1280',
+      'Dört Ayaklı Minare’yi tarihî kent dokusu içinde gösteren 2022 tarihli görünüm',
+      'H.H.ALMAS',
+      'CC BY-SA 4.0',
+      'https://commons.wikimedia.org/wiki/File:D%C3%B6rt_Ayakl%C4%B1_Minare.jpg',
+      'Commons künyesi dosyayı Dört Ayaklı Minare olarak tanımlar. Görüntü yapının sokak içindeki konumunu ve çevresini birlikte gösterir; özgün çözünürlük kaynağa aittir.',
+      'photo',
+      '2022-10-04',
+    ),
+    photos: [
+      photo(
+        'https://commons.wikimedia.org/wiki/Special:FilePath/Diyarbak%C4%B1r_Sheikh_Matar_Mosque_2812.jpg?width=1280',
+        'Dört ayaklı minareyi dört sütunu ve cami cephesiyle gösteren 2005 tarihli fotoğraf',
+        'Dick Osseman (Dosseman)',
+        'CC BY-SA 4.0',
+        'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Sheikh_Matar_Mosque_2812.jpg',
+        'Fotoğraf sayfasındaki açıklama minareyi dört sütun üzerinde açıkça tanımlar; kaynak sayfası çekim tarihini, fotoğrafçıyı ve lisansı verir.',
+        'photo',
+        '2005-09-24',
+      ),
+      photo(
+        'https://commons.wikimedia.org/wiki/Special:FilePath/Diyarbakir-Four_Legs_Minaret.jpeg?width=960',
+        'Dört Ayaklı Minare’nin 2009 tarihli sokak görünümü',
+        'Hansm (Wikivoyage Shared)',
+        'CC BY-SA 3.0',
+        'https://commons.wikimedia.org/wiki/File:Diyarbakir-Four_Legs_Minaret.jpeg',
+        'Kaynak sayfası anıtı açıkça tanımlar; özgün dosya 2009-08-18 tarihli olarak künyelenmiştir.',
+        'photo',
+        '2009-08-18',
+      ),
+      photo(
+        'https://commons.wikimedia.org/wiki/Special:FilePath/Diyarbak%C4%B1r_Sheikh_Matar_Mosque_Minaret_in_2024_7019.jpg?width=1280',
+        'Dört Ayaklı Minare’nin yan yüzündeki yazıyı gösteren yakın ayrıntı, 2024',
+        'Dick Osseman (Dosseman)',
+        'CC BY-SA 4.0',
+        'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Sheikh_Matar_Mosque_Minaret_in_2024_7019.jpg',
+        'Commons açıklaması minarenin yan yüzündeki yazıyı belirtir; kaynak koordinatı atlasın minare işaretiyle birkaç metre içindedir.',
+        'photo',
+        '2024-10-12',
+      ),
+    ],
+  },
 ];
 
 const allSongs: Song[] = [
@@ -1056,9 +1316,9 @@ const allSongs: Song[] = [
     ],
     placeLinks: [
       { placeId: 'kirklar', status: 'başlıkta açıkça geçiyor', confidence: 'yüksek', evidence: 'Kırklar Dağı adı türkü başlığında geçer.' },
-      { placeId: 'on-gozlu', status: 'sözlü anlatı bağı', confidence: 'düşük', evidence: 'Suzan Suzi rivayetinin bir kolu, Suzi’nin Dicle’de On Gözlü Köprü yakınında boğulduğunu anlatır.' },
+      { placeId: 'on-gozlu', status: 'sözlü anlatı bağı', confidence: 'orta', evidence: 'On Gözlü Köprü yakınındaki ölüm yalnızca Suzan Suzi halk rivayetinin bir kolunda anlatılır; bağımsız olay kaydı olarak doğrulanmadı.' },
     ],
-      sources: [sources.kirklarLegendAnalysis, sources.kirklarFolkloreStudy, sources.kirklarThesis, sources.guvenThesis, sources.suzanMusic, sources.erdag, sources.repertoireIndex],
+      sources: [sources.kirklarLegendAnalysis, sources.kirklarFolkloreStudy, sources.kirklarThesis, sources.guvenThesis, sources.suzanMusic, sources.erdag],
   },
   {
     id: 'mardin-kapi',
@@ -1066,12 +1326,12 @@ const allSongs: Song[] = [
     repertory: 'TRT repertuvarı · no. 2200 · Diyarbakır · kaynak kişi: Celal Güzelses',
     performer: 'Arzu Kuş',
     recording: 'TRT Radyo · Ankara Radyosu Radyo Sanatçıları Türk Halk Müziği Konseri · 2015',
-    compositionCredit: 'Eser: geleneksel · bu kayıt çağdaş bir yorumdur; beste künyesi için repertuvar kaydı esas alınır.',
+    compositionCredit: 'Beste ve söz künyeleri kaynaklarda farklı aktarılıyor; kesin besteci ve söz yazarı doğrulanamadı.',
     audioId: '0gnfulgFbng',
     audioUrl: sources.mardinMusic.url,
     storyHeading: 'Varyantlar, diller ve sözlü anlatı',
-    story: 'İstanbul Teknik Üniversitesi’nde yayımlanan müzikoloji çalışması, türkünün Türkçe varyantını Süryanice “Tarço d-Marde Şaynoyo” söyleyişiyle birlikte ele alır ve bu söyleyişi “Dağ Kapının Taşları” anlamıyla açıklar. Başlık ve farklı dildeki varyantlar, Diyarbakır’ın çok dilli kent belleğinin eserdeki izleridir.\n\nRecep Serttaş ile Güle’ye ilişkin anlatıda, Hançepek’te kunduracılık yapan Recep’in müşterisinin kızı Güle’ye tutulduğu, ayakkabısını evlerine teslim ederken onunla göz göze geldiği ve yaşadığı karşılıksız sevdayı türküye dönüştürdüğü söylenir. Arkadaşlarının türküyü Celal Güzelses’e tanıttığı, Recep’in daha sonra Diyarbakır’dan ayrılıp geri döndüğü ve öldüğü de bu sözlü öyküde yer alır. Vedat Güldoğan’ın aktardığı 2001 derlemesinde bu hikâye Ferman ve Hüsnü İpekçi’den alınmıştır. Türkü adı, Mardin Kapı ve diğer kent kapılarını anarak bu sevda anlatısını Diyarbakır’ın tarihî kent dokusuna bağlar.',
-    storySources: [sources.mardinOralHistory],
+    story: 'İTÜ’de yayımlanan müzikoloji çalışması, türkünün Türkçe varyantını Süryanice “Tarço d-Marde Şaynoyo” söyleyişiyle birlikte ele alır. Çalışma bu varyant adını “Dağ kapının taşları” diye çevirir ve Türkçe sözlerdeki kapı adlarıyla karşılaştırır.\n\nRepertükül’de aktarılan Recep Serttaş ile Güle’nin sevda öyküsü sözlü anlatı olarak kaydedilmiştir; bağımsız tarihî belgeyle doğrulanmış değildir. Beste ve söz sahipliği konusunda kaynak künyeleri birbiriyle tam uyuşmadığından bu sayfa belirli bir besteci iddiası kurmaz.',
+    storySources: [sources.mardinSuryaniStudy, sources.mardinOralHistory, sources.mardinComposerCredit],
     placeLinks: [
       { placeId: 'mardin-kapi', status: 'başlıkta açıkça geçiyor', confidence: 'yüksek', evidence: 'Mardin Kapı adı TRT repertuvarındaki eser başlığında açıkça yer alır.' },
     ],
@@ -1083,8 +1343,9 @@ const allSongs: Song[] = [
     alternateTitle: 'Geyik Avı',
     repertory: 'TRT Türk Halk Müziği repertuvarı · no. 2194 · Diyarbakır · kaynak kişi: Celal Güzelses',
     performer: 'Celal Güzelses · Zülküf Altan',
-    recording: 'Türkü Arşivi · repertuvar no. 2194 için iki dış kayıt sayfası',
-    audioUrl: sources.geyikAvinaArchive.url!,
+    recording: 'Diyarbakır Valiliği · TRT Arşiv kaydı',
+    audioId: 'CncjW6l3c5I',
+    audioUrl: sources.geyikAvinaMusic.url!,
     storyHeading: 'Karacadağ’a uzanan av ve kardeş acısı',
     story: 'Repertükül’de Vedat Güldoğan’a atfedilen derleme anlatısına göre, Diyarbakırlı bir avcı topluluğu hafta sonu Karacadağ’a gider. Geyik sürüsünün peşindeki av sırasında Halil’in tüfeğinden çıkan kurşun ağabeyi Ramazan’ı ölümcül biçimde yaralar. Ramazan’ın cenazesi Diyarbakır’a getirilir; aylar sonra aile Halil’den dul kalan yengesiyle evlenmesini ister. Halil bunu kabul etmez, yengesiyle kardeşlik bağını korur ve sonunda kentten ayrılır. Derleme, kardeş acısını ve geride kalanların yasını türkünün anlatısıyla ilişkilendirir. Bu sözlü hikâye, Seniha Güran’dan derlendiği belirtilen anlatı koludur.',
     storySources: [sources.geyikAvinaRecord, sources.contentAnalysisThesis],
@@ -1092,9 +1353,9 @@ const allSongs: Song[] = [
       { heading: 'Akademik içerik çözümlemesi', body: 'İçerik analizi çalışması av ve yaralanma imgelerini sevda ile etkilenme duygusunun mecazlı anlatımı olarak yorumlar. Bu okuma, Repertükül’de aktarılan kardeş acısı anlatısından ayrıdır.', certainty: 'Çimen Kaçmaz’ın türkü içerik analizi.', sources: [sources.contentAnalysisThesis] },
     ],
     placeLinks: [
-      { placeId: 'karacadag', status: 'sözlü anlatı bağı', confidence: 'yüksek', evidence: 'Repertükül no. 2194 için aktarılan derleme anlatısı avcı grubunun Karacadağ’a gittiğini açıkça söyler; bu, türkü hikâyesidir.' },
+      { placeId: 'karacadag', status: 'sözlü anlatı bağı', confidence: 'orta', evidence: 'Karacadağ bağlantısı yalnızca Repertükül’de aktarılan sözlü hikâyede geçer; türkü başlığı ve sözleri belirli bir dağ adı vermiyor.' },
     ],
-    sources: [sources.geyikAvinaRecord, sources.contentAnalysisThesis, sources.geyikAvinaArchive, sources.geyikAvinaMusic, sources.erdag],
+    sources: [sources.geyikAvinaRecord, sources.contentAnalysisThesis, sources.geyikAvinaMusic, sources.erdag],
   },
   {
     id: 'haram-sudan-atladim',
@@ -1112,7 +1373,7 @@ const allSongs: Song[] = [
       { heading: 'Haramsu geleneği', body: 'Diyarbakır’da Tarım dergisindeki yerel kültür aktarımı, dileği olan kadın ve kızların çarşamba günleri Haramsu kanallarından atladığını anlatır. Aynı kaynak, kanalın Mardin Kapı ile Urfa Kapı arasındaki akışını, Yedikardeş Burcu yakınında sur dışına çıkışını ve suyunun bir bölümünün Hevsel bahçelerini sulamasını kaydeder.', certainty: 'Diyarbakır İl Tarım ve Orman Müdürlüğü dergisindeki folklor ve kent tarihi anlatısı.', sources: [sources.hevselFolklore, sources.haramsuFolkloreStudy] },
     ],
     placeLinks: [
-      { placeId: 'mardin-kapi', status: 'sözlü anlatı bağı', confidence: 'yüksek', evidence: 'Türkü Haramsu ile Urfa Kapı’yı anar; yerel kaynak Haramsu kanalını Mardin Kapı’dan Urfa Kapı yönüne uzanan eski kent su ağı içinde açıklar.' },
+      { placeId: 'mardin-kapi', status: 'bağlamsal durak', confidence: 'düşük', evidence: 'Türkü Urfa Kapı’yı ve Haramsu’yu anar. Mardin Kapı bağlantısı, Haramsu kanalının su ağına dair dolaylı coğrafi çıkarımdır; sözlerde Mardin Kapı geçmez.' },
     ],
     sources: [sources.contentAnalysisThesis, sources.haramsuSong, sources.haramsuFolkloreStudy, sources.hevselFolklore, sources.haramsuMusic],
   },
@@ -1120,20 +1381,20 @@ const allSongs: Song[] = [
     id: 'yeni-kapi',
     title: 'Yeni Kapıda Atlılar',
     repertory: 'TRT repertuvarı · no. 3022 · Diyarbakır',
-    performer: 'Oğuz Aksaç',
-    recording: 'Amazon Music · Ahenk Müzik kataloğu',
-    audioUrl: sources.newGateAmazonMusic.url,
-    storyHeading: 'Necla ile Harun anlatısı ve türküde kalan nişan sözü',
-    story: 'Türkü Arşivi’nde aktarılan sözlü varyant, varlıklı Nevaf Bey’in kızı Necla ile ailesinin yanında çalışan Harun’un birbirini sevdiğini anlatır. Ailenin sınıf farkı nedeniyle evliliğe karşı çıktığı, Harun’a ulaşması için içine altın saklanmış bir tavuk gönderildiği söylenir. Harun işareti anlayamayınca hediyeyi reddeder; Necla başka biriyle nişanlanır. Bu yanlış anlaşılma, anlatıda ayrılığın dönüm noktası olur.\n\nKaynak, öykünün Vedat Güldoğan tarafından 1999’da Ankara/Sincan’da Yusuf Tapan’ın eşi ve oğlundan derlendiğini bildirir.',
-    storySources: [sources.newGateOralStory],
+    performer: 'Oğuz Aksaç (Ahenk Müzik kaydı); gömülü TRT Radyo alternatifi Şeyhmus Esenkuş',
+    recording: 'TRT Radyo · Şeyhmus Esenkuş (resmî alternatif icra)',
+    audioId: 'cgZnFlEvzT8',
+    audioUrl: sources.newGateOfficialVideo.url,
+    storyHeading: 'Yeni Kapı adı ve türkü anlatısı',
+    story: 'TRT repertuvarında Diyarbakır yöresine kaydedilen eserin başlığı Yeni Kapı’yı açıkça anar. Başlıkta atlılar geçse de, eldeki güvenilir repertuvar ve akademik kaynaklar belirli kişileri, yaşanmış bir olayı ya da gerçek bir atlı güzergâhını doğrulamıyor. Bu nedenle Necla ile Harun anlatısı bu kayıtta kullanılmıyor.',
+    storySources: [sources.contentAnalysisThesis, sources.erdag, sources.newGateHistory],
     storyVariants: [
-      { heading: 'Sözlü anlatının aktarımı', body: 'Yusuf Tapan ailesinden derlenen varyantta Necla’nın gönderdiği tavuk içindeki altın, Harun’a sevgi işareti olarak gönderilir; Harun ise bunu yanlış yorumlayıp kabul etmez.', certainty: '1999’da Ankara/Sincan’da derlendiği bildirilen sözlü anlatı; bağımsız tarihî belge değildir.', sources: [sources.newGateOralStory] },
       { heading: 'Türküdeki söz ve yer adı', body: 'Repertuvar kaynağı türküyü Diyarbakır yöresine kaydeder. Yeni Kapı söz ve başlıkta geçer; atlıların kimliği ve gerçek rotası belirtilmez.', certainty: 'Repertuvar künyesi ile sözlü öykü ayrı kanıt türleridir.', sources: [sources.contentAnalysisThesis, sources.erdag] },
     ],
     placeLinks: [
       { placeId: 'yeni-kapi', status: 'başlıkta açıkça geçiyor', confidence: 'yüksek', evidence: 'Yeni Kapı adı türkü başlığında geçer; atlılar ve sevda anlatısı eserin hikâyesini kurar.' },
     ],
-    sources: [sources.contentAnalysisThesis, sources.erdag, sources.newGateOralStory, sources.yusufTapanBiography, sources.newGateHistory, sources.newGateAmazonMusic, sources.newGateMusic],
+    sources: [sources.contentAnalysisThesis, sources.erdag, sources.newGateHistory, sources.newGateAmazonMusic, sources.newGateMusic],
   },
   {
     id: 'bulbulun-kanadi-sari',
@@ -1150,24 +1411,24 @@ const allSongs: Song[] = [
       { heading: 'Repertuvar kaydı', body: 'TRT kaydı eseri Diyarbakır yöresine yazar; kaynak icra Celal Güzelses’in plak kaydıdır, notaya alan Mehmet Özbek’tir.', certainty: 'Repertuvar künyesi; olay anlatısından ayrı belge türü.' },
     ],
     placeLinks: [],
-    sources: [sources.bulbulSong, sources.bulbulMusic, sources.repertoireIndex],
+    sources: [sources.bulbulSong, sources.bulbulMusic],
   },
   {
     id: 'yeni-kapi-hancepek',
     title: 'Yeni Kapı Hançepek',
     repertory: 'TRT Müzik Dairesi repertuvarı · no. 2219 · Diyarbakır · nota: Mehmet Özbek',
     performer: 'Celal Güzelses',
-    recording: 'Türkü Arşivi bu eser için ses kaydı bulunmadığını bildiriyor.',
-    audioUrl: sources.newGateHancepekArchive.url,
+    recording: 'İzinli/gömülebilir kayıt doğrulanmadı.',
+    audioUrl: sources.newGateHancepekThesis.url,
     audioAvailable: false,
     storyHeading: 'Üç yer adı ve bir sevda söyleyişi',
-    story: 'Bu repertuvar türküsünde Yeni Kapı, Hançepek ve Şeyh Matar adları birlikte anılır. Repertuvar yayını Hançepek’i Yeni Kapı çevresindeki mahalle adı olarak açıklar; Şeyh Matar’ı da Yeni Kapı’daki türbe ile ilişkilendirir. Sözlerdeki hediye ve giyim eşyası imgesi sevda anlatısının parçasıdır. Kaynaklar bu esere ait bağımsız bir yaşanmış aşk olayını doğrulamıyor; bu nedenle olay örgüsü halk rivayeti olarak sunulmuyor.',
-    storySources: [sources.newGateHancepekThesis, sources.newGateHancepekArchive],
+    story: 'İnönü Üniversitesi’nde 2019’da sunulan tez, eseri Diyarbakır müzik repertuvarı içinde nota örneği olarak verir. Bu kaynak Hançepek ve Yeni Kapı adlarının repertuvarla ilişkisini destekler. Bağımsız bir yaşanmış aşk olayı veya doğrulanmış ses yayını belirlenemediği için ek öykü ya da dinleme kaydı gösterilmiyor.',
+    storySources: [sources.newGateHancepekThesis],
     placeLinks: [
-      { placeId: 'yeni-kapi', status: 'sözlerinde doğrudan geçiyor', confidence: 'yüksek', evidence: 'TRT repertuvar yayını ve tez, Yeni Kapı adını eserin başlığında ve açıklamasında kaydeder.' },
-      { placeId: 'surici-sokaklari', status: 'sözlerinde doğrudan geçiyor', confidence: 'yüksek', evidence: 'Repertuvar yayını Hançepek’i Yeni Kapı çevresindeki mahalle adı olarak açıklar.' },
+      { placeId: 'yeni-kapi', status: 'sözlerinde doğrudan geçiyor', confidence: 'yüksek', evidence: 'Türkü başlığında Yeni Kapı adı geçer; 2019 İnönü Üniversitesi tezinde eser nota örneğiyle kayıtlıdır.' },
+      { placeId: 'surici-sokaklari', status: 'sözlerinde doğrudan geçiyor', confidence: 'yüksek', evidence: 'Başlıktaki Hançepek adı tezde repertuvar eserinin adı olarak geçer; pin belirli bir ev/sokağı değil Suriçi-Hançepek durağını gösterir.' },
     ],
-    sources: [sources.newGateHancepekThesis, sources.newGateHancepekThesisRecord, sources.newGateHancepekArchive],
+    sources: [sources.newGateHancepekThesis],
   },
   {
     id: 'carsida-bal-var',
@@ -1202,7 +1463,7 @@ const allSongs: Song[] = [
       { heading: 'Repertuvar ve söz anlatısı', body: 'Eserin Diyarbakır yöresi, kaynak kişisi ve plak derlemesi repertuvar künyesinde belirtilir. Hikâye özeti, repertuvar yayınına alınmış sözlerdeki arama ve ayrılık temasını açıklar; tarihsel bir olay iddiası taşımaz.', certainty: 'TRT repertuvar yayını ile söz anlatısının yorumu.' },
     ],
     placeLinks: [],
-    sources: [sources.fourCornersSong, sources.fourCornersMusic, sources.repertoireIndex],
+    sources: [sources.fourCornersSong, sources.fourCornersMusic],
   },
   {
     id: 'aglama-yar-aglama',
@@ -1238,9 +1499,9 @@ const allSongs: Song[] = [
       { heading: 'İki anlamlı “şad”', body: 'Repertükül notunda kelimenin “sevinçli” ve “büyük nehir” anlamları birlikte verilir; türküye özel açıklama Dicle’yi işaret eder.', certainty: 'Kaynak notundaki dil açıklaması; belirli bir harita noktasına kanıt oluşturmaz.', sources: [sources.sadAkarSong] },
     ],
     placeLinks: [
-      { placeId: 'dicle', status: 'repertuvar notunda açıklanıyor', confidence: 'yüksek', evidence: 'Repertükül açıklaması “şad akar” imgesini Dicle ile ilişkilendirir; türkü belirli bir kıyıyı veya köprüyü tanımlamaz.' },
+      { placeId: 'dicle', status: 'bağlamsal durak', confidence: 'düşük', evidence: 'Dicle adı başlıkta veya sözde doğrudan geçmez; bağ, ikincil repertuvar açıklamasının “şad akar” imgesini nehirle ilişkilendirmesine dayanır.' },
     ],
-    sources: [sources.contentAnalysisThesis, sources.sadAkarSong, sources.repertoireIndex, sources.sadAkarMusic],
+    sources: [sources.contentAnalysisThesis, sources.sadAkarSong, sources.sadAkarMusic],
   },
   {
     id: 'meclisinde-mail-oldum',
@@ -1270,15 +1531,15 @@ const allSongs: Song[] = [
     audioUrl: sources.newGateSlopeMusic.url!,
     storyHeading: 'Yokuşta kalan bir sevda sesi',
     story: 'Dicle Üniversitesi tezindeki çözümlemede anlatıcı, sevdiğinin bakışına kapılmış fakat ona kavuşamamış bir âşıktır. Hayranlıkla başlayan sesleniş, karşılık bulmayan istekle siteme ve ayrılık kederine dönüşür. Gözyaşı ve yanma imgeleri, sevdanın yoğunluğunu artırır. “Yeni Kapının Yokuşu” adı, bu özlem ezgisini Yeni Kapı çevresinin kent belleğine yerleştirir.',
-    storySources: [sources.contentAnalysisThesis, sources.newGateSlopeSong],
+    storySources: [sources.contentAnalysisThesis, sources.newGateSlopeMusic],
     storyVariants: [
       { heading: 'Kavuşamama ve yokuş imgesi', body: 'Anlatıcı sevdiğine kavuşamamayı ve bunun yarattığı kederi dile getirir; yokuş adı sevda anlatısının kent çerçevesidir.', certainty: 'İçerik çözümlemesi, s. 63–64.', sources: [sources.contentAnalysisThesis] },
-      { heading: 'Repertuvar ve icra', body: 'Türkü 2220 numarasıyla Diyarbakır yöresine kaydedilmiştir. TRT Dinle kataloğunda Muzaffer Ertürk icrası aynı repertuvar adıyla listelenir; Celal Güzelses kanalındaki video farklı bir yayın kaydıdır.', certainty: 'Repertuvar ve TRT Dinle katalog künyesi.', sources: [sources.newGateSlopeSong, sources.newGateSlopeMusic, sources.newGateSlopeVideo] },
+      { heading: 'Repertuvar ve icra', body: 'Türkü 2220 numarasıyla Diyarbakır yöresine kaydedilmiştir. TRT Dinle kataloğu Muzaffer Ertürk icrasını aynı repertuvar adıyla listeler. TRT katalog kaydı var; site içinde çalınabilecek izinli/gömülebilir kayıt doğrulanmadı.', certainty: 'Repertuvar ve TRT Dinle katalog künyesi.', sources: [sources.contentAnalysisThesis, sources.newGateSlopeMusic] },
     ],
     placeLinks: [
       { placeId: 'yeni-kapi', status: 'başlıkta açıkça geçiyor', confidence: 'yüksek', evidence: 'Başlık Yeni Kapı’nın yokuşunu adlandırır.' },
     ],
-    sources: [sources.contentAnalysisThesis, sources.newGateSlopeSong, sources.newGateSlopeMusic, sources.newGateSlopeVideo],
+    sources: [sources.contentAnalysisThesis, sources.newGateSlopeMusic],
   },
   {
     id: 'seyrantepe-bagliktir',
@@ -1312,7 +1573,7 @@ const allSongs: Song[] = [
       { heading: 'TRT GAP icrası', body: 'TRT Diyarbakır Mahallî İcra Topluluğu eseri “Diyarbekir Küçeleri” adıyla seslendirir.', certainty: 'TRT Diyarbakır Mahallî İcra Topluluğu yayını.', sources: [sources.diyarbekirKuceleriMusic] },
     ],
     placeLinks: [
-      { placeId: 'surici-sokaklari', status: 'başlıkta açıkça geçiyor', confidence: 'orta', evidence: '“Küçeleri” Diyarbakır sokaklarını doğrudan anar; repertuvar tek bir sokak adı vermediği için atlas işareti Suriçi sokak ağının temsili odağıdır.' },
+      { placeId: 'surici-sokaklari', status: 'bağlamsal durak', confidence: 'düşük', evidence: 'Başlık ve sözlerde Diyarbakır sokakları anılır ancak belirli bir Suriçi sokağı verilmez; atlas durağı yalnız temsili kent bağlamıdır.' },
     ],
     sources: [sources.contentAnalysisThesis, sources.diyarbekirKuceleriSong, sources.diyarbekirKuceleriMusic],
   },
@@ -1321,9 +1582,12 @@ const allSongs: Song[] = [
     title: 'Benüsen’e Gideyim',
     alternateTitle: 'Benüsen’e Gideyim Yârimi Ben Göreyim',
     repertory: 'TRT repertuvarı · no. 327 · Diyarbakır · kaynak kişi: Cemil Değer',
-    performer: 'Bedri Ayseli',
-    recording: 'Amazon Music · Aşanlar Müzik kataloğu',
-    audioUrl: sources.benuseneMusic.url!,
+    performer: 'TRT Arşiv · koro',
+    recording: 'Diyarbakır Valiliği · TRT Arşiv kaydı',
+    audioId: 'KXDEGZdQlO0',
+    audioUrl: 'https://www.youtube.com/watch?v=KXDEGZdQlO0',
+    audioFallbackId: 'ySKGmV07mrs',
+    audioFallbackSourceUrl: 'https://www.youtube.com/watch?v=ySKGmV07mrs',
     storyHeading: 'Dicle kıyısındaki bahçelere duyulan özlem',
     story: 'Tez, Benüsen’i Yedikardeşler ve Evli Beden burçlarının dışında, Dicle yönündeki yeşil bir mesire alanı olarak tanımlar. Türkünün anlatıcısı sevdiğini görebilmek için Benüsen’e gitmek ister; böylece bahçe ve gezinti yeri özlem anlatısının sahnesine dönüşür. Repertuvar ve tez bu anlatıyı Benüsen adı çevresinde aktarır. Haritadaki durak, aynı adla anılan Ulu Beden Burcu’dur; eski mesire alanının tamamı tek bir işaretle gösterilemez.',
     storySources: [sources.benusenThesis, sources.benusenSong],
@@ -1332,7 +1596,7 @@ const allSongs: Song[] = [
       { heading: 'Repertuvar ve icra', body: 'Repertükül kaydı eseri 327 numarayla ve kaynak kişi Cemil Değer bilgisiyle listeler. Bedri Ayseli’nin sanatçı kataloğunda aynı eser adıyla icra bulunur.', certainty: 'Repertuvar künyesi ve yayın kaydı.', sources: [sources.benusenSong, sources.benuseneMusic] },
     ],
     placeLinks: [
-      { placeId: 'ben-u-sen', status: 'bağlamsal durak', confidence: 'orta', evidence: 'Türkü başlığı Benüsen gezinti alanını anar; atlas durağı aynı adla bilinen Ulu Beden Burcu’dur.' },
+      { placeId: 'ben-u-sen', status: 'sözlerinde doğrudan geçiyor', confidence: 'yüksek', evidence: 'Benüsen adı türkü başlığında ve sözlerde doğrudan geçer. Pin daha geniş tarihî mesire alanını değil, aynı adla anılan Ulu Beden Burcu’nu gösterir; bu iki coğrafi ölçek aynı nokta değildir.' },
     ],
     sources: [sources.benusenThesis, sources.benusenSong, sources.benuseneMusic],
   },
@@ -1413,14 +1677,16 @@ const allSongs: Song[] = [
     id: 'makaram-sari-baglar',
     title: 'Makaram Sarı Bağlar',
     repertory: 'Diyarbakır yöresi · kaynak kişi: Selahattin Mazlumoğlu · tezde incelenen repertuvar eseri',
-    performer: 'Hasan Yıldırım',
-    recording: 'Amazon Music · Avrupa Müzik Yapım kataloğu',
-    audioUrl: sources.makaramAudio.url!,
+    performer: 'Hasan Yıldırım (Avrupa Müzik kaydı)',
+    recording: 'Gömülü oynatmaya uygun resmî kayıt doğrulanamadı; izinli ses kaydı bulunduğunda eklenecek.',
+    audioUrl: sources.makaramOfficialVideo.url,
+    audioFallbackEmbedUrl: 'https://embed.music.apple.com/us/song/587137274',
+    audioFallbackProvider: 'Apple Music · Yurtseven Kardeşler · önizleme',
     storyHeading: 'Bağ imgesi içinde sevda ve sitem',
     story: 'Repertükül’de Hüsnü İpekçi ile Suphi Martağan’ın 1999’da derlediği ve Vedat Güldoğan’ın aktardığı sözlü anlatı, türküdeki sevda ve ayrılık temasını Aydın ile Asya’nın hikâyesine bağlar. Terzi Aydın, tahsildar Hulusi Bey’in kızı Asya’ya tutulur. Evlenmek ve işini düzene koymak umuduyla kumaş almak için İstanbul’a gider; dönünce Asya’nın başka bir aileye sözlendiğini öğrenir. Asya da sevdiği kişinin kendisi olduğunu fakat babasına karşı çıkamadığını anlatır. İkisi kaçmaya karar verince Aydın, arkadaşı Salih’ten yardım ister ve buluşmayı Urfa Kapısı’ndaki Sarıkız çevresinde kararlaştırırlar. Aydın ile Asya atla yola çıkar; anlatıya göre Gazi Köşkü’nün arkasından geçip Kurt Kayalıkları yönünde ilerleyerek bir köye sığınırlar. Jandarma köyü bulunca Asya, kendi isteğiyle geldiğini söyleyip Aydın’ın teslim olmasını ister. Aydın teslim olur ve Asya onu bekleyeceğini söyler.',
     storyVariants: [],
     placeLinks: [
-      { placeId: 'gazi-kosku', status: 'sözlü anlatı bağı', confidence: 'yüksek', evidence: 'Repertükül’de aktarılan Aydın ile Asya hikâyesi, kaçış güzergâhını Gazi Köşkü’nün arkasından geçecek şekilde anlatır.' },
+      { placeId: 'gazi-kosku', status: 'sözlü anlatı bağı', confidence: 'orta', evidence: 'Gazi Köşkü yalnızca Repertükül’de aktarılan Aydın ile Asya sözlü hikâyesinin güzergâhında geçer; türkünün sözleri bu durağı adlandırmaz.' },
     ],
     sources: [sources.makaramFolklore, sources.makaramThesis, sources.contentAnalysisThesis, sources.makaramAudio],
   },
@@ -1452,17 +1718,29 @@ const curatedSongOrder = [
   'suzan-suzi', 'ogul-bugun-duman-almis-hevseli', 'diyarbekir-sad-akar',
   'diyarbekir-kuceleri', 'yeni-kapinin-yokusu', 'haram-sudan-atladim', 'makaram-sari-baglar',
 ];
+const localAudioCandidates: Record<string, string> = {
+  'mardin-kapi': 'mardin-kapi-sen-olur.mp3',
+  'uc-kardestik-geyik-avina': 'uc-kardestik-gettik-geyik-avina.mp3',
+  'yeni-kapi': 'yeni-kapida-atlilar.mp3',
+  'yeni-kapi-hancepek': 'yeni-kapi-hancepek.mp3',
+  'benusene-gideyim': 'benusene-gideyim.mp3',
+  'suzan-suzi': 'kirklar-daginin-duzu.mp3',
+  'ogul-bugun-duman-almis-hevseli': 'ogul-bugun-duman-almis-hevseli.mp3',
+  'diyarbekir-sad-akar': 'diyarbekir-sad-akar.mp3',
+  'diyarbekir-kuceleri': 'diyarbekir-kuceleri.mp3',
+  'yeni-kapinin-yokusu': 'yeni-kapinin-yokusu.mp3',
+  'haram-sudan-atladim': 'haram-sudan-atladim.mp3',
+  'makaram-sari-baglar': 'makaram-sari-baglar.mp3',
+};
 const curatedSongIds = new Set(curatedSongOrder);
 const curatedSongRank = new Map(curatedSongOrder.map((id, index) => [id, index]));
 export const songs: Song[] = allSongs
   .filter((song) => curatedSongIds.has(song.id))
   .sort((a, b) => (curatedSongRank.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (curatedSongRank.get(b.id) ?? Number.MAX_SAFE_INTEGER))
-  .map((song) => ({ ...song, placeLinks: song.placeLinks.filter((link) => curatedPlaceIds.has(link.placeId)) }))
+  .map((song) => ({ ...song, localAudioCandidate: localAudioCandidates[song.id], placeLinks: song.placeLinks.filter((link) => curatedPlaceIds.has(link.placeId)) }))
   .filter((song) => song.placeLinks.length > 0);
 
-// Only places with an actual song-to-place record can enter the atlas. Curated
-// priorities are filtered through that relation so an unlinked landmark cannot
-// accidentally return to the map or place index.
+// Curated song-linked places and explicitly selected historic landmarks enter the atlas.
 const songPlaceIds = new Set(songs.flatMap((song) => song.placeLinks.map((link) => link.placeId)));
 const featuredPlaceCandidates = [
   'mardin-kapi', 'yeni-kapi', 'kirklar', 'ben-u-sen', 'hevsel',
@@ -1471,10 +1749,15 @@ const featuredPlaceCandidates = [
 export const featuredPlaceIds = featuredPlaceCandidates.filter((id) => songPlaceIds.has(id));
 const featuredRank = new Map(featuredPlaceIds.map((id, index) => [id, index]));
 export const places: Place[] = allPlaces
-  .filter((place) => songPlaceIds.has(place.id))
-  .map((place) => ['mardin-kapi', 'hevsel', 'on-gozlu', 'ben-u-sen'].includes(place.id)
-    ? { ...place, visualReference: sources.goTurkiyeDiyarbakir }
-    : place)
+    .filter((place) => songPlaceIds.has(place.id))
+  .map((place) => {
+    const geometry = placeGeometryById.get(place.id);
+    return {
+      ...place,
+      ...(geometry ? { coordinates: geometry.coordinates, coordinateSource: geometry.coordinateSource ?? place.coordinateSource, coordinateNote: geometry.coordinateNote ?? place.coordinateNote, coordinateApproximate: geometry.approximate } : {}),
+      ...(['mardin-kapi', 'hevsel', 'on-gozlu', 'ben-u-sen'].includes(place.id) ? { visualReference: sources.goTurkiyeDiyarbakir } : {}),
+    };
+  })
   .sort((a, b) => (featuredRank.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (featuredRank.get(b.id) ?? Number.MAX_SAFE_INTEGER));
 
 export const routes: CultureRoute[] = [
@@ -1491,9 +1774,9 @@ export const routes: CultureRoute[] = [
   {
     id: 'dicle-turku-izleri',
     title: 'Dicle kıyısındaki türkü izleri',
-    subtitle: 'Kırklar Dağı · On Gözlü Köprü · Dicle Nehri',
+    subtitle: 'Kırklar Dağı · Dicle Nehri · On Gözlü Köprü',
     description: 'Suzan Suzi çevresinde aktarılan sözlü efsaneyi ve Dicle’yle kurulan türkü bağlarını kaynaklarıyla incele.',
-    stops: ['kirklar', 'on-gozlu', 'dicle'],
+    stops: ['kirklar', 'dicle', 'on-gozlu'],
     color: '#477968',
     durationHint: 'Yaklaşık yürüyüş · yokuş ve duraklarda kalış hariç',
     recommendedMode: 'walking',
@@ -1527,13 +1810,10 @@ export const methodologySources: LinkSource[] = [
   sources.karacadağGeography,
   sources.karacadağLegend,
   sources.unesco,
-  sources.kirklarPhoto,
   sources.ministryHeritage,
   sources.trtDiyarbakirPlaylist,
   { label: 'Project OSRM · Route API documentation', url: 'https://project-osrm.org/docs/v26.6.1/http.html' },
   { label: 'OSRM demo server · makul ticari olmayan kullanım, hizmet garantisi yok', url: 'https://github.com/Project-OSRM/osrm-backend/wiki/Demo-server' },
-  { label: 'EOxCloudless · Sentinel-2 Cloudless 2025 mozaik bilgisi', url: 'https://new.eox.at/2026/06/eoxcloudless-2025/' },
-  { label: 'EOxCloudless · hizmet uçları ve CC BY-NC-SA 4.0 kullanım koşulları', url: 'https://cloudless.eox.at/license-non-commercial' },
   { label: 'OpenStreetMap · veri lisansı ve atıf koşulları', url: 'https://www.openstreetmap.org/copyright' },
   { label: 'OpenStreetMap Foundation · standart raster kutucukları kullanım politikası', url: 'https://operations.osmfoundation.org/policies/tiles/' },
   { label: 'YouTube Help · videoları gömme ve oynatıcı koşulları', url: 'https://support.google.com/youtube/answer/171780?hl=tr' },

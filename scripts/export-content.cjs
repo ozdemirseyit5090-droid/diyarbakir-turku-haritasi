@@ -30,16 +30,17 @@ function sourceList(items, label = 'Kaynaklar') {
 }
 
 function photosFor(place) {
-  const photos = [place.photo, ...(place.photos ?? [])].filter(Boolean).slice(0, 3);
+  const photos = [place.photo, ...(place.photos ?? [])].filter(Boolean);
   if (!photos.length) {
     add('Fotoğraf: Kaynak ve lisans doğrulanmış bir görsel bulunmadı; yer fotoğrafı kullanılmıyor.');
     return;
   }
-  add('Görseller (en çok 3; kaynak ve lisans bilgisi):');
+  add('Görseller (kaynak, tarih ve kullanım künyesi):');
   for (const photo of photos) {
-    add(`- ${photo.mediaType === 'illustration' ? 'Çizim' : 'Fotoğraf'}: ${photo.alt}`);
-  add(`  Proje içindeki dosya: ${photo.src}`);
+    add(`- ${photo.mediaType === 'shared' ? 'Ortak fotoğraf' : photo.mediaType === 'illustration' ? 'Çizim' : 'Fotoğraf'}: ${photo.alt}`);
     add(`  Üreten: ${photo.author} · Lisans: ${photo.license}`);
+    add(`  Çekim tarihi: ${photo.date ?? 'doğrulanamadı'}`);
+    add(`  Kaynak kontrol tarihi: ${photo.accessDate}`);
     add(`  Kaynak: ${photo.sourceUrl ?? photo.sourceLabel ?? 'Kaynak künyesi belirtilmedi.'}`);
     add(`  Kullanım koşulu bağlantısı: ${photo.licenseUrl ?? 'Ayrı bir lisans bağlantısı yok; yukarıdaki kullanım beyanı geçerlidir.'}`);
     if (photo.note) add(`  Not: ${photo.note}`);
@@ -75,7 +76,11 @@ songs.forEach((song, index) => {
   add(`Kayıt künyesi: ${song.recording}`);
   if (song.compositionCredit) add(`Beste / söz bilgisi: ${song.compositionCredit}`);
   add(`Yayın bağlantısı: ${song.audioUrl}`);
-  add('Dinleme seçenekleri yayın bağlantısını sunar. Site içindeki oynatıcı cihazdan seçilen izinli ses dosyasını açar.');
+  add(song.audioId
+    ? 'Resmî YouTube kaydı site içindeki görünür yerleşik oynatıcıda sunulur.'
+    : song.audioAvailable === false
+      ? 'Kontrol edilen kaynaklarda yayımlanmış kayıt bulunamadı; repertuvar kaynağına ve YouTube aramasına bağlantı sunulur.'
+      : 'Yayıncı kataloğu ve YouTube arama bağlantısı sunulur; gömülebilen resmî kayıt doğrulanmadı.');
   add('');
 
   add(`${song.storyHeading}:`);
@@ -139,11 +144,11 @@ for (const route of routes) {
 
 heading('Yöntem, telif ve genel kaynaklar', 2);
 add('Türkü ve mekân bağları; repertuvar künyesi, türkü başlığı/sözleri ve sağlanan tezlerdeki içerik çözümlemesi dikkate alınarak kurulur. Bağ kanıt düzeyi ayrıca yazılır. Benzer sözcükler tek başına kesin olay yeri kanıtı sayılmaz.');
-add('Tarihî yapı bilgileri kurumsal kültür mirası kaynaklarıyla, sözlü rivayetler ise onları aktaran kaynaklarla belirtilir. Kaynak göstermek tek başına bir görsel veya ses kaydını yeniden yayımlama izni vermez. Site yayın bağlantısı sunar ve cihazdan seçilen izinli ses dosyasını yerel oynatıcıda açar.');
+add('Tarihî yapı bilgileri kurumsal kültür mirası kaynaklarıyla, sözlü rivayetler ise onları aktaran kaynaklarla belirtilir. Kaynak göstermek tek başına bir görsel veya ses kaydını yeniden yayımlama izni vermez. Resmî YouTube kayıtları görünür YouTube oynatıcısında açılır. Gömülebilir resmî kayıt veya izinli public/audio dosyası yoksa “Kayıt yakında” gösterilir.');
 add('Harita verisi OpenStreetMap katkıcılarından alınır ve ODbL koşullarıyla atıf yapılır.');
 add('');
 sourceList(methodologySources, 'Yöntem ve genel bibliyografya');
-add('Veri güncelleme notu: İçerikler sitenin mevcut src/data.ts kaydından üretildi. Yeni içerik eklendiğinde node scripts/export-content.cjs komutuyla bu dosya yenilenebilir.');
+add('Bu döküm sitenin seçili içerik ve kaynak kayıtlarının metin kopyasıdır.');
 
 const destination = path.join(root, 'Diyarbakirin-Turku-Haritasi-Teslim-Icerigi.txt');
 fs.writeFileSync(destination, `${lines.join('\r\n')}\r\n`, 'utf8');

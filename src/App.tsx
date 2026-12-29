@@ -28,11 +28,11 @@ import {
 } from 'lucide-react';
 import { categoryInfo, featuredPlaceIds, methodologySources, places, researchBaseSources, routes, songs } from './data';
 import type { CultureRoute, LinkSource, PhotoCredit, Place, Song } from './data';
-import { calculateDrivingRoute, calculateWalkingRoute } from './routes';
+import { calculateDrivingRoute, calculateRoutedFootRoute } from './routes';
 import { SongAudioPlayer } from './SongAudioPlayer';
 import { QRCodeShare } from './QRCodeShare';
 import { ReadAloud } from './ReadAloud';
-import type { RouteMode, RoutePoint, RouteResult, WalkingNetwork } from './routes';
+import type { RouteMode, RoutePoint, RouteResult } from './routes';
 const MapCanvas = lazy(() => import('./MapCanvas').then((module) => ({ default: module.MapCanvas })));
 
 type Mode = 'places' | 'routes' | 'songs';
@@ -98,7 +98,7 @@ function StoryText({ body }: { body: string }) {
 }
 
 function PhotoGallery({ title, photos, song = false }: { title: string; photos: PhotoCredit[]; song?: boolean }) {
-  const gallery = photos.slice(0, 3);
+  const gallery = photos.slice(0, 12);
   const lightbox = useRef<HTMLDialogElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [imageFailed, setImageFailed] = useState(false);
@@ -132,11 +132,11 @@ function PhotoGallery({ title, photos, song = false }: { title: string; photos: 
         <div className="gallery-lightbox-content">
           <button type="button" className="lightbox-close" onClick={() => lightbox.current?.close()} aria-label="Fotoğrafı kapat"><X size={20} /></button>
           <img src={current.src.startsWith('http') ? current.src : publicAsset(current.src)} alt={current.alt} />
-          <p>{current.alt} · {current.author} · {current.sourceUrl ? <a href={current.sourceUrl} target="_blank" rel="noopener noreferrer">Kaynak</a> : current.sourceLabel} · {current.licenseUrl ? <a href={current.licenseUrl} target="_blank" rel="noopener noreferrer">{current.license}</a> : current.license}</p>
+          <p>{current.alt} · Çekim tarihi: {current.date ?? 'doğrulanamadı'} · {current.author} · {current.sourceUrl ? <a href={current.sourceUrl} target="_blank" rel="noopener noreferrer">Kaynak</a> : current.sourceLabel} · {current.licenseUrl ? <a href={current.licenseUrl} target="_blank" rel="noopener noreferrer">{current.license}</a> : current.license} · Kaynak kontrolü: {current.accessDate}</p>
         </div>
       </dialog>
       <figcaption>
-        <span className="gallery-credit"><strong>{current.mediaType === 'illustration' ? 'Çizim' : 'Fotoğraf'}: {current.author}</strong><span> · {current.sourceUrl ? <a href={current.sourceUrl} target="_blank" rel="noopener noreferrer">Kaynak <ExternalLink size={11} /></a> : current.sourceLabel} · {current.licenseUrl ? <a href={current.licenseUrl} target="_blank" rel="noopener noreferrer">{current.license} <ExternalLink size={11} /></a> : current.license}</span>
+        <span className="gallery-credit"><strong>{current.mediaType === 'shared' ? 'Ortak fotoğraf' : current.mediaType === 'illustration' ? 'Çizim' : 'Fotoğraf'}: {current.author}</strong><span>Çekim tarihi: {current.date ?? 'doğrulanamadı'} · {current.sourceUrl ? <a href={current.sourceUrl} target="_blank" rel="noopener noreferrer">Kaynak <ExternalLink size={11} /></a> : current.sourceLabel} · {current.licenseUrl ? <a href={current.licenseUrl} target="_blank" rel="noopener noreferrer">{current.license} <ExternalLink size={11} /></a> : current.license} · Kaynak kontrolü: {current.accessDate}</span>
           {current.note && <small className="photo-note">{current.note}</small>}
         </span>
         {gallery.length > 1 && <span className="gallery-dots" role="group" aria-label="Fotoğraf seç">
@@ -149,7 +149,7 @@ function PhotoGallery({ title, photos, song = false }: { title: string; photos: 
       <div className="gallery-all-list">
         {gallery.map((item, index) => <figure key={item.src}>
           <img loading="lazy" src={item.src.startsWith('http') ? item.src : publicAsset(item.src)} alt={item.alt} />
-          <figcaption><strong>{index + 1}. {item.alt}</strong><span>{item.author} · {item.sourceUrl ? <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Kaynak</a> : item.sourceLabel} · {item.licenseUrl ? <a href={item.licenseUrl} target="_blank" rel="noopener noreferrer">{item.license}</a> : item.license}</span></figcaption>
+          <figcaption><strong>{index + 1}. {item.alt}</strong><span>Çekim tarihi: {item.date ?? 'doğrulanamadı'} · {item.author} · {item.sourceUrl ? <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Kaynak</a> : item.sourceLabel} · {item.licenseUrl ? <a href={item.licenseUrl} target="_blank" rel="noopener noreferrer">{item.license}</a> : item.license} · Kaynak kontrolü: {item.accessDate}</span></figcaption>
         </figure>)}
       </div>
     </details>}
@@ -170,7 +170,7 @@ function PlaceDetail({
   const related = songs.flatMap((song) => song.placeLinks.filter((link) => link.placeId === place.id).map((link) => ({ link, song })));
   const mapLink = place.coordinateSource;
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place.coordinates[0]},${place.coordinates[1]}`;
-  const galleryPhotos = [place.photo, ...(place.photos ?? [])].filter((photo): photo is PhotoCredit => Boolean(photo)).slice(0, 3);
+  const galleryPhotos = [place.photo, ...(place.photos ?? [])].filter((photo): photo is PhotoCredit => Boolean(photo)).slice(0, 12);
   const featuredIndex = featuredPlaceIds.indexOf(place.id);
 
   return (
@@ -212,7 +212,7 @@ function PlaceDetail({
           )) : <p className="no-evidence">Bu yer için sağlanan kaynaklarda doğrulanmış tekil bir türkü bağı bulunmadı. Yer hikâyesi müzik kaydından ayrı gösteriliyor.</p>}
         </div>
 
-        <div className="coordinate-note"><LocateFixed size={14} /><span>{place.coordinateNote}<span className="coordinate-sources">Konum kaynakları: {(place.coordinateSources ?? [mapLink]).map((source, index) => <span key={`${source.label}-${index}`}>{index > 0 && ' · '}{source.url ? <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}<ExternalLink size={10} /></a> : source.label}</span>)}</span></span></div>
+        <div className="coordinate-note"><LocateFixed size={14} /><span>{place.coordinateApproximate && <strong>Yaklaşık konum. </strong>}{place.coordinateNote}<span className="coordinate-sources">Konum kaynakları: {(place.coordinateSources ?? [mapLink]).map((source, index) => <span key={`${source.label}-${index}`}>{index > 0 && ' · '}{source.url ? <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}<ExternalLink size={10} /></a> : source.label}</span>)}</span></span></div>
         <a className="button button-outline button-full directions-link" href={directionsUrl} target="_blank" rel="noopener noreferrer"><MapPinned size={15} /> Telefon harita uygulamasında yol tarifi al</a>
         <QRCodeShare kind="durak" id={place.id} title={place.shortName} />
         <button className="button button-outline button-full" onClick={() => onAddStop(place)}><Plus size={15} /> Rotama durak olarak ekle</button>
@@ -225,11 +225,11 @@ function SongDetail({ song, onPlace }: { song: Song; onPlace: (place: Place) => 
   const tiedPlaces = song.placeLinks.map((link) => ({ link, place: places.find((place) => place.id === link.placeId) })).filter((item) => item.place);
   const featured = tiedPlaces.find(({ place }) => place?.photo);
   const featuredPlace = featured?.place;
-  const featuredPhotos = featuredPlace ? [featuredPlace.photo, ...(featuredPlace.photos ?? [])].filter((photo): photo is PhotoCredit => Boolean(photo)).slice(0, 3) : [];
+  const featuredPhotos = featuredPlace ? [featuredPlace.photo, ...(featuredPlace.photos ?? [])].filter((photo): photo is PhotoCredit => Boolean(photo)).slice(0, 12) : [];
   return (
     <article className="song-detail detail-card">
       <div className="detail-body song-player-first">
-        <SongAudioPlayer songId={song.id} title={song.title} sourceUrl={song.audioUrl} recordingAvailable={song.audioAvailable !== false} />
+        <SongAudioPlayer title={song.title} sourceUrl={song.audioUrl} audioId={song.audioId} localAudioPath={song.localAudioPath ?? song.localAudioCandidate} fallbackEmbedUrl={song.audioFallbackEmbedUrl} fallbackProvider={song.audioFallbackProvider} fallbackYoutubeId={song.audioFallbackId} fallbackYoutubeUrl={song.audioFallbackSourceUrl} />
       </div>
       {featuredPhotos.length ? <PhotoGallery title={featuredPlace!.shortName} photos={featuredPhotos} song /> : <div className="song-no-place-image"><AudioLines size={36} /><span>{tiedPlaces[0]?.place ? `${tiedPlaces[0].place.shortName} için doğrulanmış fotoğraf yok.` : 'Bu eser için kesin tarihî mekân bağlantısı doğrulanmadı.'}</span><small>Yanlış konum veya mekân fotoğrafı eklenmedi.</small></div>}
       <div className="detail-body">
@@ -248,7 +248,7 @@ function SongDetail({ song, onPlace }: { song: Song; onPlace: (place: Place) => 
         {tiedPlaces.map(({ place }) => {
           if (!place) return null;
           const relationLabel = 'TÜRKÜYLE İLİŞKİLİ DURAK';
-          const placePhotos = [place.photo, ...(place.photos ?? [])].filter((photo): photo is PhotoCredit => Boolean(photo)).slice(0, 3);
+          const placePhotos = [place.photo, ...(place.photos ?? [])].filter((photo): photo is PhotoCredit => Boolean(photo)).slice(0, 12);
           return (
             <section className="linked-place-narrative" key={`${song.id}-${place.id}`} aria-label={`${place.name} hikâyesi ve türkü bağlantısı`}>
               {place.id !== featuredPlace?.id && placePhotos.length > 0 && <PhotoGallery title={place.shortName} photos={placePhotos} song />}
@@ -386,11 +386,11 @@ function RouteBuilder({
           </button>
           {(activeRoute || selectedStops.length > 0) && <button className="text-button" onClick={onClear}>Temizle</button>}
         </div>
-        {routeLoading && <p className="route-state info" role="status">{routeMode === 'walking' ? 'Yerel OpenStreetMap yaya ağı üzerinde rota hesaplanıyor…' : 'OpenStreetMap yol ağı üzerinden otomobil rotası hesaplanıyor…'}</p>}
+        {routeLoading && <p className="route-state info" role="status">{routeMode === 'walking' ? 'OpenStreetMap routed-foot yaya ağı üzerinde rota hesaplanıyor…' : 'OpenStreetMap yol ağı üzerinden otomobil rotası hesaplanıyor…'}</p>}
         {routeError && <p className="route-state error" role="alert"><CircleHelp size={15} />{routeError}</p>}
         {routeResult && activeRoute && <div className="route-summary" aria-live="polite"><div><strong>{formatDistance(routeResult.distanceMeters)}</strong><small>yaklaşık mesafe</small></div><div><strong>{formatDuration(routeResult.durationMinutes)}</strong><small>{routeMode === 'walking' ? 'yürüyüş tahmini' : 'sürüş tahmini'}</small></div></div>}
-        {routeMode === 'walking' && (routeResult?.maxAccessGapMeters ?? 0) > 5 && <p className="route-disclaimer">Bazı duraklar çizilen yaya yolundan yaklaşık {Math.round(routeResult!.maxAccessGapMeters!)} m uzakta. Bu bağlantı çizgiye ve mesafeye dahil değildir.</p>}
-        <p className="route-disclaimer"><ShieldCheck size={13} /> {routeMode === 'walking' ? 'Yürüyüş çizgisi yerel OSM verisinden hesaplanır; geçişler, merdivenler ve erişilebilirlik sahada doğrulanmamıştır.' : 'Otomobil çizgisi OSRM yol servisi ve OSM verisini kullanır; süre tahminidir, canlı trafik veya navigasyon değildir.'}</p>
+        {routeMode === 'walking' && (routeResult?.maxAccessGapMeters ?? 0) > 5 && <p className="route-disclaimer">Kesikli çizgi, durağı yaya ağına bağlayan yaklaşık {Math.round(routeResult!.maxAccessGapMeters!)} m erişim aralığını gösterir; bu bağlantı yaya ağı mesafesine dahil değildir.</p>}
+        <p className="route-disclaimer"><ShieldCheck size={13} /> {routeMode === 'walking' ? 'Yaya yolu routed-foot servisi ve OSM verisiyle hesaplanır; geçişler, merdivenler ve erişilebilirlik sahada doğrulanmamıştır.' : 'Otomobil çizgisi OSRM yol servisi ve OSM verisini kullanır; süre tahminidir, canlı trafik veya navigasyon değildir.'}</p>
         {routeMode === 'walking' && networkSource && <p className="network-source">Yaya ağı: {networkSource}. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap · ODbL</a></p>}
         {routeMode === 'driving' && <p className="network-source">Otomobil ağı: <a href="https://project-osrm.org/docs/v26.6.1/http.html" target="_blank" rel="noopener noreferrer">OSRM · OpenStreetMap</a>. Bu herkese açık demo hizmetinin sürekliliği garanti edilmez.</p>}
       </div>
@@ -471,9 +471,8 @@ export default function App() {
   const [routeLoading, setRouteLoading] = useState(false);
   const [routeFromLocation, setRouteFromLocation] = useState(false);
   const [addedNotice, setAddedNotice] = useState('');
-  const [network, setNetwork] = useState<WalkingNetwork | null>(null);
-  const [networkFailed, setNetworkFailed] = useState(false);
   const [userPosition, setUserPosition] = useState<[number, number] | null>(null);
+  const [userAccuracy, setUserAccuracy] = useState<number | null>(null);
   const [locationError, setLocationError] = useState('');
   const locationWatchId = useRef<number | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -490,6 +489,7 @@ export default function App() {
       navigator.geolocation?.clearWatch(locationWatchId.current);
       locationWatchId.current = null;
       setUserPosition(null);
+      setUserAccuracy(null);
       setLocationError('');
       return;
     }
@@ -499,27 +499,20 @@ export default function App() {
     }
     setLocationError('');
     locationWatchId.current = navigator.geolocation.watchPosition(
-      (position) => setUserPosition([position.coords.latitude, position.coords.longitude]),
+      (position) => {
+        setUserPosition([position.coords.latitude, position.coords.longitude]);
+        setUserAccuracy(position.coords.accuracy);
+      },
       (error) => {
         setLocationError(error.code === error.PERMISSION_DENIED ? 'Konum izni verilmedi; atlası konumsuz kullanabilirsin.' : 'Konum alınamadı; biraz sonra yeniden dene.');
         if (locationWatchId.current !== null) navigator.geolocation.clearWatch(locationWatchId.current);
         locationWatchId.current = null;
         setUserPosition(null);
+        setUserAccuracy(null);
       },
       { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 },
     );
   };
-
-  useEffect(() => {
-    const url = `${import.meta.env.BASE_URL}data/walking-network.geojson`;
-    fetch(url).then(async (response) => {
-      if (!response.ok) throw new Error(`Yaya ağı verisi yüklenemedi (${response.status}).`);
-      return response.json() as Promise<WalkingNetwork>;
-    }).then((data) => {
-      if (!data.features?.length) throw new Error('Yaya ağı verisi boş.');
-      setNetwork(data);
-    }).catch(() => setNetworkFailed(true));
-  }, []);
 
   useEffect(() => {
     const hash = window.location.hash;
@@ -544,15 +537,6 @@ export default function App() {
     ];
     setRouteError('');
     setRouteResult(null);
-    if (routeMode === 'walking' && !network) {
-      if (networkFailed) {
-        setRouteLoading(false);
-        setRouteError('Yerel yaya ağı yüklenemedi. Bu rotayı şu anda hesaplamak mümkün değil.');
-      } else {
-        setRouteLoading(true);
-      }
-      return;
-    }
     setRouteLoading(true);
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
@@ -560,7 +544,7 @@ export default function App() {
         if (routeMode === 'driving') {
           setRouteResult(await calculateDrivingRoute(routePoints, controller.signal));
         } else {
-          setRouteResult(calculateWalkingRoute(network!, routePoints, routeFromLocation));
+          setRouteResult(await calculateRoutedFootRoute(routePoints, controller.signal));
         }
       } catch (error) {
         if (!controller.signal.aborted) setRouteError(error instanceof Error ? error.message : 'Rota hesaplanırken bir sorun oluştu.');
@@ -571,7 +555,7 @@ export default function App() {
     // second. Live-position updates therefore have a small debounce window.
     }, routeMode === 'driving' ? 1200 : 24);
     return () => { window.clearTimeout(timer); controller.abort(); };
-  }, [activeRoute, network, networkFailed, routeMode, routeFromLocation, routeOrigin]);
+  }, [activeRoute, routeMode, routeFromLocation, routeOrigin]);
 
   const changeMode = (nextMode: Mode) => {
     setMode(nextMode);
@@ -664,7 +648,7 @@ export default function App() {
 
   const routeMapResult = activeRoute ? routeResult : null;
   const routeStopIds = activeRoute?.stops ?? noRouteStops;
-  const networkSource = network?.metadata?.sourceTimestamp ? `OpenStreetMap · ${network.metadata.sourceTimestamp}` : networkFailed ? 'yüklenemedi' : 'yükleniyor';
+  const networkSource = 'OpenStreetMap routing.openstreetmap.de · routed-foot';
 
   return (
     <div className="site-shell">
@@ -710,7 +694,7 @@ export default function App() {
           <div className="workspace-grid">
             <section className="map-column" aria-label="Diyarbakır harita paneli">
               <Suspense fallback={<div className="map-frame map-loading" role="status"><MapPinned size={24} /><span>Harita atlası yükleniyor…</span></div>}>
-                <MapCanvas places={places} selectedId={selectedPlace.id} route={routeMapResult} routeColor={activeRoute ? (routeMode === 'driving' ? '#3478c6' : activeRoute.color) : undefined} routeStopIds={routeStopIds} userPosition={userPosition} onSelect={(place) => { setSelectedPlaceId(place.id); changeMode('places'); }} />
+                <MapCanvas places={places} selectedId={selectedPlace.id} route={routeMapResult} routeColor={activeRoute ? (routeMode === 'driving' ? '#3478c6' : activeRoute.color) : undefined} routeStopIds={routeStopIds} userPosition={userPosition} userAccuracy={userAccuracy} onSelect={(place) => { setSelectedPlaceId(place.id); changeMode('places'); }} />
               </Suspense>
               <div className="place-index">
                 <div className="place-index-heading"><span className="eyebrow">DURAKLAR</span><span>{places.length} kayıt</span></div>

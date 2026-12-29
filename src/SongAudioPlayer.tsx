@@ -1,60 +1,164 @@
-import { useEffect, useState } from 'react';
-import { ExternalLink, FileAudio, Trash2 } from 'lucide-react';
-import { useAuthorizedAudio } from './authorizedAudio';
+import { useEffect, useRef, useState } from 'react';
+import { FileAudio } from 'lucide-react';
 
 type SongAudioPlayerProps = {
-  songId: string;
   title: string;
   sourceUrl: string;
-  recordingAvailable: boolean;
+  audioId?: string;
+  localAudioPath?: string;
+  fallbackEmbedUrl?: string;
+  fallbackProvider?: string;
+  fallbackYoutubeId?: string;
+  fallbackYoutubeUrl?: string;
 };
 
-export function SongAudioPlayer({ songId, title, sourceUrl, recordingAvailable }: SongAudioPlayerProps) {
-  const { files, setFile, removeFile } = useAuthorizedAudio();
-  const file = files.get(songId) ?? null;
-  const [objectUrl, setObjectUrl] = useState('');
-  const [error, setError] = useState('');
-  const youtubeUrl = /(?:youtube\.com\/watch|youtu\.be\/)/i.test(sourceUrl);
+type YouTubePlayer = { destroy: () => void; getCurrentTime: () => number; getPlayerState: () => number; getDuration: () => number };
+type YouTubeApi = { Player: new (element: HTMLElement, options: { videoId?: string; playerVars?: { origin: string; rel: number; playsinline: number }; events: { onReady: (event: { target: YouTubePlayer & { getIframe: () => HTMLIFrameElement } }) => void; onStateChange: (event: { data: number; target: YouTubePlayer }) => void; onError: (event: { data: number }) => void } }) => YouTubePlayer };
+declare global {
+  interface Window {
+    YT?: YouTubeApi;
+    onYouTubeIframeAPIReady?: () => void;
+    __diturkatPlaybackProbe?: { title: string; videoId: string; state: number; currentTime: number; duration: number };
+  }
+}
+
+let youtubeApiPromise: Promise<YouTubeApi> | null = null;
+function loadYouTubeApi(): Promise<YouTubeApi> {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (!youtubeApiPromise) {
+    youtubeApiPromise = new Promise<YouTubeApi>((resolve, reject) => {
+      const timeout = window.setTimeout(() => reject(new Error('YouTube IFrame API yanıt vermedi.')), 10000);
+      const previous = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        previous?.();
+        window.clearTimeout(timeout);
+        if (window.YT?.Player) resolve(window.YT);
+        else reject(new Error('YouTube IFrame Player API yüklenemedi.'));
+      };
+      if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+        const script = document.createElement('script');
+        script.src = 'https://www.youtube.com/iframe_api';
+        script.async = true;
+        script.onerror = () => { window.clearTimeout(timeout); reject(new Error('YouTube IFrame Player API yüklenemedi.')); };
+        document.head.append(script);
+      }
+    }).catch((error: unknown) => { youtubeApiPromise = null; throw error; });
+  }
+  return youtubeApiPromise;
+}
+
+const youtubeErrorText: Record<number, string> = {
+  100: 'YouTube bu videoyu bulamadı; video kaldırılmış veya gizli olabilir.',
+  101: 'Yayıncı bu videonun gömülü oynatılmasına izin vermiyor.',
+  150: 'Yayıncı bu videonun gömülü oynatılmasına izin vermiyor.',
+  153: 'YouTube oynatıcı isteğinde HTTP Referer bilgisi bulunamadı.',
+};
+const formatPlaybackTime = (seconds: number) => {
+  const total = Math.floor(seconds);
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+};
+
+export function SongAudioPlayer({ title, sourceUrl, audioId, localAudioPath, fallbackEmbedUrl, fallbackProvider, fallbackYoutubeId, fallbackYoutubeUrl }: SongAudioPlayerProps) {
+  const playerMount = useRef<HTMLDivElement>(null);
+  const [apiError, setApiError] = useState('');
+  const [playbackSeconds, setPlaybackSeconds] = useState<number | null>(null);
+  const [localStatus, setLocalStatus] = useState<'checking' | 'ready' | 'missing'>(localAudioPath ? 'checking' : 'missing');
+  const [localAudioUrl, setLocalAudioUrl] = useState('');
 
   useEffect(() => {
-    if (!file) { setObjectUrl(''); return; }
-    const url = URL.createObjectURL(file);
-    setObjectUrl(url);
-    return () => URL.revokeObjectURL(url);
-  }, [file]);
+    let active = true;
+    if (!localAudioPath) { setLocalStatus('missing'); return; }
+    setLocalStatus('checking');
+    setLocalAudioUrl('');
+    const baseName = localAudioPath.replace(/^\/+/, '').replace(/\.(mp3|m4a)$/i, '');
+    const candidates = [`${baseName}.mp3`, `${baseName}.m4a`];
+    void (async () => {
+      for (const candidate of candidates) {
+        try {
+          const url = `${import.meta.env.BASE_URL}audio/${candidate}`;
+          const response = await fetch(url, { method: 'HEAD' });
+          if (response.ok) {
+            if (active) { setLocalAudioUrl(url); setLocalStatus('ready'); }
+            return;
+          }
+        } catch { /* Try the alternate supported extension. */ }
+      }
+      if (active) setLocalStatus('missing');
+    })();
+    return () => { active = false; };
+  }, [localAudioPath]);
 
+  useEffect(() => {
+    if (!audioId || localStatus !== 'missing' || !playerMount.current) return;
+    setApiError('');
+    setPlaybackSeconds(null);
+    let player: YouTubePlayer | undefined;
+    let active = true;
+    let readyTimer: number | undefined;
+    let progressTimer: number | undefined;
+    let host: HTMLDivElement | null = null;
+    let apiMount: HTMLDivElement | null = null;
+    loadYouTubeApi().then((api) => {
+      if (!active || !playerMount.current) return;
+      // YouTube replaces its mount node with an iframe. Give it an imperative
+      // child so React never tries to remove a node the API already replaced.
+      host = playerMount.current;
+      apiMount = document.createElement('div');
+      host.appendChild(apiMount);
+      player = new api.Player(apiMount, {
+        videoId: audioId,
+        playerVars: { origin: window.location.origin, rel: 0, playsinline: 1 },
+        events: {
+          onReady: (event) => {
+            window.clearTimeout(readyTimer);
+            event.target.getIframe().referrerPolicy = 'strict-origin-when-cross-origin';
+            progressTimer = window.setInterval(() => {
+              const state = event.target.getPlayerState();
+              const seconds = event.target.getCurrentTime();
+              if (import.meta.env.DEV && Number.isFinite(seconds)) {
+                window.__diturkatPlaybackProbe = { title, videoId: audioId, state, currentTime: seconds, duration: event.target.getDuration() };
+              }
+              if (state === 1) {
+                if (Number.isFinite(seconds) && seconds >= 0) setPlaybackSeconds(seconds);
+              }
+            }, 1000);
+          },
+          onStateChange: (event) => {
+            if (event.data === 1) {
+              const seconds = event.target.getCurrentTime();
+              if (Number.isFinite(seconds) && seconds >= 0) setPlaybackSeconds(seconds);
+            }
+          },
+          onError: (event) => {
+            window.clearTimeout(readyTimer);
+            setApiError(youtubeErrorText[event.data] ?? `YouTube oynatıcı hatası (${event.data}).`);
+          },
+        },
+      });
+      readyTimer = window.setTimeout(() => setApiError('YouTube oynatıcı yüklenemedi. Bağlantıyı kontrol edin.'), 12000);
+    }).catch((reason: unknown) => {
+      if (active) setApiError(reason instanceof Error ? reason.message : 'YouTube oynatıcısı başlatılamadı.');
+    });
+    return () => { active = false; window.clearTimeout(readyTimer); window.clearInterval(progressTimer); if (import.meta.env.DEV && window.__diturkatPlaybackProbe?.videoId === audioId) delete window.__diturkatPlaybackProbe; player?.destroy(); host?.replaceChildren(); };
+  }, [audioId, localStatus]);
+
+  const onLocalError = () => setLocalStatus('missing');
   return <section className="song-player-frame authorized-player" aria-label={`${title} türkü oynatıcısı`}>
     <div className="song-player-heading">
       <div>
         <span className="story-kind">TÜRKÜYÜ DİNLE</span>
         <strong>{title}</strong>
-        <small>{file ? 'Seçtiğin kayıt bu cihazda açılır.' : recordingAvailable ? 'Yayıncıdaki kayıt sayfası açılır. İzinli ses dosyanı seçersen bu sayfada dinleyebilirsin.' : 'Kontrol edilen arşivde bu eser için ses kaydı bulunamadı.'}</small>
+        <small>{localStatus === 'checking' ? 'İzinli yerel kayıt aranıyor…' : localStatus === 'ready' ? 'Proje içindeki izinli ses kaydı.' : audioId ? 'Resmî YouTube yayını · oynatma YouTube üzerinden yapılır.' : fallbackEmbedUrl ? `${fallbackProvider} · platform önizlemesi` : 'Bu eser için izinli, gömülebilir kayıt henüz hazır değil.'}</small>
       </div>
-      <a className="text-link" href={sourceUrl} target="_blank" rel="noopener noreferrer">
-        {recordingAvailable ? youtubeUrl ? 'YouTube’da dinle' : 'Yayıncıda dinle' : 'Kayıt bilgisini gör'} <ExternalLink size={13} />
-      </a>
     </div>
-
-    {file ? <div className="local-audio-ready">
-      <audio key={objectUrl} controls preload="metadata" src={objectUrl} onError={() => setError('Bu dosya tarayıcıda açılamadı. MP3, WAV, M4A veya OGG biçiminde başka bir kayıt seç.')} />
-      <small className="song-player-privacy">{file.name} · Yalnızca bu sekmede kullanılır; siteye yüklenmez.</small>
-    </div> : <div className="recording-unavailable" role="status">
-      <FileAudio size={18} />
-      <span><strong>{recordingAvailable ? 'Bu sayfada dinlemek için ses dosyası seç.' : 'Doğrulanmış bir ses kaydı listelenmiyor.'}</strong><small>{recordingAvailable ? 'Dosya bu cihazda açılır ve siteye yüklenmez.' : 'Repertuvar ve nota bilgisi kaynak sayfasında görülebilir.'}</small></span>
-    </div>}
-
-    <div className="song-player-actions">
-      <label className="audio-file-label"><FileAudio size={16} /> {file ? 'Başka kayıt seç' : 'İzinli ses dosyası seç'}
-        <input type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac" onChange={(event) => {
-          const selected = event.target.files?.[0];
-          if (!selected) return;
-          setError('');
-          setFile(songId, selected);
-          event.currentTarget.value = '';
-        }} />
-      </label>
-      {file && <button className="button local-clear-button" type="button" onClick={() => { setError(''); removeFile(songId); }}><Trash2 size={14} /> Seçimi kaldır</button>}
-    </div>
-    {error && <p className="audio-file-error" role="alert">{error}</p>}
+    {localStatus === 'ready' ? <div className="local-audio-ready">
+      <audio controls preload="metadata" src={localAudioUrl} onTimeUpdate={(event) => setPlaybackSeconds(event.currentTarget.currentTime)} onPlay={() => setPlaybackSeconds(0)} onError={onLocalError} />
+      <small className="song-player-privacy">İzinli yerel kayıt · public/audio</small>
+      {playbackSeconds !== null && <small className="song-player-privacy" role="status">Oynatma konumu: {formatPlaybackTime(playbackSeconds)}</small>}
+    </div> : localStatus === 'checking' ? <div className="recording-unavailable" role="status"><FileAudio size={18} /><span><strong>Kayıt aranıyor</strong><small>İzinli yerel dosya kontrol ediliyor.</small></span></div> : audioId ? <div className="youtube-player-viewport" aria-label={`${title} · ${apiError && fallbackEmbedUrl ? fallbackProvider : 'YouTube'} oynatıcı`}>
+      {apiError && fallbackEmbedUrl ? <iframe title={`${title} · ${fallbackProvider}`} src={fallbackEmbedUrl} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" loading="eager" /> : apiError && fallbackYoutubeId ? <iframe title={`${title} · yedek resmî YouTube kaydı`} src={`https://www.youtube.com/embed/${fallbackYoutubeId}?enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}&rel=0&playsinline=1`} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen loading="eager" /> : <div ref={playerMount} />}
+      {apiError && <p className="audio-file-error" role="status">{fallbackEmbedUrl ? `${apiError} ${fallbackProvider} yedek oynatıcı olarak gösteriliyor.` : fallbackYoutubeId ? `${apiError} · yedek YouTube kaydı oynatıcıda açıldı.` : apiError} <a href={fallbackYoutubeId && fallbackYoutubeUrl ? fallbackYoutubeUrl : sourceUrl} target="_blank" rel="noopener noreferrer">YouTube’da aç</a></p>}
+      {playbackSeconds !== null && <p className="youtube-player-status" role="status">Oynatma konumu: {formatPlaybackTime(playbackSeconds)}</p>}
+    </div> : fallbackEmbedUrl ? <div className="youtube-player-viewport" aria-label={`${title} · ${fallbackProvider} oynatıcı`}><iframe title={`${title} · ${fallbackProvider}`} src={fallbackEmbedUrl} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" loading="eager" /><p className="youtube-player-status">Bu yayın platform önizlemesi olabilir; tam süre hesabına erişim yoktur.</p></div> : <div className="recording-unavailable" role="status"><FileAudio size={18} /><span><strong>Kayıt yakında</strong><small>İzinli ses kaydı hazır olunca burada çalınabilir.</small></span></div>}
   </section>;
 }

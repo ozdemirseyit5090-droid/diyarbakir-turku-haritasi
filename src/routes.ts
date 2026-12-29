@@ -18,6 +18,7 @@ export type RouteResult = {
   durationMinutes: number;
   graphSourceTime?: string;
   maxAccessGapMeters?: number;
+  accessSegments?: Position[][];
 };
 
 export type RouteMode = 'walking' | 'driving';
@@ -198,6 +199,48 @@ export function calculateWalkingRoute(network: WalkingNetwork, stops: RoutePoint
     durationMinutes: totalMeters / 1.2 / 60,
     graphSourceTime: network.metadata?.sourceTimestamp,
     maxAccessGapMeters,
+  };
+}
+
+type FootRouteResponse = {
+  code?: string;
+  message?: string;
+  routes?: { distance: number; duration: number; geometry: { coordinates: Position[] } }[];
+  waypoints?: { distance?: number; location?: Position }[];
+};
+
+export async function calculateRoutedFootRoute(stops: RoutePoint[], signal: AbortSignal): Promise<RouteResult> {
+  if (stops.length < 2) throw new Error('Yürüyüş rotası için en az iki durak seçin.');
+  if (stops.length > 10) throw new Error('Yürüyüş rotasına en fazla 10 durak eklenebilir.');
+  const coordinates = stops.map((place) => `${place.coordinates[1]},${place.coordinates[0]}`).join(';');
+  const url = `https://routing.openstreetmap.de/routed-foot/route/v1/driving/${coordinates}?overview=full&geometries=geojson&steps=false`;
+  let response: Response;
+  try {
+    response = await fetch(url, { signal, headers: { Accept: 'application/json' } });
+  } catch (error) {
+    if (signal.aborted) throw error;
+    throw new Error('Yaya rota servisine ulaşılamadı. Biraz sonra yeniden deneyin.');
+  }
+  if (!response.ok) throw new Error(`Yaya rota servisi yanıt vermedi (${response.status}).`);
+  const data = await response.json() as FootRouteResponse;
+  const route = data.routes?.[0];
+  if (data.code !== 'Ok' || !route?.geometry?.coordinates?.length) {
+    throw new Error('routing.openstreetmap.de routed-foot üzerinde bu duraklar arasında yaya rotası bulunamadı.');
+  }
+  const waypoints = data.waypoints ?? [];
+  const maxAccessGapMeters = Math.max(0, ...waypoints.map((point) => point.distance ?? 0));
+  if (maxAccessGapMeters > 250) throw new Error('Bir durak yaya ağından 250 metreden fazla uzakta; yanlış bağlantı çizmemek için rota oluşturulmadı.');
+  const accessSegments = waypoints.flatMap((waypoint, index) => {
+    const stop = stops[index];
+    if (!stop || !waypoint.location || (waypoint.distance ?? 0) < 15) return [];
+    return [[[stop.coordinates[1], stop.coordinates[0]], waypoint.location] as Position[]];
+  });
+  return {
+    coordinates: route.geometry.coordinates,
+    distanceMeters: route.distance,
+    durationMinutes: route.duration / 60,
+    maxAccessGapMeters,
+    accessSegments,
   };
 }
 
