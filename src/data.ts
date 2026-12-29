@@ -365,10 +365,6 @@ export const sources = {
     label: 'Fevziye Alsaç · “Trajedya Mitinin Kahramanı Suzan/Suzi”, International Journal of Turkish Academic Studies, 2(3), 2021, s. 199–210 · efsane çözümlemesi',
     url: 'https://dergipark.org.tr/tr/download/article-file/2110952#page=2',
   },
-  newGateSlopeMusic: {
-    label: 'TRT Dinle · Muzaffer Ertürk, Yeni Kapının Yokuşu (resmî katalog)',
-    url: 'https://www.trtdinle.com/playlist/bulbulun-kanadi-sari-1855980?id=1610249',
-  },
   fourPillaredMinaret: {
     label: 'T.C. Kültür ve Turizm Bakanlığı · Diyarbakır cami ve kiliseleri · Şeyh Mutahhar / Dört Ayaklı Minare',
     url: 'https://diyarbakir.ktb.gov.tr/tr-56901/cami-ve-kiliseler.html',
@@ -636,10 +632,10 @@ const allPlaces: Place[] = [
     coordinateNote: 'Harita işareti Yeni Kapı’nın konumunu gösterir.',
     category: 'BES',
     tags: ['sur kapısı', 'doğu surları', 'kent geçidi'],
-    summary: 'Dicle’ye açılan tarihî kapı ve ona bağlanan doğu surları; adı iki Diyarbakır türküsünde geçer.',
+    summary: 'Dicle’ye açılan tarihî kapı ve ona bağlanan doğu surları; adı “Yeni Kapıda Atlılar” türküsünde geçer.',
     story: {
       heading: 'Dicle’ye açılan geçit',
-      body: 'Yeni Kapı, Diyarbakır surlarının Dicle’ye bakan doğu kapısıdır; Dicle Kapısı ve Su Kapısı adlarıyla da anılır. Diyarbakır Kent ve Tanıtım Portalı kapıyı basık kemerli tek girişli bir geçit olarak tanımlar, yapımını 1240–1241 yıllarına tarihler ve Ulu Cami’deki bir kitabede “Su Kapısı” adıyla geçtiğini aktarır. Bu, çevredeki doğu surlarıyla beraber kenti nehir ve Hevsel yönüne bağlayan tarihî eşiktir.\n\n“Yeni Kapıda Atlılar” ve “Yeni Kapının Yokuşu” repertuvar eserlerinin başlıkları Yeni Kapı adını doğrudan içerir; bu iki eser durağın türkü listesinde yer alır. Galerideki 2005 fotoğrafları doğu sur hattı dizisindendir; kaynak kapı açıklığını bu karelerde tanımlamadığı için görseller kapının kendisi olarak sunulmaz.',
+      body: 'Yeni Kapı, Diyarbakır surlarının Dicle’ye bakan doğu kapısıdır; Dicle Kapısı ve Su Kapısı adlarıyla da anılır. Diyarbakır Kent ve Tanıtım Portalı kapıyı basık kemerli tek girişli bir geçit olarak tanımlar, yapımını 1240–1241 yıllarına tarihler ve Ulu Cami’deki bir kitabede “Su Kapısı” adıyla geçtiğini aktarır. Bu, çevredeki doğu surlarıyla beraber kenti nehir ve Hevsel yönüne bağlayan tarihî eşiktir.\n\n“Yeni Kapıda Atlılar” repertuvar başlığı Yeni Kapı adını doğrudan içerir ve bu nedenle durağın türkü listesinde yer alır. Galerideki 2005 fotoğrafları doğu sur hattı dizisindendir; kaynak kapı açıklığını bu karelerde tanımlamadığı için görseller kapının kendisi olarak sunulmaz.',
       sources: [sources.newGateHistory, sources.unesco, sources.newGate],
     },
     visualReference: {
@@ -1395,26 +1391,6 @@ const allSongs: Song[] = [
     sources: [sources.meclisSong, sources.meclisMusic, sources.erdag],
   },
   {
-    id: 'yeni-kapinin-yokusu',
-    title: 'Yeni Kapının Yokuşu',
-    alternateTitle: 'Yenide Kapının Yokuşu',
-    repertory: 'TRT repertuvarı · no. 2220 · Diyarbakır · kaynak kişi: Selahattin Mazlumoğlu',
-    performer: 'Muzaffer Ertürk',
-    recording: 'TRT Dinle · resmî katalog kaydı',
-    audioUrl: sources.newGateSlopeMusic.url!,
-    storyHeading: 'Yokuşta kalan bir sevda sesi',
-    story: 'Dicle Üniversitesi tezindeki çözümlemede anlatıcı, sevdiğinin bakışına kapılmış fakat ona kavuşamamış bir âşıktır. Hayranlıkla başlayan sesleniş, karşılık bulmayan istekle siteme ve ayrılık kederine dönüşür. Gözyaşı ve yanma imgeleri, sevdanın yoğunluğunu artırır. “Yeni Kapının Yokuşu” adı, bu özlem ezgisini Yeni Kapı çevresinin kent belleğine yerleştirir.',
-    storySources: [sources.contentAnalysisThesis, sources.newGateSlopeMusic],
-    storyVariants: [
-      { heading: 'Kavuşamama ve yokuş imgesi', body: 'Anlatıcı sevdiğine kavuşamamayı ve bunun yarattığı kederi dile getirir; yokuş adı sevda anlatısının kent çerçevesidir.', certainty: 'İçerik çözümlemesi, s. 63–64.', sources: [sources.contentAnalysisThesis] },
-      { heading: 'Repertuvar ve icra', body: 'Türkü 2220 numarasıyla Diyarbakır yöresine kaydedilmiştir. TRT Dinle kataloğu Muzaffer Ertürk icrasını aynı repertuvar adıyla listeler. TRT katalog kaydı var; site içinde çalınabilecek izinli/gömülebilir kayıt doğrulanmadı.', certainty: 'Repertuvar ve TRT Dinle katalog künyesi.', sources: [sources.contentAnalysisThesis, sources.newGateSlopeMusic] },
-    ],
-    placeLinks: [
-      { placeId: 'yeni-kapi', status: 'başlıkta açıkça geçiyor', confidence: 'yüksek', evidence: 'Başlık Yeni Kapı’nın yokuşunu adlandırır.' },
-    ],
-    sources: [sources.contentAnalysisThesis, sources.newGateSlopeMusic],
-  },
-  {
     id: 'seyrantepe-bagliktir',
     title: 'Seyrantepe Bağlıktır',
     repertory: 'Diyarbakır yöresi · kaynak kişi: Gıyas Coşkun · tezde analiz edilen repertuvar eseri',
@@ -1589,7 +1565,7 @@ const curatedPlaceIds = new Set([
 const curatedSongOrder = [
   'mardin-kapi', 'uc-kardestik-geyik-avina', 'yeni-kapi', 'benusene-gideyim',
   'suzan-suzi', 'ogul-bugun-duman-almis-hevseli', 'diyarbekir-sad-akar',
-  'diyarbekir-kuceleri', 'yeni-kapinin-yokusu', 'haram-sudan-atladim', 'makaram-sari-baglar',
+  'diyarbekir-kuceleri', 'haram-sudan-atladim', 'makaram-sari-baglar',
 ];
 const curatedSongIds = new Set(curatedSongOrder);
 const curatedSongRank = new Map(curatedSongOrder.map((id, index) => [id, index]));

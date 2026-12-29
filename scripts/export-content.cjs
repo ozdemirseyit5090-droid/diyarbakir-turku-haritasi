@@ -123,7 +123,7 @@ songs.forEach((song, index) => {
       textBlock(place.folkStory.body);
       sourceList(place.folkStory.sources, 'Rivayet kaynakları');
     } else {
-      add('Halk rivayeti: İncelenen kaynaklarda bağımsız, kaynaklandırılabilir bir halk rivayeti doğrulanmadı.');
+      add('Halk rivayeti: Bu durak için kaynaklandırılmış ayrı bir anlatı kaydı eklenmemiş; doğrulanmamış anlatı tarihî olay gibi sunulmaz.');
       add('');
     }
     photosFor(place);

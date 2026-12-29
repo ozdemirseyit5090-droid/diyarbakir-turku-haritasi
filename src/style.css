@@ -201,7 +201,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .evidence-song-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
 .evidence-song-copy strong { color: #3f463e; font-size: 9px; }
 .evidence-song-copy small { color: #77786e; font-size: 8px; line-height: 1.5; }
+.relationship-confidence { font-weight: 700; }
+.relationship-confidence.confidence-high { color: #4c7057; }
+.relationship-confidence.confidence-medium { color: #8a6c38; }
+.relationship-confidence.confidence-low { color: #8d6655; }
+.song-link-evidence { white-space: normal; }
 .evidence-link > svg { flex: 0 0 auto; margin: 5px 0 0 auto; color: #878b7e; }
+.song-place-association { padding: 10px 0 3px; border-top: 1px solid #e1ded3; }
+.song-place-association-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
+.song-place-association-heading strong { color: #3f463e; font: 600 12px var(--serif); }
+.song-place-association-status { display: block; margin-top: 4px; color: #77786e; font-size: 8px; line-height: 1.5; }
+.song-place-association > p { margin: 5px 0; color: #686a61; font-size: 9px; line-height: 1.6; }
+.song-place-association .text-link { margin-top: 3px; }
 .no-evidence { margin: 9px 0 0; color: #77776e; font-size: 8px; line-height: 1.6; }
 .coordinate-note { margin-top: 12px; display: flex; align-items: flex-start; gap: 6px; color: #848176; font-size: 8px; line-height: 1.5; }
 .coordinate-note > svg { flex: 0 0 auto; margin-top: 1px; color: #8e7954; }
@@ -1300,3 +1311,29 @@ body { background: var(--paper); color: var(--ink); }
 .gallery-all-list img { display: block; width: 100%; height: auto; min-height: 0; max-height: min(74vh, 740px); object-fit: contain; background: #222b25; }
 .gallery-all-list figcaption { display: grid; gap: 4px; padding: 10px 14px; color: #536257; font-size: 12px; }
 .gallery-all-list a { color: #365c47; }
+
+@media (max-width: 600px) {
+  .detail-photo figcaption { font-size: 10px; line-height: 1.55; }
+  .detail-eyebrow { font-size: 9px; letter-spacing: .05em; }
+  .detail-summary { font-size: 13px; line-height: 1.6; }
+  .story-kind { font-size: 10px; line-height: 1.5; }
+  .story-heading h3 { font-size: 16px; }
+  .story-block > p { font-size: 13px; line-height: 1.7; }
+  .block-label { font-size: 10px; line-height: 1.5; }
+  .evidence-song-copy strong { font-size: 13px; }
+  .evidence-song-copy small,
+  .song-place-association-status,
+  .song-place-association > p,
+  .no-evidence,
+  .coordinate-note,
+  .source-list li { font-size: 12px; line-height: 1.6; }
+  .song-place-association-heading strong { font-size: 15px; }
+  .relationship-confidence { font-size: 11px; }
+  .sources-disclosure summary,
+  .text-link { font-size: 12px; }
+  .song-option-copy strong { font-size: 14px; }
+  .song-option-copy small { font-size: 11px; }
+  .catalogue-limit { font-size: 11px; }
+  .song-recording strong { font-size: 12px; }
+  .song-recording small { font-size: 11px; }
+}

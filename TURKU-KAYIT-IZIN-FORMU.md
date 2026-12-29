@@ -37,7 +37,6 @@ Ben, yukarıda belirtilen hak sahibi/yetkili temsilci olarak, bu kaydın DİTÜR
 - `ogul-bugun-duman-almis-hevseli.mp3` — Oğul Bugün Duman Almış Hevseli
 - `diyarbekir-sad-akar.mp3` — Diyarbekir Şad Akar
 - `diyarbekir-kuceleri.mp3` — Diyarbekir Küçeleri
-- `yeni-kapinin-yokusu.mp3` — Yeni Kapının Yokuşu
 - `haram-sudan-atladim.mp3` — Haram Sudan Atladım
 - `makaram-sari-baglar.mp3` — Makaram Sarı Bağlar
 

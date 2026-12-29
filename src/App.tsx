@@ -157,6 +157,18 @@ function PhotoGallery({ title, photos, song = false }: { title: string; photos: 
   );
 }
 
+function songPlaceConfidenceLabel(confidence: Song['placeLinks'][number]['confidence']) {
+  if (confidence === 'yüksek') return 'Doğrudan · yüksek güven';
+  if (confidence === 'orta') return 'Rivayet bağı · orta güven';
+  return 'Bağlamsal yorum · düşük güven';
+}
+
+function songPlaceConfidenceClass(confidence: Song['placeLinks'][number]['confidence']) {
+  if (confidence === 'yüksek') return 'confidence-high';
+  if (confidence === 'orta') return 'confidence-medium';
+  return 'confidence-low';
+}
+
 function PlaceDetail({
   place,
   onSong,
@@ -167,7 +179,7 @@ function PlaceDetail({
   onAddStop: (place: Place) => void;
 }) {
   const category = categoryInfo[place.category];
-  const related = songs.flatMap((song) => song.placeLinks.filter((link) => link.placeId === place.id && link.confidence === 'yüksek').map((link) => ({ link, song })));
+  const related = songs.flatMap((song) => song.placeLinks.filter((link) => link.placeId === place.id).map((link) => ({ link, song })));
   const mapLink = place.coordinateSource;
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place.coordinates[0]},${place.coordinates[1]}`;
   const galleryPhotos = [place.photo, ...(place.photos ?? [])].filter((photo): photo is PhotoCredit => Boolean(photo)).slice(0, 12);
@@ -201,12 +213,20 @@ function PlaceDetail({
           <ReadAloud title={place.folkStory.heading} text={place.folkStory.body} />
           <StorySources label="Rivayet / sözlü anlatı kaynakları" items={place.folkStory.sources} />
         </div>}
+        {!place.folkStory && <div className="story-block folk-story-block">
+          <span className="story-kind">RİVAYET / SÖZLÜ ANLATI</span>
+          <p className="no-evidence">Bu durak için kaynaklandırılmış ayrı bir halk rivayeti henüz eklenmedi; doğrulanmamış anlatı tarihî bilgi gibi sunulmaz.</p>
+        </div>}
         <div className="evidence-block">
-          <div className="block-label"><ShieldCheck size={14} /> TÜRKÜ – MEKÂN BAĞI</div>
+          <div className="block-label"><ShieldCheck size={14} /> TÜRKÜLER VE BAĞLANTI GÜVENİ</div>
           {related.length ? related.map(({ link, song }) => song && (
-            <button className="evidence-link" key={`${song.id}-${link.status}`} onClick={() => onSong(song)}>
+            <button className="evidence-link" key={`${song.id}-${link.placeId}`} onClick={() => onSong(song)}>
               <span className="evidence-song-icon"><AudioLines size={15} /></span>
-              <span className="evidence-song-copy"><strong>{song.title}</strong></span>
+              <span className="evidence-song-copy">
+                <strong>{song.title}</strong>
+                <small className={`relationship-confidence ${songPlaceConfidenceClass(link.confidence)}`}>{songPlaceConfidenceLabel(link.confidence)} · {link.status}</small>
+                <small className="song-link-evidence">{link.evidence}</small>
+              </span>
               <ArrowRight size={15} />
             </button>
           )) : <p className="no-evidence">Bu yer için sağlanan kaynaklarda doğrulanmış tekil bir türkü bağı bulunmadı. Yer hikâyesi müzik kaydından ayrı gösteriliyor.</p>}
@@ -222,19 +242,19 @@ function PlaceDetail({
 }
 
 function SongDetail({ song, onPlace }: { song: Song; onPlace: (place: Place) => void }) {
-  const primaryLink = song.placeLinks.find((link) => link.confidence === 'yüksek');
-  const tiedPlaces = primaryLink
-    ? [{ link: primaryLink, place: places.find((place) => place.id === primaryLink.placeId) }].filter((item) => item.place)
-    : [];
-  const featured = tiedPlaces.find(({ place }) => place?.photo);
-  const featuredPlace = featured?.place;
+  const placeAssociations = song.placeLinks.flatMap((link) => {
+    const place = places.find((candidate) => candidate.id === link.placeId);
+    return place ? [{ link, place }] : [];
+  });
+  const primaryAssociation = placeAssociations.find(({ link }) => link.confidence === 'yüksek');
+  const featuredPlace = primaryAssociation?.place;
   const featuredPhotos = featuredPlace ? [featuredPlace.photo, ...(featuredPlace.photos ?? [])].filter((photo): photo is PhotoCredit => Boolean(photo)).slice(0, 12) : [];
   return (
     <article className="song-detail detail-card">
       <div className="detail-body song-player-first">
         <SongAudioPlayer title={song.title} sourceUrl={song.audioUrl} audioId={song.audioId} localAudioPath={song.localAudioPath ?? song.localAudioCandidate} fallbackEmbedUrl={song.audioFallbackEmbedUrl} fallbackProvider={song.audioFallbackProvider} fallbackYoutubeId={song.audioFallbackId} fallbackYoutubeUrl={song.audioFallbackSourceUrl} />
       </div>
-      {featuredPhotos.length ? <PhotoGallery title={featuredPlace!.shortName} photos={featuredPhotos} song /> : <div className="song-no-place-image"><AudioLines size={36} /><span>{tiedPlaces[0]?.place ? `${tiedPlaces[0].place.shortName} için doğrulanmış fotoğraf yok.` : 'Bu eser için kesin tarihî mekân bağlantısı doğrulanmadı.'}</span><small>Yanlış konum veya mekân fotoğrafı eklenmedi.</small></div>}
+      {featuredPlace && featuredPhotos.length ? <PhotoGallery title={featuredPlace.shortName} photos={featuredPhotos} song /> : <div className="song-no-place-image"><AudioLines size={36} /><span>{featuredPlace ? `${featuredPlace.shortName} için doğrulanmış fotoğraf yok.` : 'Doğrudan birincil mekân doğrulanmadı; aşağıdaki bağlantılar güven düzeyiyle açıklanır.'}</span><small>Başka durakların fotoğrafı bu esere eklenmedi.</small></div>}
       <div className="detail-body">
         <div className="detail-eyebrow"><span className="category-mark" style={{ background: '#bd6a4a' }} />DİYARBAKIR YÖRESİ · TÜRKÜ KAYDI</div>
         <h2>{song.title}{song.alternateTitle && <span className="alternate-title">{song.alternateTitle}</span>}</h2>
@@ -248,36 +268,35 @@ function SongDetail({ song, onPlace }: { song: Song; onPlace: (place: Place) => 
           {song.storyVariants?.map((variant) => <div className="variant-card" key={variant.heading}><strong>{variant.heading}</strong><StoryText body={variant.body} />{variant.sources?.length ? <StorySources label={`${variant.heading} kaynakları`} items={variant.sources} /> : null}</div>)}
           <StorySources label="Repertuvar, kayıt ve ek kaynaklar" items={song.sources} />
         </div>
-        {tiedPlaces.map(({ place }) => {
-          if (!place) return null;
-          const relationLabel = 'TÜRKÜYLE İLİŞKİLİ DURAK';
-          const placePhotos = [place.photo, ...(place.photos ?? [])].filter((photo): photo is PhotoCredit => Boolean(photo)).slice(0, 12);
-          return (
-            <section className="linked-place-narrative" key={`${song.id}-${place.id}`} aria-label={`${place.name} hikâyesi ve türkü bağlantısı`}>
-              {place.id !== featuredPlace?.id && placePhotos.length > 0 && <PhotoGallery title={place.shortName} photos={placePhotos} song />}
-              <div className="linked-place-heading">
-                <span className="story-kind">{relationLabel}</span>
-                <h3>{place.name}</h3>
-              </div>
-              <div className="story-block">
-                <span className="story-kind">{place.category === 'DOG' ? 'MEKÂNIN COĞRAFİ ÖYKÜSÜ' : 'MEKÂNIN TARİHÎ HİKÂYESİ'}</span>
-                <div className="story-heading"><BookOpen size={15} /><h3>{place.story.heading}</h3></div>
-                <StoryText body={place.story.body} />
-                <StorySources label="Mekân tarihinin kaynakları" items={place.story.sources} />
-              </div>
-              <button className="text-link linked-place-open" onClick={() => onPlace(place)}>Atlas durağını aç <ArrowRight size={14} /></button>
-            </section>
-          );
-        })}
+        {primaryAssociation && <section className="linked-place-narrative" aria-label={`${primaryAssociation.place.name} hikâyesi ve türkü bağlantısı`}>
+          <div className="linked-place-heading">
+            <span className="story-kind">{songPlaceConfidenceLabel(primaryAssociation.link.confidence)} · {primaryAssociation.link.status}</span>
+            <h3>{primaryAssociation.place.name}</h3>
+          </div>
+          <div className="story-block">
+            <span className="story-kind">{primaryAssociation.place.category === 'DOG' ? 'MEKÂNIN COĞRAFİ ÖYKÜSÜ' : 'MEKÂNIN TARİHÎ HİKÂYESİ'}</span>
+            <div className="story-heading"><BookOpen size={15} /><h3>{primaryAssociation.place.story.heading}</h3></div>
+            <StoryText body={primaryAssociation.place.story.body} />
+            <StorySources label="Mekân tarihinin kaynakları" items={primaryAssociation.place.story.sources} />
+          </div>
+          <button className="text-link linked-place-open" onClick={() => onPlace(primaryAssociation.place)}>Atlas durağını aç <ArrowRight size={14} /></button>
+        </section>}
 
         <QRCodeShare kind="turku" id={song.id} title={song.title} />
 
         <div className="evidence-block">
-          <div className="block-label"><MapPinned size={14} /> DOĞRUDAN TÜRKÜ – MEKÂN BAĞI</div>
-          {tiedPlaces.length ? tiedPlaces.map(({ place }) => {
-            if (!place) return null;
-            return <button className="related-place" key={place.id} onClick={() => onPlace(place)}><span>⌖</span><strong>{place.shortName}</strong><ArrowRight size={14} /></button>;
-          }) : <p className="no-evidence">Bu türkünün atlasla doğrulanmış belirli bir mekân bağı yok.</p>}
+          <div className="block-label"><MapPinned size={14} /> TÜRKÜNÜN MEKÂN BAĞLANTILARI</div>
+          {placeAssociations.length ? placeAssociations.map(({ link, place }) => (
+            <div className="song-place-association" key={`${song.id}-${place.id}`}>
+              <div className="song-place-association-heading">
+                <strong>{place.shortName}</strong>
+                <span className={`relationship-confidence ${songPlaceConfidenceClass(link.confidence)}`}>{songPlaceConfidenceLabel(link.confidence)}</span>
+              </div>
+              <small className="song-place-association-status">{link.status}</small>
+              <p>{link.evidence}</p>
+              <button className="text-link" onClick={() => onPlace(place)}>Durağın hikâyesini aç <ArrowRight size={14} /></button>
+            </div>
+          )) : <p className="no-evidence">Bu eser için belirli bir tarihî mekân bağı doğrulanmadı; mekân bilgisi uydurularak eklenmedi.</p>}
         </div>
       </div>
     </article>
@@ -416,7 +435,7 @@ function SongCatalogue({ songsList, selectedSong, onSelectSong, onPlace }: {
     <div className="catalogue-panel">
       <div className="panel-eyebrow"><AudioLines size={14} /> TÜRKÜ ARŞİVİ · {songsList.length} KAYIT</div>
       <h2>Türkü arşivi</h2>
-      <p className="panel-lede">Türküleri ve kayıtlarını keşfet; yalnız doğrudan doğrulanmış mekân bağı ilgili durağın hikâyesiyle gösterilir.</p>
+      <p className="panel-lede">Türküleri kaynaklarıyla keşfet; doğrudan, rivayet ve bağlamsal mekân bağlantıları güven düzeyiyle açıklanır.</p>
       <label className="catalogue-search"><Search size={15} /><span className="sr-only">Türkü arşivinde ara</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Türkü, sanatçı veya hikâyede ara" />{query && <button type="button" aria-label="Türkü aramasını temizle" onClick={() => setQuery('')}><X size={14} /></button>}</label>
       <p className="catalogue-count" aria-live="polite">{visibleSongs.length} / {songsList.length} türkü gösteriliyor</p>
       <div className="song-catalogue-list" id="song-catalogue-list" aria-label="Türkü seç">
@@ -436,7 +455,7 @@ function SongCatalogue({ songsList, selectedSong, onSelectSong, onPlace }: {
         <button type="button" className="text-link catalogue-return" onClick={() => document.getElementById('song-catalogue-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}><BookOpen size={14} /> Türkü listesine dön</button>
         <SongDetail song={selectedSong} onPlace={onPlace} />
       </div>
-      <p className="catalogue-limit"><ShieldCheck size={14} /> Orta ve düşük güvenli dolaylı bağlar, başka bir durağın hikâyesi veya fotoğrafı olarak gösterilmez.</p>
+      <p className="catalogue-limit"><ShieldCheck size={14} /> Bir türkü birden çok durağa bağlanabilir; her bağın kanıtı ayrı gösterilir, ikincil durakların fotoğrafı ve hikâyesi ana içeriğe karışmaz.</p>
     </div>
   );
 }
