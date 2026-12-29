@@ -448,6 +448,17 @@ function MethodSection() {
         <div className="bibliography"><div className="block-label"><BookOpen size={14} /> TÜRKÜ VE ARAŞTIRMA KAYNAKLARI</div><SourceList items={researchBaseSources} /></div>
         <div className="bibliography"><div className="block-label"><BookOpen size={14} /> MEKÂN, HARİTA VE GÖRSEL KAYNAKLARI</div><SourceList items={methodologySources} /></div>
       </details>
+      <section className="contributors-block" aria-labelledby="contributors-heading">
+        <div className="block-label"><ShieldCheck size={14} /> EMEĞİ GEÇENLER VE TEKNOLOJİLER</div>
+        <h3 id="contributors-heading">Veri, tasarım ve açık kaynak katkıları</h3>
+        <ul>
+          <li><strong>Mekân ve türkü araştırması:</strong> UNESCO, Kültür ve Turizm Bakanlığı, Diyarbakır kent kurumları, DergiPark, YÖK tezleri ve TRT repertuvar kaynakları.</li>
+          <li><strong>Fotoğraf ve görsel emekleri:</strong> Wikimedia Commons ve UNESCO belgeleme fotoğrafçıları; her görselin adı, tarih, kaynak ve lisansı mekân galerisinde gösterilir.</li>
+          <li><strong>Harita verisi:</strong> OpenStreetMap topluluğu ve katkıda bulunanları; rota hesaplamada routed-foot ve OSRM açık yollar ağı.</li>
+          <li><strong>Uydu ve CBS:</strong> Esri World Imagery seçeneği (anahtar ile); lisanslı 2022 Maxar/Vantor Open Data yedeği.</li>
+          <li><strong>Teknoloji:</strong> Vite, React, TypeScript, Leaflet ve GitHub Pages.</li>
+        </ul>
+      </section>
       <nav className="source-pages-links" aria-label="Ayrıntılı kaynak sayfaları">
         <a href="kaynak/tez/">Tez ve araştırmalar</a>
         <a href="kaynak/pdf/">PDF künyeleri</a>
@@ -460,6 +471,10 @@ function MethodSection() {
 
 export default function App() {
   const [sharedView] = useState(resolveSharedView);
+  const [language, setLanguage] = useState<'tr' | 'en'>(() => {
+    const saved = typeof window !== 'undefined' ? window.localStorage.getItem('diturkat-language') : null;
+    return saved === 'en' ? 'en' : 'tr';
+  });
   const [mode, setMode] = useState<Mode>(() => sharedView?.kind === 'turku' ? 'songs' : 'places');
   const [selectedPlaceId, setSelectedPlaceId] = useState(() => sharedView?.kind === 'durak' ? sharedView.id : 'mardin-kapi');
   const [selectedSongId, setSelectedSongId] = useState(() => sharedView?.kind === 'turku' ? sharedView.id : 'mardin-kapi');
@@ -479,6 +494,11 @@ export default function App() {
 
   const selectedPlace = places.find((place) => place.id === selectedPlaceId) ?? places[0]!;
   const selectedSong = songs.find((song) => song.id === selectedSongId) ?? songs[0]!;
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    window.localStorage.setItem('diturkat-language', language);
+  }, [language]);
 
   useEffect(() => () => {
     if (locationWatchId.current !== null) navigator.geolocation?.clearWatch(locationWatchId.current);
@@ -660,19 +680,20 @@ export default function App() {
         </a>
         <button className="mobile-menu-toggle" aria-label={mobileMenuOpen ? 'Menüyü kapat' : 'Menüyü aç'} aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen((open) => !open)}>{mobileMenuOpen ? <X /> : <Menu />}</button>
         <nav className={`main-nav ${mobileMenuOpen ? 'is-open' : ''}`} aria-label="Ana menü">
-          <a className={mode === 'places' ? 'current' : ''} href="#atlas" onClick={(event) => { event.preventDefault(); scrollToWorkspace('places', '#atlas'); }}>Atlas</a>
-          <a className={mode === 'routes' ? 'current' : ''} href="#rotam" onClick={(event) => { event.preventDefault(); scrollToWorkspace('routes', '#rotam'); }}>Rotam</a>
-          <a className={mode === 'songs' ? 'current' : ''} href="#turkuler" onClick={(event) => { event.preventDefault(); scrollToWorkspace('songs', '#turkuler'); }}>Türküler</a>
-          <a href="#yontem" onClick={(event) => { event.preventDefault(); navigateMethod(); }}>Kaynakça</a>
+          <a className={mode === 'places' ? 'current' : ''} href="#atlas" onClick={(event) => { event.preventDefault(); scrollToWorkspace('places', '#atlas'); }}>{language === 'en' ? 'Map & places' : 'Atlas'}</a>
+          <a className={mode === 'routes' ? 'current' : ''} href="#rotam" onClick={(event) => { event.preventDefault(); scrollToWorkspace('routes', '#rotam'); }}>{language === 'en' ? 'My route' : 'Rotam'}</a>
+          <a className={mode === 'songs' ? 'current' : ''} href="#turkuler" onClick={(event) => { event.preventDefault(); scrollToWorkspace('songs', '#turkuler'); }}>{language === 'en' ? 'Songs' : 'Türküler'}</a>
+          <a href="#yontem" onClick={(event) => { event.preventDefault(); navigateMethod(); }}>{language === 'en' ? 'Sources' : 'Kaynakça'}</a>
         </nav>
+        <button type="button" className="language-toggle" aria-label={language === 'tr' ? 'Switch to English' : 'Türkçe’ye geç'} onClick={() => setLanguage((current) => current === 'tr' ? 'en' : 'tr')}>{language === 'tr' ? 'EN' : 'TR'}</button>
       </header>
 
       <main id="top">
         <section className="hero-section">
           <div className="hero-copy">
           <div className="hero-eyebrow"><span className="eyebrow-line" /><span className="hero-eyebrow-copy">DİTÜRKAT · MÜZİK COĞRAFYASI · DİYARBAKIR</span></div>
-            <h1>Diyarbakır’ı<br /><em>ezgilerinden</em><br />tanı.</h1>
-            <p className="hero-description">Diyarbakır türkülerindeki coğrafi izleri haritada keşfet; tarihî durakların hikâyelerini oku, türkü rotanı oluştur.</p>
+            <h1>{language === 'en' ? <>Discover Diyarbakır<br /><em>through its songs</em>.</> : <>Diyarbakır’ı<br /><em>ezgilerinden</em><br />tanı.</>}</h1>
+            <p className="hero-description">{language === 'en' ? 'Explore the geography of Diyarbakır folk songs, read sourced historical stories and create a cultural route.' : 'Diyarbakır türkülerindeki coğrafi izleri haritada keşfet; tarihî durakların hikâyelerini oku, türkü rotanı oluştur.'}</p>
             <div className="hero-actions">
               <button className="button button-primary hero-button" onClick={() => scrollToWorkspace('places', '#atlas')}><MapPinned size={16} /> Haritayı keşfet <ArrowRight size={15} /></button>
               <button className="hero-text-button" onClick={() => scrollToWorkspace('songs', '#turkuler')}><AudioLines size={15} /> Türküleri dinle</button>

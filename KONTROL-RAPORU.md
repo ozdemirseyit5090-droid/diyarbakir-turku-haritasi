@@ -1,5 +1,17 @@
 # Diyarbakır’ın Türkü Haritası · Kontrol raporu
 
+## 29 Aralık 2026 güncel CBS ve doğrulama ekleri
+
+- Harita; Mekânlar, Surlar (yaklaşık), Hevsel (yaklaşık), Mesafe ölç ve GeoJSON indirme kontrolleriyle genişletildi. Surlar ve Hevsel için çizilen alanlar kesin sınır değildir ve arayüzde “yaklaşık” olarak gösterilir.
+- Canlı konum yalnız ziyaretçi izin verdiğinde alınır; doğruluk dairesi ve konum işareti haritada gösterilir. Konum numarası kaynağa/servise ek bilgi olarak gönderilir; tarayıcı oturumunda izlenir.
+- Harita çizimi Leaflet canvas yerine SVG/DOM katmanına alındı; oluşturulan çizim hatası düzeltildi.
+- Kaynak/lisans künyesi doğrulanmamış kullanıcı ve haber görselleri aktif galerilerden çıkarıldı. 10 durakta lisanslı veya lisans durumu açıkça belirtilen görsel kayıtları kaldı.
+- `npm run audit:data` geçti: 12 türkü, 10 durak, 3 rota.
+- `npm run audit:youtube` yayın künyelerini kontrol etti: 9 YouTube kaydı başlık/yayıncı künyesiyle eşleşti, 2 kayıt haricî yayın olarak listelendi, 1 kaydın doğrulanmış sesi bulunmadı. Bu kontrol ses dosyası telif izni veya gömülü çalma başarısını kanıtlamaz.
+- `npm run build` geçti.
+- Esri anahtarı henüz yapılandırılmadı; anahtar olmadan lisanslı 2022 Maxar/Vantor yedeği ve OpenStreetMap tabanı kullanılır. Anahtar, `.env.local` veya GitHub Actions secret olarak tutulmalıdır.
+- GitHub Pages yayın testi, mobil cihaz testi ve Esri canlı tabanının gerçek anahtarla çalışması henüz yapılmamış olarak kabul edilmelidir.
+
 Güncelleme: 2026-12-28 · Kaynak kayıtları src/data.ts üzerinden üretildi.
 
 Kapsam: 10 durak, 12 türkü, 3 rota.

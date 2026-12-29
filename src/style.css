@@ -41,6 +41,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .brand-wordmark strong, .footer-brand strong { font-family: var(--serif); font-size: 19px; letter-spacing: .11em; font-weight: 600; line-height: 1; }
 .brand-wordmark small, .footer-brand small { color: var(--muted); font-size: 8px; font-weight: 700; letter-spacing: .14em; }
 .main-nav { height: 100%; display: flex; align-items: center; gap: clamp(20px, 3vw, 47px); }
+.language-toggle { min-width: 38px; height: 34px; border: 1px solid #a9a99f; border-radius: 18px; background: transparent; color: var(--green-deep); font-size: 10px; font-weight: 800; letter-spacing: .08em; cursor: pointer; }
+.language-toggle:hover { background: #ece9de; }
 .main-nav a { height: 100%; position: relative; display: inline-flex; align-items: center; color: #55584f; font-size: 12px; font-weight: 600; text-decoration: none; transition: color .2s ease; }
 .main-nav a:hover, .main-nav a.current { color: var(--green-deep); }
 .main-nav a.current::after { position: absolute; content: ''; left: 0; right: 0; bottom: 0; height: 2px; background: var(--rust); }
@@ -341,6 +343,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .bibliography > .source-list { margin-top: 13px; grid-template-columns: 1fr 1fr; column-gap: 30px; }
 .source-pages-links { margin: 15px 0 0; display: flex; flex-wrap: wrap; gap: 10px 18px; }
 .source-pages-links a { color: var(--green-deep); text-underline-offset: 3px; font-size: 13px; }
+.contributors-block { margin-top: 18px; padding: 22px; border: 1px solid #ded9ce; background: #f9f7f1; }
+.contributors-block h3 { margin: 10px 0 12px; color: var(--green-deep); font: 500 20px var(--serif); }
+.contributors-block ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+.contributors-block li { color: #66685f; font-size: 12px; line-height: 1.65; }
+.contributors-block li strong { color: #46584b; }
 .data-stamp { margin-top: 13px; color: #969286; font-size: 8px; text-align: right; }
 
 .site-footer { min-height: 111px; padding: 25px clamp(24px, 5vw, 75px); display: flex; align-items: center; justify-content: space-between; gap: 22px; border-top: 1px solid #d4cfc2; background: #ebe7dc; }

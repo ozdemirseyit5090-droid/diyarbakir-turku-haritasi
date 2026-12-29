@@ -25,6 +25,14 @@ OpenStreetMap sokak karoları kullanılır; bağlantı aksarsa yerel OSM vektör
 
 Uydu katmanı Maxar / Vantor Open Data'nın 18 Haziran 2022 tarihli, deprem öncesi görüntülerini kullanır. Sağlayıcı koşulları CC BY-NC 4.0 olduğundan yalnız ticari olmayan kullanım içindir; haritada atıf ve lisans görünür. Görüntüler güncel yapı durumunu göstermez. Ticari yayın gerekirse bu katmanı kapatıp uygun lisanslı bir sağlayıcı anahtarı yapılandırın. [Maxar Open Data kullanım protokolü](https://maxar-marketing.s3.amazonaws.com/files/downloads/119757_opendataprotocol_2020_04.pdf).
 
+Canlı Esri uydu tabanı isteğe bağlıdır. Esri Developers hesabında bir API anahtarı oluşturun, anahtarı yalnızca GitHub Pages alan adına sınırlandırın ve anahtarı depo içinde değil, yerel `.env.local` dosyasında saklayın:
+
+```text
+VITE_ARCGIS_API_KEY=buraya_anahtar
+```
+
+GitHub Actions veya diğer derleme ortamında aynı değişkeni secret olarak tanımlayın. Anahtar ayarlı değilken harita lisanslı 2022 Maxar/Vantor görüntüsüne döner; canlı Esri tabanı ayarlı değilken "canlı" diye sunulmaz.
+
 Kaynaklı atlas noktaları `src/places.geojson` dosyasındadır. Bu sürümde sur/Hevsel tema katmanlarının açma kapama arayüzü, mesafe ölçme ve GeoJSON indirme henüz bulunmuyor.
 
 ## Fotoğraf inceleme araçları

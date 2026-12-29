@@ -5,6 +5,7 @@ import type { Place } from './data';
 import { categoryInfo } from './data';
 import { streetFallbackUrl, preloadStreetAtlas } from './localStreetLayer';
 import { cityDetailAttribution, cityDetailBounds, cityDetailTiles } from './diyarbakirImagery';
+import { arcgisImageryKey, satelliteTileUrl, satelliteAttribution } from './satelliteLayer';
 import type { RouteResult } from './routes';
 
 type Props = {
@@ -46,7 +47,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       maxZoom: 19,
       zoomControl: false,
       scrollWheelZoom: false,
-      preferCanvas: true,
+      preferCanvas: false,
       zoomAnimation: true,
       fadeAnimation: true,
       markerZoomAnimation: true,
@@ -59,12 +60,13 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap katkıda bulunanları</a> · ODbL',
       updateWhenIdle: true,
     });
-    const imagery = L.tileLayer(cityDetailTiles, {
+    const hasEsriKey = Boolean(arcgisImageryKey);
+    const imagery = L.tileLayer(hasEsriKey ? satelliteTileUrl() : cityDetailTiles, {
       minZoom: 14,
       maxNativeZoom: 19,
       maxZoom: 19,
       bounds: L.latLngBounds(cityDetailBounds),
-      attribution: cityDetailAttribution,
+      attribution: hasEsriKey ? satelliteAttribution() : cityDetailAttribution,
       updateWhenIdle: true,
       zIndex: 2,
     });
@@ -289,16 +291,16 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
         <button type="button" aria-pressed={baseLayer === 'maxar'} onClick={() => {
           if (baseLayer === 'maxar' && (mapStatus === 'partial' || mapStatus === 'fallback' || mapStatus === 'reduced')) retryLayerRef.current?.();
           else setBaseLayer('maxar');
-        }}>Maxar uydu · 2022</button>
+        }}>{arcgisImageryKey ? 'Esri uydu · canlı' : 'Maxar uydu'}</button>
       </div>
     <div className="map-frame" aria-label="Diyarbakır etkileşimli kültür atlası">
       <div ref={hostRef} data-zoom={zoom} className={`map-canvas ${baseLayer === 'maxar' ? 'satellite-active' : ''}`} role="region" aria-label="Diyarbakır haritası. Haritaya alternatif olarak yer listesi de kullanılabilir." />
-      {baseLayer === 'maxar' && <div className="satellite-indicator" aria-hidden="true">Uydu · Maxar / Vantor · 2022</div>}
+      {baseLayer === 'maxar' && <div className="satellite-indicator" aria-hidden="true">{arcgisImageryKey ? 'Esri World Imagery · canlı' : 'Uydu · Maxar / Vantor · 2022'}</div>}
       {mapStatus === 'fallback' && <div className="map-offline-note" role="status">Harita yüklenemedi. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
       {mapStatus === 'partial' && <div className="map-offline-note" role="status">Bazı harita parçaları yüklenemedi. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
       {mapStatus === 'reduced' && <div className="map-offline-note" role="status">Bazı uydu parçaları yerel, düşük ayrıntılı görüntüden gösteriliyor. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
     </div>
-      {baseLayer === 'maxar' && <div className="map-satellite-credit" role="status">Maxar / Vantor Open Data · 18 Haziran 2022, deprem öncesi görüntü · CC BY-NC 4.0 · yalnız ticari olmayan kullanım. Bu uydu görüntüsü güncel yapı durumunu göstermez.</div>}
+      {baseLayer === 'maxar' && <div className="map-satellite-credit" role="status">{arcgisImageryKey ? 'Powered by Esri · Esri World Imagery. Canlı servis atfı ve kullanım koşullarına tabi.' : 'Maxar / Vantor Open Data · 18 Haziran 2022, deprem öncesi görüntü · CC BY-NC 4.0 · yalnız ticari olmayan kullanım. Bu uydu görüntüsü güncel yapı durumunu göstermez.'}</div>}
     </div>
   );
 }

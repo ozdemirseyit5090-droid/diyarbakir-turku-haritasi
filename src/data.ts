@@ -674,24 +674,6 @@ const allPlaces: Place[] = [
       'photo',
       '2005-09-23',
     ),
-    photo(
-      'https://mucadelegazetesicomtr.teimg.com/mucadelegazetesi-com-tr/uploads/2025/07/diyarbakir-surlarinin-yenikapi.jpg',
-      'Mücadele’nin 2025 haberinde yayımlanan Yeni Kapı geçidi; iki yandaki bazalt sur duvarı',
-      'Mücadele Gazetesi · fotoğrafçı belirtilmemiş',
-      'Yayıncıda lisans bilgisi belirtilmemiş',
-      'https://www.mucadelegazetesi.com.tr/diyarbakir-surlarinin-yenikapisi-manzarasiyla-buyuluyor',
-      'Mücadele sayfası bu kareyi “Yenikapı / Diyarbakır Surları” alt yazısıyla yayımlar; haber, yürüyerek geçilen Yeni Kapı’yı ve Dicle-Hevsel yönünü anlatır. Fotoğrafçı ve çekim günü kaynakta verilmemiştir; 1 Temmuz 2025 sayfa yayın tarihidir.',
-      'photo',
-    ),
-    photo(
-      'https://mucadelegazetesicomtr.teimg.com/mucadelegazetesi-com-tr/uploads/2025/07/yenikapinin-eski-fotografi.jpg',
-      'Mücadele haberinde “Yeni Kapı’nın eski fotoğrafı” diye tanımlanan tarihî görünüm',
-      'Mücadele Gazetesi · özgün fotoğrafçı belirtilmemiş',
-      'Yayıncıda lisans bilgisi belirtilmemiş',
-      'https://www.mucadelegazetesi.com.tr/diyarbakir-surlarinin-yenikapisi-manzarasiyla-buyuluyor',
-      'Görsel kaynağı, Mücadele’nin Yeni Kapı haberinde “Yenikapı’nın eski fotoğrafı” alt başlığı altında sunuluyor. Özgün çekim tarihi ve fotoğrafçı belirlenmemiş; kaynak sayfa yalnızca haber tarihini (1 Temmuz 2025) veriyor.',
-      'photo',
-    ),
 
     ],
   },
@@ -982,62 +964,7 @@ const allPlaces: Place[] = [
       accessDate: '2026-12-28',
       mediaType: 'shared',
     },
-    photos: [photo(
-      'https://cdn.diyarbakiryenigun.com/news/16281.jpg',
-      'Kırklar Dağı eteğindeki Dicle Vadisi’nin gece ışıklandırılmış görünümü, 2021',
-      'Diyarbakır Yenigün · fotoğrafçı belirtilmemiş',
-      'Yayıncıda ayrıca lisans bilgisi verilmemiş',
-      'https://diyarbakiryenigun.com/kultur-sanat/dicle-vadisi-isil-isil-91849h',
-      'Diyarbakır Yenigün haberi görüntüyü Kırklar Dağı eteklerindeki Dicle Vadi Parkı ve On Gözlü Köprü–Kırklar Dağı arasındaki alanın gece aydınlatmasıyla ilişkilendirir. Fotoğrafçı ve yeniden kullanım lisansı kaynakta belirtilmemiştir; kare dağın kendisinin yakın planı değil, eteklerindeki vadinin gece görünümüdür.',
-      'photo',
-      '2021-09-08',
-    ),
-    photo(
-      'https://www.diyarbakir.net/cropImages/1280x/olds/diyarbakir-net/uploads/2024/04/krklar-dagi.png',
-      'Diyarbakir.net’in 2024 tarihli Kırklar Dağı haberinde yer alan dağ fotoğrafı; kaynakta çekim açısı ayrıca tarif edilmemiş',
-      'Diyarbakir.net · fotoğrafçı belirtilmemiş',
-      'Yayıncıda lisans bilgisi belirtilmemiş',
-      'https://www.diyarbakir.net/kesfet/diyarbakirin-efsanevi-mekani-kirklar-dagi/754',
-      'Haber gövdesindeki görsel Kırklar Dağı başlığı altında yayımlanmış. Çekim tarihi, fotoğrafçı ve yeniden kullanım lisansı sayfada belirtilmiyor.',
-      'photo',
-    ),
-    photo(
-      'https://www.diyarbakir.net/olds/diyarbakir-net/uploads/2024/04/krklardagi.webp',
-      'Diyarbakir.net haberindeki ikinci Kırklar Dağı görseli; kaynakta çekim açısı ayrıca tarif edilmemiş',
-      'Diyarbakir.net · fotoğrafçı belirtilmemiş',
-      'Yayıncıda lisans bilgisi belirtilmemiş',
-      'https://www.diyarbakir.net/kesfet/diyarbakirin-efsanevi-mekani-kirklar-dagi/754',
-      'Haber sayfası bu görseli Kırklar Dağı başlığıyla sunuyor. Çekim tarihi, fotoğrafçı ve yeniden kullanım lisansı sayfada belirtilmiyor.',
-      'photo',
-    ),
-    photo(
-      'https://image.dha.com.tr/i/dha/75/0x410/694104488f72787d050c4bae.jpg',
-      'DHA’nın 16 Aralık 2025 tarihli haberinde yer alan Dicle Vadisi sisi; metin Kırklar Dağı’nın kısmen görünür kaldığını bildiriyor',
-      'Seyfettin Eken ve Selim Kaya · DHA haber/kamera künyesi',
-      'Yayıncıda lisans bilgisi belirtilmemiş',
-      'https://www.dha.com.tr/yerel-haberler/diyarbakir/dicle-vadisinde-sis-manzarasi-2778541',
-      'DHA haber metni sisli Dicle Vadisi’nde Hevsel, Kırklar Dağı ve On Gözlü Köprü’yü birlikte anıyor; Kırklar’ın bir bölümünün sis altında kaldığını söylüyor. Bu, dağın yakın planı değil, ortak vadi görünümüdür. Haber 16 Aralık 2025 tarihli; fotoğrafın çekim günü ayrıca belirtilmemiş, yeniden kullanım lisansı da sayfada verilmemiş.',
-      'photo',
-    ),
-
-    photo(
-      'https://img.gazeteduvar.com.tr/2/850/479/storage/files/images/2022/01/08/kirklar-9QGL_cover.jpg',
-      'Kırklar Dağı, Dicle ve On Gözlü Köprü çevresini gösteren 2022 tarihli vadi görünümü',
-      'Gazete Duvar · fotoğrafçı belirtilmemiş',
-      'Yayıncıda lisans bilgisi belirtilmemiş',
-      'https://www.gazeteduvar.com.tr/kirklar-dagina-devlet-bahceli-hatira-ormani-haber-1548397',
-      'Gazete Duvar’ın 8 Ocak 2022 tarihli haberi Kırklar Dağı’nı konu alıyor. Kaynak sayfasındaki görsel köprü ve çevre yükseltisini birlikte gösteriyor; fotoğrafçı ve fotoğrafın çekim günü ayrıca belirtilmemiş.',
-      'photo',
-    ),
-    photo(
-      'https://www.tigrishaber.com/d/news/109116.jpg',
-      'Kırklar Dağı, On Gözlü Köprü ve Dicle kıyısındaki park alanının yüksek açıdan görünümü',
-      'Tigris Haber · fotoğrafçı belirtilmemiş',
-      'Yayıncıda lisans bilgisi belirtilmemiş',
-      'https://www.tigrishaber.com/diyarbakir-kirklar-daginda-alt-yapi-calismalari-basladi-72556h.htm',
-      'Tigris Haber’in Kırklar Dağı altyapı çalışmaları haberinde yayımlanan yüksek açı. Kare köprüye ve çevre parkına bakıyor; çekim günü ve fotoğrafçı adı sayfada ayrıca verilmemiş.',
-      'photo',
-    ),
+    photos: [
   ],
   },
   {
@@ -1171,34 +1098,6 @@ const allPlaces: Place[] = [
     photo: photo('/assets/karacadag-zanga.jpg', 'Karacadağ’daki Zanga kaya oluşumunun doğal görünümü', 'MikaelF', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Zanga_Qerejdax%C3%AA.jpg', 'Wikimedia Commons dosya sayfası fotoğrafı Karacadağ kategorisinde listeler.'),
     photos: [
       photo('/assets/karacadag-nature-wall.jpg', 'Karacadağ’daki volkanik taşlı doğal peyzaj', 'Mahmud2182', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Nature_stone_wall.jpg', 'Commons açıklamasında Karaca Dağ, Diyarbakır olarak tanımlanır.'),
-      photo(
-        'https://www.rudaw.net/Library/Assets/Gallery/Photos/Photos2025/Jan-2025/others/berf-24022025/berf-24022025%20%281%29.jpg',
-        'Karacadağ Kayak Merkezi’nde kar üstünde kızak kayan ziyaretçiler, 24 Şubat 2025',
-        'Rûdaw · fotoğrafçı adı belirtilmemiş',
-        'Yayıncıda ayrıca lisans bilgisi verilmemiş',
-        'https://www.rudaw.net/turkish/kurdistan/240220253',
-        'Rûdaw’ın fotoğraf galerisi Karacadağ Kayak Merkezi’nde kar sonrası ziyaretçi yoğunluğunu ve karlı pistteki kızakçıları gösterir. Fotoğrafçı adı ve yeniden kullanım lisansı sayfada belirtilmemiştir.',
-        'photo',
-        '2025-02-24',
-      ),
-      photo(
-        'https://urfahizmet.com/wp-content/uploads/2025/02/IMG-20250214-WA0054.jpg',
-        'Urfa Hizmet’in kar ve kayak haberi içinde yayımlanan kızak sırası ve karlı pist görüntüsü',
-        'Urfa Hizmet HABER · fotoğrafçı belirtilmemiş',
-        'Yayıncıda lisans bilgisi belirtilmemiş',
-        'https://urfahizmet.com/karacadag-kayak-merkezinde-kar-sevinci.html',
-        'Haberdeki farklı bir fotoğraf karesi; kızaklara oturan ziyaretçileri ve kar yağışı altındaki pist alanını gösteriyor. Makale 14 Şubat 2025 tarihli; fotoğrafın çekim günü, fotoğrafçı ve yeniden kullanım lisansı yayıncıda belirtilmiyor.',
-        'photo',
-      ),
-      photo(
-        'https://urfahizmet.com/wp-content/uploads/2025/02/IMG-20250214-WA0060.jpg',
-        'Urfa Hizmet’in kar ve kayak haberi içinde yayımlanan açık pistte kızak kullanan ziyaretçiler',
-        'Urfa Hizmet HABER · fotoğrafçı belirtilmemiş',
-        'Yayıncıda lisans bilgisi belirtilmemiş',
-        'https://urfahizmet.com/karacadag-kayak-merkezinde-kar-sevinci.html',
-        'Haberdeki ikinci ayrı kış karesi; açık alandaki kızakçıları ve kayak merkezi çevresini gösteriyor. Makale 14 Şubat 2025 tarihli; fotoğrafın çekim günü, fotoğrafçı ve yeniden kullanım lisansı yayıncıda belirtilmiyor.',
-        'photo',
-      ),
 
     ],
   },
@@ -1718,26 +1617,12 @@ const curatedSongOrder = [
   'suzan-suzi', 'ogul-bugun-duman-almis-hevseli', 'diyarbekir-sad-akar',
   'diyarbekir-kuceleri', 'yeni-kapinin-yokusu', 'haram-sudan-atladim', 'makaram-sari-baglar',
 ];
-const localAudioCandidates: Record<string, string> = {
-  'mardin-kapi': 'mardin-kapi-sen-olur.mp3',
-  'uc-kardestik-geyik-avina': 'uc-kardestik-gettik-geyik-avina.mp3',
-  'yeni-kapi': 'yeni-kapida-atlilar.mp3',
-  'yeni-kapi-hancepek': 'yeni-kapi-hancepek.mp3',
-  'benusene-gideyim': 'benusene-gideyim.mp3',
-  'suzan-suzi': 'kirklar-daginin-duzu.mp3',
-  'ogul-bugun-duman-almis-hevseli': 'ogul-bugun-duman-almis-hevseli.mp3',
-  'diyarbekir-sad-akar': 'diyarbekir-sad-akar.mp3',
-  'diyarbekir-kuceleri': 'diyarbekir-kuceleri.mp3',
-  'yeni-kapinin-yokusu': 'yeni-kapinin-yokusu.mp3',
-  'haram-sudan-atladim': 'haram-sudan-atladim.mp3',
-  'makaram-sari-baglar': 'makaram-sari-baglar.mp3',
-};
 const curatedSongIds = new Set(curatedSongOrder);
 const curatedSongRank = new Map(curatedSongOrder.map((id, index) => [id, index]));
 export const songs: Song[] = allSongs
   .filter((song) => curatedSongIds.has(song.id))
   .sort((a, b) => (curatedSongRank.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (curatedSongRank.get(b.id) ?? Number.MAX_SAFE_INTEGER))
-  .map((song) => ({ ...song, localAudioCandidate: localAudioCandidates[song.id], placeLinks: song.placeLinks.filter((link) => curatedPlaceIds.has(link.placeId)) }))
+  .map((song) => ({ ...song, placeLinks: song.placeLinks.filter((link) => curatedPlaceIds.has(link.placeId)) }))
   .filter((song) => song.placeLinks.length > 0);
 
 // Curated song-linked places and explicitly selected historic landmarks enter the atlas.
