@@ -1065,16 +1065,6 @@ const allPlaces: Place[] = [
     photo: photo('/assets/karacadag-zanga.jpg', 'Karacadağ’daki Zanga kaya oluşumunun doğal görünümü', 'MikaelF', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Zanga_Qerejdax%C3%AA.jpg', 'Wikimedia Commons dosya sayfası fotoğrafı Karacadağ kategorisinde listeler.'),
     photos: [
       photo('/assets/karacadag-nature-wall.jpg', 'Karacadağ’daki volkanik taşlı doğal peyzaj', 'Mahmud2182', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Nature_stone_wall.jpg', 'Commons açıklamasında Karaca Dağ, Diyarbakır olarak tanımlanır.'),
-      {
-        src: '/assets/karacadag-illustration.svg',
-        alt: 'Karacadağ volkanik sırtlarının karlı, şematik atlas illüstrasyonu; gerçek fotoğraf veya güncel hava durumu görüntüsü değildir',
-        author: 'DİTÜRKAT · proje illüstrasyonu',
-        license: 'Lisans bilgisi belirtilmemiş · özgün proje çizimi; üçüncü taraf içerik yok',
-        sourceLabel: 'DİTÜRKAT · atlas çizimi',
-        note: 'Kavramsal çizimdir; gerçek çekim, belirli bir açı veya doğrulanmış kar örtüsü olarak sunulmaz.',
-        accessDate: '2026-12-30',
-        mediaType: 'illustration',
-      },
     ],
   },
   {

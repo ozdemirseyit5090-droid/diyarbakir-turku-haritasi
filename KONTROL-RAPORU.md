@@ -2,6 +2,13 @@
 
 Bu rapordaki en yeni tarihli ek güncel durumu belirtir. Alttaki eski kayıtlar önceki denetimlerin tarihsel notlarıdır; katalog sayısı ve arayüz davranışı bakımından güncel bölümle çelişebilir.
 
+## Karacadağ üçüncü galeri görseli kaldırıldı · 30 Aralık 2026
+
+- Önceki sürümde galerinin üçüncü öğesi olan özgün kış illüstrasyonu kullanıcı isteğiyle galeri kaydından ve yayımlanan SVG dosyasından çıkarıldı. Karacadağ galerisinde iki kaynaklı fotoğraf kaldı; karlı fotoğraf yerine yeni bir görsel eklenmedi.
+- İngilizce galeri eşlemesi de kaldırıldı. Daha önce masaüstüne kaydedilen Word raporları ve ekran görüntüleri bu değişiklikten önceki sürümü gösterir.
+- `npm run audit:data` geçti: 10 türkü, 10 durak (10 fotoğraflı, 0 çizimli), 3 rota. `npm run build` ve `git diff --check` geçti.
+- Yerel Vite sunucusu `http://127.0.0.1:5173/` HTTP 200 verdi. Tarayıcıda Karacadağ galerisi 1/2 olarak görüntülendi; üçüncü slayt düğmesi ve silinen SVG isteği yok.
+
 ## Karacadağ kış görseli ve On Gözlü Köprü galerisi · 30 Aralık 2026
 
 - Kullanıcının eklediği ekran görüntüsündeki On Gözlü Köprü gece fotoğrafı eşleştirildi ve yalnızca bu kare galeriden çıkarıldı; diğer lisans künyeli köprü görselleri kaldı.

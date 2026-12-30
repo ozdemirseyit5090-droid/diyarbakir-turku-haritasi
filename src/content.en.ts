@@ -268,12 +268,6 @@ export const placeContentEn: Record<string, EnglishPlaceContent> = {
     photos: {
       '/assets/karacadag-zanga.jpg': { alt: 'Natural view of the Zanga rock formation on Karacadağ', note: 'Listed in the Karacadağ category on Wikimedia Commons.' },
       '/assets/karacadag-nature-wall.jpg': { alt: 'Volcanic stony landscape on Karacadağ', note: 'Commons description identifies it as Karaca Dağ, Diyarbakır.' },
-      '/assets/karacadag-illustration.svg': {
-        alt: 'A schematic winter illustration of Karacadağ’s volcanic ridges; not a photograph or current weather image',
-        note: 'Original project illustration; it does not claim to show verified snow coverage.',
-        license: 'License not separately specified · original project illustration; no third-party asset.',
-        sourceLabel: 'DITURKAT · original atlas illustration',
-      },
     },
   },
 };

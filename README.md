@@ -20,7 +20,7 @@ npm run build
 - Tarihî anlatı ile rivayet ayrı gösterilir; kaynaklandırılmış rivayet yoksa doğrulanmamış anlatı eklenmez. Türkü ve mekân kayıtlarındaki ilişki verisi korunur; ziyaretçi sayfalarında güven/ilişki kartları gösterilmez.
 - Türküler görünür YouTube IFrame Player API oynatıcısıyla çalar. Gömülebilen resmî kayıt yoksa “Kayıt yakında” gösterilir. Yalnız yazılı izinli kayıt `public/audio/` altında `localAudioPath` ile eklenebilir; kullanıcıya dosya seçtirilmez.
 - Fotoğraf için kadraj, fotoğrafçı, kaynak, lisans ve biliniyorsa çekim tarihi verilir. Doğrulanamayan alanlar açıkça belirtilir.
-- On Gözlü Köprü galerisinden 2020 gece karesi çıkarılmıştır. Karacadağ’da karı gösteren yeni varlık, telifli bir haber fotoğrafı değil; fotoğraf olmadığı açıkça etiketlenen özgün atlas illüstrasyonudur.
+- On Gözlü Köprü galerisinden 2020 gece karesi çıkarılmıştır. Karacadağ’ın önceki üçüncü galeri öğesi olan özgün kış illüstrasyonu da istek üzerine kaldırılmıştır; lisansı doğrulanmış karlı fotoğraf bulunmadığından kış görseli eklenmemiştir.
 
 ## Harita ve rotalar
 
