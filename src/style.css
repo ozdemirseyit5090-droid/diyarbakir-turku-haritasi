@@ -1104,6 +1104,22 @@ body { background: var(--paper); color: var(--ink); }
 
 /* A YouTube embed must remain at least 200 x 200 px; keep it in the song
    detail instead of shrinking it into the persistent transport controls. */
+.site-footer { display: grid; grid-template-columns: minmax(190px, 1fr) minmax(280px, 2fr) minmax(180px, 1fr); align-items: start; gap: 20px 28px; }
+.footer-purpose h2, .footer-contact h2 { margin: 0 0 7px; color: var(--green-deep); font: 600 13px var(--serif); }
+.footer-purpose p { margin: 0; max-width: 560px; color: #707970; font-size: 12px; line-height: 1.65; }
+.footer-contact { display: grid; justify-items: start; gap: 6px; }
+.footer-contact a { color: #58715e; font-size: 12px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.footer-links { grid-column: 1 / -1; flex-wrap: wrap; padding-top: 13px; border-top: 1px solid #d4cfc2; }
+@media (max-width: 850px) {
+  .site-footer { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 17px 22px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-purpose { grid-column: 1 / -1; }
+  .footer-links { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .site-footer { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+  .footer-brand, .footer-purpose, .footer-contact, .footer-links { grid-column: 1; }
+}
 .song-player-frame { width: 100%; margin-top: 13px; }
 .recording-unavailable { min-height: 54px; margin-top: 10px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 6px; background: #f4f2eb; color: #617060; }
 .recording-unavailable > svg { flex: 0 0 auto; }

@@ -182,8 +182,12 @@ export const sources = {
     url: 'https://kulturportali.gov.tr/turkiye/diyarbakir/gezilecekyer/gaz-koskusamanoglu-kosku',
   },
   kirklarThesis: {
-    label: 'İstanbul Üniversitesi tez arşivi · Kırklar Dağı, Suzan Suzi rivayeti ve 1947 kazası sözlü tarih aktarımı, basılı s. 285–286 (PDF s. 311–312)',
+    label: 'Recep Aksu · Diyarbakır ve Çevresinde Kültür Turizmi · İstanbul Üniversitesi doktora tezi (2017), Suzan Suzi ve 1947 sözlü tarih aktarımı, s. 286–287 (PDF s. 311–312) · açık lisans belirtilmemiş, metin parafraz edildi · erişim 2026-12-30',
     url: 'https://nek.istanbul.edu.tr/ekos/TEZ/57239.pdf#page=311',
+  },
+  kirklarSaintsBelief: {
+    label: 'Recep Aksu · Diyarbakır ve Çevresinde Kültür Turizmi · İstanbul Üniversitesi doktora tezi (2017), Kırklar Dağı yaygın inanışı, s. 288 (PDF s. 313) · açık lisans belirtilmemiş, metin parafraz edildi · erişim 2026-12-30',
+    url: 'https://nek.istanbul.edu.tr/ekos/TEZ/57239.pdf#page=313',
   },
   guvenThesis: {
     label: 'Merdan Güven · Türkiye Sahasındaki Hikâyeli Türküler Üzerine Bir Araştırma · Atatürk Üniversitesi doktora tezi, Suzan Suzi bölümü s. 437–438 (PDF s. 453–454)',
@@ -909,9 +913,10 @@ const allPlaces: Place[] = [
       sources: [sources.kirklarLegendAnalysis, sources.kirklarThesis, sources.guvenThesis],
     },
     folkStory: {
-      heading: 'Kırklar ziyareti ve Suzan Suzi rivayeti',
-      body: 'Kırklar Ziyareti’ne ilişkin anlatıda, kırk evliyanın dağın içindeki mağarada ibadet ettiğine ve perşembe geceleri güvercin olup mağaraya girdiklerine inanılır. Suzan Suzi rivayetinde çocuğu olmayan varlıklı bir Süryani aile adak adar; doğan kızlarına Suzi adını verir ve her doğum gününde onu Kırklar Ziyareti’ne götürür. Suzi büyüyünce Müslüman komşularının oğlu Adil’le birbirine âşık olur. Bir ziyaret günü hizmetliler kurbanla ilgilenirken birlikte kaçarlar. Rivayetin trajik sonunda Suzi, On Gözlü Köprü yakınında Dicle’de boğulur; Adil ise aklını yitirir. Bu hikâye Kırklar Dağı, ziyaret yeri ve nehir arasındaki halk belleğinde farklı söyleyişlerle yaşar.',
-      sources: [sources.kirklarLegendAnalysis, sources.kirklarFolkloreStudy, sources.kirklarThesis, sources.guvenThesis],
+      heading: 'Kırk Evliya ve Suzan Suzi halk rivayetleri',
+      kind: 'HALK RİVAYETİ · TARİHSEL OLAY OLARAK DOĞRULANMADI',
+      body: 'Recep Aksu’nun 2017 tarihli doktora tezinde Kırklar Dağı’na ilişkin yaygın inanış olarak, kırk evliyanın dağdaki bir mağaraya girip dönmediği; perşembe akşamları beyaz güvercin biçiminde mağaraya gelip gece boyunca ibadet ettikleri anlatısı kaydedilir. Tez, ziyaretçilerin mağaradaki sudan içip dilek dilediğini ve adak adadığını da aktarır. Bu, kaynakta kaydedilmiş bir halk inanışıdır; tarihsel bir olay veya evliyaların tarihsel varlığının kanıtı değildir.\n\nSuzan Suzi rivayetinde çocuğu olmayan varlıklı bir Süryani aile adak adar; doğan kızlarına Suzi adını verir ve her doğum gününde onu Kırklar Ziyareti’ne götürür. Suzi büyüyünce Müslüman komşularının oğlu Adil’le birbirine âşık olur. Bir ziyaret günü hizmetliler kurbanla ilgilenirken birlikte kaçarlar. Rivayetin trajik sonunda Suzi, On Gözlü Köprü yakınında Dicle’de boğulur; Adil ise aklını yitirir. Bu anlatı tarihsel olay kaydı değil, kaynaklarda aktarılan halk rivayetidir.',
+      sources: [sources.kirklarSaintsBelief, sources.kirklarLegendAnalysis, sources.kirklarFolkloreStudy, sources.kirklarThesis, sources.guvenThesis],
     },
     photo: {
       src: 'https://whc.unesco.org/document/136336',

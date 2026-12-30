@@ -778,7 +778,17 @@ export default function App() {
 
       <footer className="site-footer">
         <div className="footer-brand"><span className="brand-symbol"><MapIcon size={19} /><i>♫</i></span><span><strong>{isEnglish ? 'Diyarbakır’s Folk-Song Map' : 'Diyarbakır’ın Türkü Haritası'}</strong><small>{isEnglish ? 'DITURKAT · MUSIC GEOGRAPHY ATLAS' : 'DİTÜRKAT · MÜZİK COĞRAFYASI ATLASI'}</small></span></div>
-        <p>{isEnglish ? 'Folk songs · Historic places · Routes' : 'Türküler · Tarihî duraklar · Rotalar'}</p>
+        <section className="footer-purpose" aria-labelledby="footer-purpose-title">
+          <h2 id="footer-purpose-title">{isEnglish ? 'About the project' : 'Projenin amacı'}</h2>
+          <p>{isEnglish
+            ? 'To help visitors discover Diyarbakır through the places, stories and musical heritage connected to its folk songs, with a sourced, accessible cultural atlas.'
+            : 'Diyarbakır’ı türkülerindeki coğrafi izler, tarihî mekânlar ve anlatılar üzerinden keşfetmeye yardımcı olan; kaynaklı ve erişilebilir bir kültür atlası sunmak.'}</p>
+        </section>
+        <section className="footer-contact" aria-labelledby="footer-contact-title">
+          <h2 id="footer-contact-title">{isEnglish ? 'Contact' : 'İletişim'}</h2>
+          <a href="mailto:ozdemir.seyit5090@gmail.com">ozdemir.seyit5090@gmail.com</a>
+          <a href="tel:+905395792621">0539 579 26 21</a>
+        </section>
         <div className="footer-links"><a href="#yontem" onClick={(event) => { event.preventDefault(); navigateMethod(); }}>{isEnglish ? 'Sources' : 'Kaynakça'}</a><a href={sourcePageHref(language, 'theses')}>{isEnglish ? 'Theses' : 'Tezler'}</a><a href={sourcePageHref(language, 'pdf')}>{isEnglish ? 'PDF references' : 'PDF künyeleri'}</a><a href={sourcePageHref(language, 'repertory')}>{isEnglish ? 'Repertory' : 'Repertuvar'}</a><a href={sourcePageHref(language, 'method')}>{isEnglish ? 'Method' : 'Yöntem'}</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">{isEnglish ? 'Map license' : 'Harita lisansı'}</a></div>
       </footer>
 
