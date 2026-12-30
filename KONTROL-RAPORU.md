@@ -7,8 +7,10 @@ Bu rapordaki en yeni tarihli ek güncel durumu belirtir. Alttaki eski kayıtlar 
 - Kullanıcının eklediği ekran görüntüsündeki On Gözlü Köprü gece fotoğrafı eşleştirildi ve yalnızca bu kare galeriden çıkarıldı; diğer lisans künyeli köprü görselleri kaldı.
 - Karacadağ için telifi açık ve Diyarbakır’daki doğru dağı gösterdiği doğrulanabilen karlı bir fotoğraf bulunamadı. Haber sonuçlarında fotoğrafçı/lisans bilgisi olmayan görseller veya Konya’daki başka bir Karacadağ çıktı; bunlar kopyalanmadı. [Şanlıurfa yerel haberindeki 15 Aralık 2026 kış fotoğrafları](https://www.urfaduysun.com/haber/5159/karacadag-karla-kaplandi-sanliurfada-kartpostallik) yalnız arama sırasında görüldü; proje varlığı olarak kullanılmadı.
 - Bunun yerine mevcut özgün atlas SVG’si kış temalı illüstrasyona dönüştürüldü. Galeride “çizim” olarak işaretlenir; fotoğraf tarihi/çekim açısı iddia etmez ve gerçek kar koşulu olarak sunulmaz. Bu görsel üçüncü taraf fotoğrafını veya kaynağını kullanmaz.
-- İki ayrı Word raporu masaüstüne hazırlanacak: jüriye yönelik proje tanıtımı ile teknik/CBS-kaynak ve doğrulama raporu. Ekran görüntüleri gerçek site görünümünden alınacak; telefon görünümü simüle edilmiş tarayıcı boyutudur, fiziksel cihaz testi değildir.
-- `npm run audit:data`, `npm run build`, canlı GitHub Pages dağıtımı ve rapor dosyalarının doğrulaması bu ek tamamlandıktan sonra kaydedilecektir. Bu ek henüz yayımlanmış sayfa sonucu değildir.
+- Jüriye dönük proje tanıtımı ve teknik/CBS-kaynak doğrulama başlıklı iki ayrı Word raporu hazırlandı. Masaüstü ve 390 px telefon genişliğindeki tarayıcı önizlemeleri gerçek GitHub Pages sayfasından alındı; telefon görünümü fiziksel cihaz testi değildir.
+- `npm run audit:data`, `npm run build` ve `git diff --check` geçti. İçerik denetimi 10 türkü, 10 durağı (10 fotoğraflı, 1 çizimli), 3 rotayı kaydetti; kaynak alanlarının bulunması, kaynak iddialarının bağımsız olarak doğru olduğunu kanıtlamaz.
+- Değişiklikler `99120be` ile `main` dalına gönderildi. Canlı GitHub Pages HTTP 200 verdi; tarayıcıda Karacadağ çiziminin açıklaması ve `#durak/karacadag` QR kalıcı bağlantısı açıldı. 390 px tarayıcı önizlemesinde yatay taşma görülmedi.
+- Gerçek telefonda kullanım/QR taraması, canlı Esri anahtarı, bütün harita/rota servisleri, YouTube kayıtlarının gerçek oynatımı ve tüm kaynak iddialarının baştan sona akademik yeniden doğrulaması bu kontrolde yapılmadı. 2022 Maxar/Vantor görüntüsü güncel veya canlı uydu görüntüsü değildir.
 
 ## İngilizce içerik ve galeri güncellemesi
 
