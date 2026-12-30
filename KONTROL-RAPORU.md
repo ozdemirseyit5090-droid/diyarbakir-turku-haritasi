@@ -2,6 +2,24 @@
 
 Bu rapordaki en yeni tarihli ek güncel durumu belirtir. Alttaki eski kayıtlar önceki denetimlerin tarihsel notlarıdır; katalog sayısı ve arayüz davranışı bakımından güncel bölümle çelişebilir.
 
+## Karacadağ kış görseli ve On Gözlü Köprü galerisi · 30 Aralık 2026
+
+- Kullanıcının eklediği ekran görüntüsündeki On Gözlü Köprü gece fotoğrafı eşleştirildi ve yalnızca bu kare galeriden çıkarıldı; diğer lisans künyeli köprü görselleri kaldı.
+- Karacadağ için telifi açık ve Diyarbakır’daki doğru dağı gösterdiği doğrulanabilen karlı bir fotoğraf bulunamadı. Haber sonuçlarında fotoğrafçı/lisans bilgisi olmayan görseller veya Konya’daki başka bir Karacadağ çıktı; bunlar kopyalanmadı. [Şanlıurfa yerel haberindeki 15 Aralık 2026 kış fotoğrafları](https://www.urfaduysun.com/haber/5159/karacadag-karla-kaplandi-sanliurfada-kartpostallik) yalnız arama sırasında görüldü; proje varlığı olarak kullanılmadı.
+- Bunun yerine mevcut özgün atlas SVG’si kış temalı illüstrasyona dönüştürüldü. Galeride “çizim” olarak işaretlenir; fotoğraf tarihi/çekim açısı iddia etmez ve gerçek kar koşulu olarak sunulmaz. Bu görsel üçüncü taraf fotoğrafını veya kaynağını kullanmaz.
+- İki ayrı Word raporu masaüstüne hazırlanacak: jüriye yönelik proje tanıtımı ile teknik/CBS-kaynak ve doğrulama raporu. Ekran görüntüleri gerçek site görünümünden alınacak; telefon görünümü simüle edilmiş tarayıcı boyutudur, fiziksel cihaz testi değildir.
+- `npm run audit:data`, `npm run build`, canlı GitHub Pages dağıtımı ve rapor dosyalarının doğrulaması bu ek tamamlandıktan sonra kaydedilecektir. Bu ek henüz yayımlanmış sayfa sonucu değildir.
+
+## İngilizce içerik ve galeri güncellemesi
+
+- EN görünümü için güncel 10 durak ve 10 aktif türkü kaydının başlıkları, özetleri, tarihî anlatıları, rivayetleri, türkü varyantları, galeri alt metinleri ve fotoğraf notları çevrildi. Yer adlarının özgün biçimleri İngilizce adlarla birlikte korunur; bibliyografik eser başlıkları kaynak doğruluğu için özgün dilinde bırakılır.
+- Ayrıntılı kaynak sayfaları için İngilizce bir kaynak/method sayfası eklendi; Türkçe kaynak sayfaları korunur.
+- Fotoğraf galerisi, hareket azaltma tercihi açık değilse 7 saniyede bir ilerler; fare veya klavye etkileşiminde duraklar ve ziyaretçi isterse otomatik geçişi kapatabilir. Fotoğraf değişince açıklama, lisans ve kaynak künyesi aynı fotoğrafla birlikte değişir.
+- Yeni Kapı için ayrı bir halk rivayetini ve Necla–Harun anlatısını doğrulayacak güvenilir doğrudan kaynak bulunmadı. Diyarbakır Kent ve Tanıtım Portalı kapının tarihî tanımını verir, rivayet aktarmaz. Bu yüzden doğrulanmamış anlatı geri eklenmedi; durak kartında durum açıkça belirtilir. Bu, bölgede başka sözlü anlatı bulunmadığı iddiası değildir.
+- Çeviri kapsamı denetiminde 10/10 durak, 10/10 türkü ve galerilerdeki tüm aktif fotoğraf kayıtları için İngilizce karşılık bulundu. `npm run audit:data` ve `npm run build` geçti.
+- Yerel üretim önizlemesinde İngilizce kaynak sayfası `/en/kaynak/#theses` altında açıldı; EN seçeneği sayfa başlığını ve Yeni Kapı metinlerini değiştirdi. Galeri 7 saniyelik geçişte 3/5’ten 4/5’e ilerledi. Bunlar yerel önizleme testleridir; canlı GitHub Pages dağıtımı ve bütün görsellerin farklı ağ/cihazlardaki durumu sınanmadı.
+- Bu güncelleme henüz commit/push edilmedi; canlı site sonucu olarak sunulmamalıdır.
+
 ## Güncel katalog ve arayüz · 30 Aralık 2026
 
 - Diyarbakır Surları ayrı atlas durağı katalogdan ve GeoJSON katmanından çıkarıldı; Mardin Kapı Şen Olur ile Surlar arasındaki özel ilişki ve Surlara ait QR kayıtları kaldırıldı.

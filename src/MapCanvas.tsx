@@ -3,6 +3,7 @@ import * as L from 'leaflet';
 import type { FeatureCollection, LineString } from 'geojson';
 import type { Place } from './data';
 import { categoryInfo } from './data';
+import { categoryTitle } from './localization';
 import { streetFallbackUrl, preloadStreetAtlas } from './localStreetLayer';
 import { cityDetailAttribution, cityDetailBounds, cityDetailTiles } from './diyarbakirImagery';
 import { arcgisImageryKey, satelliteTileUrl, satelliteAttribution } from './satelliteLayer';
@@ -10,6 +11,7 @@ import type { RouteResult } from './routes';
 
 type Props = {
   places: Place[];
+  language?: 'tr' | 'en';
   selectedId: string;
   route: RouteResult | null;
   routeColor?: string;
@@ -19,7 +21,8 @@ type Props = {
   onSelect: (place: Place) => void;
 };
 
-export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds, userPosition, userAccuracy, onSelect }: Props) {
+export function MapCanvas({ places, language = 'tr', selectedId, route, routeColor, routeStopIds, userPosition, userAccuracy, onSelect }: Props) {
+  const isEnglish = language === 'en';
   const hostRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const switchLayerRef = useRef<((layer: 'streets' | 'maxar') => void) | null>(null);
@@ -57,7 +60,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
     L.control.scale({ position: 'bottomleft', imperial: false }).addTo(map);
     const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap katkıda bulunanları</a> · ODbL',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL',
       updateWhenIdle: true,
     });
     const hasEsriKey = Boolean(arcgisImageryKey);
@@ -181,7 +184,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
           iconAnchor: [14, 31],
         }),
         title: place.name,
-        alt: `${place.name} · ${category.title}`,
+        alt: `${place.name} · ${categoryTitle(place, language) || category.title}`,
         keyboard: true,
       });
       marker.on('click', () => callbackRef.current(place));
@@ -232,13 +235,13 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
       fillOpacity: 1,
       bubblingMouseEvents: false,
     });
-    marker.bindTooltip(`Konumunuz · doğruluk yaklaşık ±${Math.round(userAccuracy ?? 0)} m · yalnızca bu oturumda`, { direction: 'top', className: 'map-tooltip' });
+    marker.bindTooltip(isEnglish ? `Your location · accuracy approx. ±${Math.round(userAccuracy ?? 0)} m · this session only` : `Konumunuz · doğruluk yaklaşık ±${Math.round(userAccuracy ?? 0)} m · yalnızca bu oturumda`, { direction: 'top', className: 'map-tooltip' });
     marker.addTo(map);
     userMarkerRef.current = marker;
     if (!hadUserPositionRef.current) map.panTo(userPosition, { animate: true, duration: 0.35 });
     hadUserPositionRef.current = true;
     return () => { marker.remove(); };
-  }, [userPosition, userAccuracy]);
+  }, [userPosition, userAccuracy, isEnglish]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -283,7 +286,7 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
 
   return (
     <div className="map-workbench">
-      <div className="map-layer-switch" role="group" aria-label="Harita görünümü">
+      <div className="map-layer-switch" role="group" aria-label={isEnglish ? 'Map view' : 'Harita görünümü'}>
         <button type="button" aria-pressed={baseLayer === 'streets'} onClick={() => {
           if (baseLayer === 'streets' && (mapStatus === 'partial' || mapStatus === 'fallback')) retryLayerRef.current?.();
           else setBaseLayer('streets');
@@ -291,16 +294,16 @@ export function MapCanvas({ places, selectedId, route, routeColor, routeStopIds,
         <button type="button" aria-pressed={baseLayer === 'maxar'} onClick={() => {
           if (baseLayer === 'maxar' && (mapStatus === 'partial' || mapStatus === 'fallback' || mapStatus === 'reduced')) retryLayerRef.current?.();
           else setBaseLayer('maxar');
-        }}>{arcgisImageryKey ? 'Esri uydu · canlı' : 'Maxar uydu'}</button>
+        }}>{arcgisImageryKey ? (isEnglish ? 'Esri satellite' : 'Esri uydu · canlı') : (isEnglish ? 'Maxar satellite' : 'Maxar uydu')}</button>
       </div>
-    <div className="map-frame" aria-label="Diyarbakır etkileşimli kültür atlası">
-      <div ref={hostRef} data-zoom={zoom} className={`map-canvas ${baseLayer === 'maxar' ? 'satellite-active' : ''}`} role="region" aria-label="Diyarbakır haritası. Haritaya alternatif olarak yer listesi de kullanılabilir." />
-      {baseLayer === 'maxar' && <div className="satellite-indicator" aria-hidden="true">{arcgisImageryKey ? 'Esri World Imagery · canlı' : 'Uydu · Maxar / Vantor · 2022'}</div>}
-      {mapStatus === 'fallback' && <div className="map-offline-note" role="status">Harita yüklenemedi. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
-      {mapStatus === 'partial' && <div className="map-offline-note" role="status">Bazı harita parçaları yüklenemedi. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
-      {mapStatus === 'reduced' && <div className="map-offline-note" role="status">Bazı uydu parçaları yerel, düşük ayrıntılı görüntüden gösteriliyor. <button type="button" onClick={() => retryLayerRef.current?.()}>Yeniden dene</button></div>}
+    <div className="map-frame" aria-label={isEnglish ? 'Diyarbakır interactive cultural atlas' : 'Diyarbakır etkileşimli kültür atlası'}>
+      <div ref={hostRef} data-zoom={zoom} className={`map-canvas ${baseLayer === 'maxar' ? 'satellite-active' : ''}`} role="region" aria-label={isEnglish ? 'Map of Diyarbakır. The place list is also available as an alternative.' : 'Diyarbakır haritası. Haritaya alternatif olarak yer listesi de kullanılabilir.'} />
+      {baseLayer === 'maxar' && <div className="satellite-indicator" aria-hidden="true">{arcgisImageryKey ? (isEnglish ? 'Esri World Imagery' : 'Esri World Imagery · canlı') : (isEnglish ? 'Satellite · Maxar / Vantor · 2022' : 'Uydu · Maxar / Vantor · 2022')}</div>}
+      {mapStatus === 'fallback' && <div className="map-offline-note" role="status">{isEnglish ? 'The map could not be loaded.' : 'Harita yüklenemedi.'} <button type="button" onClick={() => retryLayerRef.current?.()}>{isEnglish ? 'Try again' : 'Yeniden dene'}</button></div>}
+      {mapStatus === 'partial' && <div className="map-offline-note" role="status">{isEnglish ? 'Some map tiles could not be loaded.' : 'Bazı harita parçaları yüklenemedi.'} <button type="button" onClick={() => retryLayerRef.current?.()}>{isEnglish ? 'Try again' : 'Yeniden dene'}</button></div>}
+      {mapStatus === 'reduced' && <div className="map-offline-note" role="status">{isEnglish ? 'Some satellite tiles are shown from a local, lower-detail image.' : 'Bazı uydu parçaları yerel, düşük ayrıntılı görüntüden gösteriliyor.'} <button type="button" onClick={() => retryLayerRef.current?.()}>{isEnglish ? 'Try again' : 'Yeniden dene'}</button></div>}
     </div>
-      {baseLayer === 'maxar' && <div className="map-satellite-credit" role="status">{arcgisImageryKey ? 'Powered by Esri · Esri World Imagery. Canlı servis atfı ve kullanım koşullarına tabi.' : 'Maxar / Vantor Open Data · 18 Haziran 2022, deprem öncesi görüntü · CC BY-NC 4.0 · yalnız ticari olmayan kullanım. Bu uydu görüntüsü güncel yapı durumunu göstermez.'}</div>}
+      {baseLayer === 'maxar' && <div className="map-satellite-credit" role="status">{arcgisImageryKey ? (isEnglish ? 'Powered by Esri · Esri World Imagery. Subject to provider attribution and terms of use.' : 'Powered by Esri · Esri World Imagery. Canlı servis atfı ve kullanım koşullarına tabi.') : (isEnglish ? 'Maxar / Vantor Open Data · 18 June 2022, pre-earthquake imagery · CC BY-NC 4.0 · non-commercial use only. This imagery does not show current building conditions.' : 'Maxar / Vantor Open Data · 18 Haziran 2022, deprem öncesi görüntü · CC BY-NC 4.0 · yalnız ticari olmayan kullanım. Bu uydu görüntüsü güncel yapı durumunu göstermez.')}</div>}
     </div>
   );
 }

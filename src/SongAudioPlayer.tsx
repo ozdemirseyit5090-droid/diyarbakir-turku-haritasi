@@ -4,6 +4,7 @@ import { FileAudio } from 'lucide-react';
 type SongAudioPlayerProps = {
   title: string;
   sourceUrl: string;
+  language?: 'tr' | 'en';
   audioId?: string;
   localAudioPath?: string;
   fallbackEmbedUrl?: string;
@@ -47,18 +48,19 @@ function loadYouTubeApi(): Promise<YouTubeApi> {
   return youtubeApiPromise;
 }
 
-const youtubeErrorText: Record<number, string> = {
-  100: 'YouTube bu videoyu bulamadı; video kaldırılmış veya gizli olabilir.',
-  101: 'Yayıncı bu videonun gömülü oynatılmasına izin vermiyor.',
-  150: 'Yayıncı bu videonun gömülü oynatılmasına izin vermiyor.',
-  153: 'YouTube oynatıcı isteğinde HTTP Referer bilgisi bulunamadı.',
+const youtubeErrorText: Record<number, { tr: string; en: string }> = {
+  100: { tr: 'YouTube bu videoyu bulamadı; video kaldırılmış veya gizli olabilir.', en: 'YouTube could not find this video; it may have been removed or made private.' },
+  101: { tr: 'Yayıncı bu videonun gömülü oynatılmasına izin vermiyor.', en: 'The publisher does not allow this video to be embedded.' },
+  150: { tr: 'Yayıncı bu videonun gömülü oynatılmasına izin vermiyor.', en: 'The publisher does not allow this video to be embedded.' },
+  153: { tr: 'YouTube oynatıcı isteğinde HTTP Referer bilgisi bulunamadı.', en: 'The YouTube player request did not include an HTTP Referer.' },
 };
 const formatPlaybackTime = (seconds: number) => {
   const total = Math.floor(seconds);
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
 };
 
-export function SongAudioPlayer({ title, sourceUrl, audioId, localAudioPath, fallbackEmbedUrl, fallbackProvider, fallbackYoutubeId, fallbackYoutubeUrl }: SongAudioPlayerProps) {
+export function SongAudioPlayer({ title, sourceUrl, language = 'tr', audioId, localAudioPath, fallbackEmbedUrl, fallbackProvider, fallbackYoutubeId, fallbackYoutubeUrl }: SongAudioPlayerProps) {
+  const isEnglish = language === 'en';
   const playerMount = useRef<HTMLDivElement>(null);
   const [apiError, setApiError] = useState('');
   const [playbackSeconds, setPlaybackSeconds] = useState<number | null>(null);
@@ -131,34 +133,34 @@ export function SongAudioPlayer({ title, sourceUrl, audioId, localAudioPath, fal
           },
           onError: (event) => {
             window.clearTimeout(readyTimer);
-            setApiError(youtubeErrorText[event.data] ?? `YouTube oynatıcı hatası (${event.data}).`);
+            setApiError(youtubeErrorText[event.data]?.[language] ?? (isEnglish ? `YouTube player error (${event.data}).` : `YouTube oynatıcı hatası (${event.data}).`));
           },
         },
       });
-      readyTimer = window.setTimeout(() => setApiError('YouTube oynatıcı yüklenemedi. Bağlantıyı kontrol edin.'), 12000);
+      readyTimer = window.setTimeout(() => setApiError(isEnglish ? 'The YouTube player could not load. Check your connection.' : 'YouTube oynatıcı yüklenemedi. Bağlantıyı kontrol edin.'), 12000);
     }).catch((reason: unknown) => {
-      if (active) setApiError(reason instanceof Error ? reason.message : 'YouTube oynatıcısı başlatılamadı.');
+      if (active) setApiError(isEnglish ? 'The YouTube player could not be initialized. Check your connection.' : reason instanceof Error ? reason.message : 'YouTube oynatıcısı başlatılamadı.');
     });
     return () => { active = false; window.clearTimeout(readyTimer); window.clearInterval(progressTimer); if (import.meta.env.DEV && window.__diturkatPlaybackProbe?.videoId === audioId) delete window.__diturkatPlaybackProbe; player?.destroy(); host?.replaceChildren(); };
   }, [audioId, localStatus]);
 
   const onLocalError = () => setLocalStatus('missing');
-  return <section className="song-player-frame authorized-player" aria-label={`${title} türkü oynatıcısı`}>
+  return <section className="song-player-frame authorized-player" aria-label={isEnglish ? `${title} folk song player` : `${title} türkü oynatıcısı`}>
     <div className="song-player-heading">
       <div>
-        <span className="story-kind">TÜRKÜYÜ DİNLE</span>
+        <span className="story-kind">{isEnglish ? 'LISTEN TO THE SONG' : 'TÜRKÜYÜ DİNLE'}</span>
         <strong>{title}</strong>
-        <small>{localStatus === 'checking' ? 'İzinli yerel kayıt aranıyor…' : localStatus === 'ready' ? 'Proje içindeki izinli ses kaydı.' : audioId ? 'Resmî YouTube yayını · oynatma YouTube üzerinden yapılır.' : fallbackEmbedUrl ? `${fallbackProvider} · platform önizlemesi` : 'Bu eser için izinli, gömülebilir kayıt henüz hazır değil.'}</small>
+        <small>{localStatus === 'checking' ? (isEnglish ? 'Checking for an authorized local recording…' : 'İzinli yerel kayıt aranıyor…') : localStatus === 'ready' ? (isEnglish ? 'Authorized recording hosted by the project.' : 'Proje içindeki izinli ses kaydı.') : audioId ? (isEnglish ? 'Official YouTube release · playback stays on YouTube.' : 'Resmî YouTube yayını · oynatma YouTube üzerinden yapılır.') : fallbackEmbedUrl ? `${fallbackProvider} · ${isEnglish ? 'platform preview' : 'platform önizlemesi'}` : (isEnglish ? 'No authorized embeddable recording is available yet.' : 'Bu eser için izinli, gömülebilir kayıt henüz hazır değil.')}</small>
       </div>
     </div>
     {localStatus === 'ready' ? <div className="local-audio-ready">
       <audio controls preload="metadata" src={localAudioUrl} onTimeUpdate={(event) => setPlaybackSeconds(event.currentTarget.currentTime)} onPlay={() => setPlaybackSeconds(0)} onError={onLocalError} />
-      <small className="song-player-privacy">İzinli yerel kayıt · public/audio</small>
-      {playbackSeconds !== null && <small className="song-player-privacy" role="status">Oynatma konumu: {formatPlaybackTime(playbackSeconds)}</small>}
-    </div> : localStatus === 'checking' ? <div className="recording-unavailable" role="status"><FileAudio size={18} /><span><strong>Kayıt aranıyor</strong><small>İzinli yerel dosya kontrol ediliyor.</small></span></div> : audioId ? <div className="youtube-player-viewport" aria-label={`${title} · ${apiError && fallbackEmbedUrl ? fallbackProvider : 'YouTube'} oynatıcı`}>
-      {apiError && fallbackEmbedUrl ? <iframe title={`${title} · ${fallbackProvider}`} src={fallbackEmbedUrl} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" loading="eager" /> : apiError && fallbackYoutubeId ? <iframe title={`${title} · yedek resmî YouTube kaydı`} src={`https://www.youtube.com/embed/${fallbackYoutubeId}?enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}&rel=0&playsinline=1`} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen loading="eager" /> : <div ref={playerMount} />}
-      {apiError && <p className="audio-file-error" role="status">{fallbackEmbedUrl ? `${apiError} ${fallbackProvider} yedek oynatıcı olarak gösteriliyor.` : fallbackYoutubeId ? `${apiError} · yedek YouTube kaydı oynatıcıda açıldı.` : apiError} <a href={fallbackYoutubeId && fallbackYoutubeUrl ? fallbackYoutubeUrl : sourceUrl} target="_blank" rel="noopener noreferrer">YouTube’da aç</a></p>}
-      {playbackSeconds !== null && <p className="youtube-player-status" role="status">Oynatma konumu: {formatPlaybackTime(playbackSeconds)}</p>}
-    </div> : fallbackEmbedUrl ? <div className="youtube-player-viewport" aria-label={`${title} · ${fallbackProvider} oynatıcı`}><iframe title={`${title} · ${fallbackProvider}`} src={fallbackEmbedUrl} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" loading="eager" /><p className="youtube-player-status">Bu yayın platform önizlemesi olabilir; tam süre hesabına erişim yoktur.</p></div> : <div className="recording-unavailable" role="status"><FileAudio size={18} /><span><strong>Kayıt yakında</strong><small>İzinli ses kaydı hazır olunca burada çalınabilir.</small></span></div>}
+      <small className="song-player-privacy">{isEnglish ? 'Authorized local recording · public/audio' : 'İzinli yerel kayıt · public/audio'}</small>
+      {playbackSeconds !== null && <small className="song-player-privacy" role="status">{isEnglish ? 'Playback position' : 'Oynatma konumu'}: {formatPlaybackTime(playbackSeconds)}</small>}
+    </div> : localStatus === 'checking' ? <div className="recording-unavailable" role="status"><FileAudio size={18} /><span><strong>{isEnglish ? 'Checking for a recording' : 'Kayıt aranıyor'}</strong><small>{isEnglish ? 'Checking for an authorized local file.' : 'İzinli yerel dosya kontrol ediliyor.'}</small></span></div> : audioId ? <div className="youtube-player-viewport" aria-label={`${title} · ${apiError && fallbackEmbedUrl ? fallbackProvider : 'YouTube'} ${isEnglish ? 'player' : 'oynatıcı'}`}>
+      {apiError && fallbackEmbedUrl ? <iframe title={`${title} · ${fallbackProvider}`} src={fallbackEmbedUrl} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" loading="eager" /> : apiError && fallbackYoutubeId ? <iframe title={`${title} · ${isEnglish ? 'backup official YouTube recording' : 'yedek resmî YouTube kaydı'}`} src={`https://www.youtube.com/embed/${fallbackYoutubeId}?enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}&rel=0&playsinline=1`} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen loading="eager" /> : <div ref={playerMount} />}
+      {apiError && <p className="audio-file-error" role="status">{fallbackEmbedUrl ? `${apiError} ${fallbackProvider} ${isEnglish ? 'is shown as a backup player.' : 'yedek oynatıcı olarak gösteriliyor.'}` : fallbackYoutubeId ? `${apiError} · ${isEnglish ? 'backup YouTube recording opened in the player.' : 'yedek YouTube kaydı oynatıcıda açıldı.'}` : apiError} <a href={fallbackYoutubeId && fallbackYoutubeUrl ? fallbackYoutubeUrl : sourceUrl} target="_blank" rel="noopener noreferrer">{isEnglish ? 'Open on YouTube' : 'YouTube’da aç'}</a></p>}
+      {playbackSeconds !== null && <p className="youtube-player-status" role="status">{isEnglish ? 'Playback position' : 'Oynatma konumu'}: {formatPlaybackTime(playbackSeconds)}</p>}
+    </div> : fallbackEmbedUrl ? <div className="youtube-player-viewport" aria-label={`${title} · ${fallbackProvider} ${isEnglish ? 'player' : 'oynatıcı'}`}><iframe title={`${title} · ${fallbackProvider}`} src={fallbackEmbedUrl} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" loading="eager" /><p className="youtube-player-status">{isEnglish ? 'This may be a platform preview; full-duration details are unavailable.' : 'Bu yayın platform önizlemesi olabilir; tam süre hesabına erişim yoktur.'}</p></div> : <div className="recording-unavailable" role="status"><FileAudio size={18} /><span><strong>{isEnglish ? 'Recording coming soon' : 'Kayıt yakında'}</strong><small>{isEnglish ? 'An authorized recording can be played here when available.' : 'İzinli ses kaydı hazır olunca burada çalınabilir.'}</small></span></div>}
   </section>;
 }

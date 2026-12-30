@@ -15,9 +15,12 @@ npm run build
 ## Güncel içerik ve ses
 
 - Atlas: 10 kaynaklı durak, 10 türkü kaydı ve 3 kültür rotası.
+- Üst menüdeki EN seçeneği durak ve türkü anlatıları, galeri açıklamaları, oynatıcı ve rota arayüzü için İngilizce içerik sunar. Kaynakların yayımlanmış başlıkları bibliyografik doğruluk için özgün dilinde korunur.
+- Fotoğraf galerileri yedi saniyede bir ilerler; fareyle üzerine gelindiğinde, klavye odağı galerideyken veya hareket azaltma tercihi açıkken otomatik geçiş durur. Geçiş kullanıcı tarafından kapatılıp açılabilir.
 - Tarihî anlatı ile rivayet ayrı gösterilir; kaynaklandırılmış rivayet yoksa doğrulanmamış anlatı eklenmez. Türkü ve mekân kayıtlarındaki ilişki verisi korunur; ziyaretçi sayfalarında güven/ilişki kartları gösterilmez.
 - Türküler görünür YouTube IFrame Player API oynatıcısıyla çalar. Gömülebilen resmî kayıt yoksa “Kayıt yakında” gösterilir. Yalnız yazılı izinli kayıt `public/audio/` altında `localAudioPath` ile eklenebilir; kullanıcıya dosya seçtirilmez.
 - Fotoğraf için kadraj, fotoğrafçı, kaynak, lisans ve biliniyorsa çekim tarihi verilir. Doğrulanamayan alanlar açıkça belirtilir.
+- On Gözlü Köprü galerisinden 2020 gece karesi çıkarılmıştır. Karacadağ’da karı gösteren yeni varlık, telifli bir haber fotoğrafı değil; fotoğraf olmadığı açıkça etiketlenen özgün atlas illüstrasyonudur.
 
 ## Harita ve rotalar
 

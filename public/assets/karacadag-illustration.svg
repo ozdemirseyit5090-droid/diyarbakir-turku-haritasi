@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
-  <title id="title">Karacadağ peyzajı için özgün atlas çizimi</title>
-  <desc id="desc">Bazalt renkli volkanik dağ sırtları, açık gökyüzü ve dağ eteğinde tarla dokuları.</desc>
+  <title id="title">Karacadağ’ın karlı sırtları için özgün atlas illüstrasyonu</title>
+  <desc id="desc">Kar örtüsüyle vurgulanan bazalt renkli volkanik dağ sırtları ve tarla dokuları. Fotoğraf veya güncel hava durumu görüntüsü değildir.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#dbe5df"/>
@@ -20,6 +20,14 @@
   <path d="M0 424 122 348l108 44 127-173 119 129 144-199 112 121 102-77 130 163 113-89 123 91v282H0Z" fill="#98a895" opacity=".62"/>
   <path d="m0 506 145-93 98 31 105-108 104 68 143-163 114 70 139-114 103 104 109-27 140 111v250H0Z" fill="url(#ridge)"/>
   <path d="m0 507 145-93 98 31 105-108 104 68 143-163 114 70 139-114 103 104 109-27 140 111" fill="none" stroke="#c3b89d" stroke-width="7" opacity=".78"/>
+  <g aria-hidden="true">
+    <path d="m108 438 37-25 40 14-22-1-15 12-14-10-15 12z" fill="#eef3ef"/>
+    <path d="m310 378 38-42 42 26-23-8-15 17-14-10-15 19z" fill="#eef3ef"/>
+    <path d="m542 302 53-61 58 35-27-10-14 15-17-22-19 25-16-8z" fill="#f5f7f3"/>
+    <path d="m790 245 58-48 53 54-27-16-16 15-14-28-16 22-18-8z" fill="#f5f7f3"/>
+    <path d="m1015 285 45-11 59 47-27-11-15-19-17 9-16-15-17 7z" fill="#eef3ef"/>
+    <path d="m574 277 19-25 17 20-17-9-10 15zM831 237l13-16 15 21-16-12-9 12z" fill="#b9cbd0" opacity=".8"/>
+  </g>
   <path d="M0 566q190-68 380-31t380-8q230-34 440 32v221H0Z" fill="#b59b6b"/>
   <path d="M0 566q190-68 380-31t380-8q230-34 440 32v221H0Z" fill="url(#fields)"/>
   <path d="M0 662q208-46 428 12t406-10q194-36 366 4v112H0Z" fill="#54694f" opacity=".95"/>
@@ -31,6 +39,6 @@
   </g>
   <g transform="translate(72 90)" fill="#233a32">
     <text x="0" y="0" font-family="Georgia,serif" font-size="31" letter-spacing="4">KARACADAĞ</text>
-    <text x="2" y="34" font-family="Arial,sans-serif" font-size="13" letter-spacing="3" opacity=".78">VOLKANİK PEYZAJ · ATLAS ÇİZİMİ</text>
+    <text x="2" y="34" font-family="Arial,sans-serif" font-size="13" letter-spacing="3" opacity=".78">KIŞ PEYZAJI · ŞEMATİK ÇİZİM</text>
   </g>
 </svg>

@@ -831,7 +831,6 @@ const allPlaces: Place[] = [
         '2021-06-25',
       ),
       photo('https://commons.wikimedia.org/wiki/Special:FilePath/Diyarbak%C4%B1r_Ten-Arched_Bridge_View_from_east_in_2025_9136.jpg?width=1280', 'On Gözlü Köprü’nün doğu kıyısından 2025 gündüz görünümü; köprü üstündeki ziyaretçiler de kadraja giriyor', 'Dick Osseman (Dosseman)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Ten-Arched_Bridge_View_from_east_in_2025_9136.jpg', 'Commons kaydı doğu kıyısından çekimi, ziyaretçi gruplarını, 24 Ekim 2025 tarihini ve 37.887195, 40.230050 kamera konumunu veriyor. Bu açı galerideki güneydoğu kıyısı karesinden ayrıdır.', 'photo', '2025-10-24'),
-      photo('https://commons.wikimedia.org/wiki/Special:FilePath/DiyarbakirOnGozluKopruGece.jpg?width=1280', 'On Gözlü Köprü’nün gece görünümü, 2020', 'Chansey', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:DiyarbakirOnGozluKopruGece.jpg', 'Commons başlığı On Gözlü Köprü’yü gece görünümü olarak tanımlar; fotoğraf 17 Ekim 2020 tarihlidir. Dosya sayfasında eser sahibi Chansey, yükleyen hesap Vincent Vega olarak görünür.', 'photo', '2020-10-17'),
       photo('https://commons.wikimedia.org/wiki/Special:FilePath/Dicle_Bridge%2C_2016.jpg?width=1280', 'On Gözlü Köprü’nün Dicle üzerindeki gündüz görünümü, 2016', 'Hedda Gabler', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Dicle_Bridge,_2016.jpg', 'Commons açıklaması fotoğrafı Diyarbakır’daki On Gözlü Köprü olarak adlandırır; çekim noktası 37.887178, 40.228893 ve OSM way 109232995 ile eşleşir. 1280 px web sürümü kullanılır.', 'photo', '2016-09-04'),
       photo('https://commons.wikimedia.org/wiki/Special:FilePath/Dicle_Bridge.jpg?width=1280', 'On Gözlü Köprü’nün Dicle üzerinden yandan görünümü, 2016', 'Cemallamec', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Dicle_Bridge.jpg', 'Commons kaydı fotoğrafı Dicle Bridge / On Gözlü Köprü olarak tanımlar; 19 Temmuz 2016 tarihli özgün çekim, 1280 px web sürümü. Bu, galerideki Hedda Gabler karesinden ayrı bir fotoğraftır.', 'photo', '2016-07-19'),
 
@@ -1066,7 +1065,16 @@ const allPlaces: Place[] = [
     photo: photo('/assets/karacadag-zanga.jpg', 'Karacadağ’daki Zanga kaya oluşumunun doğal görünümü', 'MikaelF', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Zanga_Qerejdax%C3%AA.jpg', 'Wikimedia Commons dosya sayfası fotoğrafı Karacadağ kategorisinde listeler.'),
     photos: [
       photo('/assets/karacadag-nature-wall.jpg', 'Karacadağ’daki volkanik taşlı doğal peyzaj', 'Mahmud2182', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Nature_stone_wall.jpg', 'Commons açıklamasında Karaca Dağ, Diyarbakır olarak tanımlanır.'),
-
+      {
+        src: '/assets/karacadag-illustration.svg',
+        alt: 'Karacadağ volkanik sırtlarının karlı, şematik atlas illüstrasyonu; gerçek fotoğraf veya güncel hava durumu görüntüsü değildir',
+        author: 'DİTÜRKAT · proje illüstrasyonu',
+        license: 'Lisans bilgisi belirtilmemiş · özgün proje çizimi; üçüncü taraf içerik yok',
+        sourceLabel: 'DİTÜRKAT · atlas çizimi',
+        note: 'Kavramsal çizimdir; gerçek çekim, belirli bir açı veya doğrulanmış kar örtüsü olarak sunulmaz.',
+        accessDate: '2026-12-30',
+        mediaType: 'illustration',
+      },
     ],
   },
   {

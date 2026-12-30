@@ -864,6 +864,8 @@ body { background: var(--paper); color: var(--ink); }
 .gallery-credit .photo-note { display: block; margin-top: 4px; color: #6c7369; font-size: 11px; }
 .gallery-dots { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 5px; }
 .gallery-dots button { display: grid; width: 30px; height: 30px; flex: 0 0 30px; place-items: center; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.gallery-dots button.gallery-rotation-toggle { border: 1px solid #c8cec5; border-radius: 4px; background: #fffefa; color: #34453a; }
+.gallery-dots button.gallery-rotation-toggle::before { display: none; }
 .gallery-dots button::before { width: 8px; height: 8px; border-radius: 50%; background: #a8aea6; content: ''; transition: width .18s ease, border-radius .18s ease, background .18s ease; }
 .gallery-dots button.active::before { width: 19px; border-radius: 99px; background: var(--green); }
 .gallery-arrow:focus-visible, .gallery-dots button:focus-visible { outline: 3px solid #bb7048; outline-offset: 3px; }
