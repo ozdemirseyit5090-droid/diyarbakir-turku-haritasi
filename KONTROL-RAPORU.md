@@ -8,6 +8,7 @@ Bu rapordaki en yeni tarihli ek güncel durumu belirtir. Alttaki eski kayıtlar 
 - İngilizce galeri eşlemesi de kaldırıldı. Daha önce masaüstüne kaydedilen Word raporları ve ekran görüntüleri bu değişiklikten önceki sürümü gösterir.
 - `npm run audit:data` geçti: 10 türkü, 10 durak (10 fotoğraflı, 0 çizimli), 3 rota. `npm run build` ve `git diff --check` geçti.
 - Yerel Vite sunucusu `http://127.0.0.1:5173/` HTTP 200 verdi. Tarayıcıda Karacadağ galerisi 1/2 olarak görüntülendi; üçüncü slayt düğmesi ve silinen SVG isteği yok.
+- `ddbebe9` değişikliği `main` dalına gönderildi; GitHub Actions dağıtımı başarılı. Önbellek yenilenmiş canlı sayfada da galeri 1/2 göründü ve üçüncü slayt kontrolü bulunmadı.
 
 ## Karacadağ kış görseli ve On Gözlü Köprü galerisi · 30 Aralık 2026
 
