@@ -72,6 +72,7 @@ export type Song = {
   storySources?: LinkSource[];
   storyVariants?: { heading: string; body: string; certainty: string; sources?: LinkSource[] }[];
   placeLinks: PlaceSongLink[];
+  placeLinkEvidence?: Record<string, string>;
   sources: LinkSource[];
 };
 export type CultureRoute = {

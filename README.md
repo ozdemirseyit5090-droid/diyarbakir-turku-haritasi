@@ -1,4 +1,4 @@
-# Diyarbakır’ın Türkü Haritası
+# Diyarbakır Türkü Atlası
 
 Diyarbakır türkülerindeki yer adlarını, kültürel peyzajı ve kaynaklı anlatıları interaktif atlas, durak sayfaları ve kültür rotalarında bir araya getiren web projesi.
 

@@ -43,6 +43,7 @@ export type EnglishSongContent = {
   storyHeading: string;
   story: string;
   storyVariants: EnglishSongStoryVariant[];
+  placeLinkEvidence?: Record<string, string>;
 };
 
 export const placeContentEn: Record<string, EnglishPlaceContent> = {
@@ -283,6 +284,9 @@ export const songContentEn: Record<string, EnglishSongContent> = {
     storyHeading: 'Variants, languages and oral narrative',
     story: 'A musicological study published at Istanbul Technical University examines a Turkish variant together with a Syriac performance, “Tarço d-Marde Şaynoyo.” The study translates that variant name as “stones of the mountain gate” and compares it with gate names in the Turkish lyrics.\n\nRepertükül records an oral story about Recep Serttaş and Güle; it has not been independently established by historical records. Since source catalogues do not fully agree on authorship of the music or words, this page makes no specific composer claim.',
     storyVariants: [],
+    placeLinkEvidence: {
+      'mardin-kapi': 'The TRT repertory title explicitly names Mardin Kapı.',
+    },
   },
   'uc-kardestik-geyik-avina': {
     title: 'Üç Kardeştik Gettik Geyik Avına (Three Brothers, We Went Hunting Deer)',
@@ -295,6 +299,9 @@ export const songContentEn: Record<string, EnglishSongContent> = {
     storyVariants: [
       { heading: 'Academic content analysis', body: 'The content-analysis study interprets the hunt and injury images as figurative expressions of love and emotional impact. This reading differs from the brotherly-grief narrative in Repertükül.', certainty: 'Çimen Kaçmaz’s content analysis of the song.' },
     ],
+    placeLinkEvidence: {
+      karacadag: 'The Karacadağ connection appears only in the oral story published by Repertükül; neither the title nor lyrics identify a specific mountain.',
+    },
   },
   'yeni-kapi': {
     title: 'Yeni Kapıda Atlılar (Horsemen at the New Gate)',
@@ -306,6 +313,9 @@ export const songContentEn: Record<string, EnglishSongContent> = {
     storyVariants: [
       { heading: 'Words and place name in the song', body: 'The repertory source identifies the song as a Diyarbakır version. Yeni Gate appears in the words and title; the identity of the horsemen and a real route are not specified.', certainty: 'Repertory catalogue and oral narrative are different kinds of evidence.' },
     ],
+    placeLinkEvidence: {
+      'yeni-kapi': 'Yeni Kapı appears in the title and lyrics; this does not verify named horsemen or a documented route.',
+    },
   },
   'benusene-gideyim': {
     title: 'Benüsen’e Gideyim (I Want to Go to Benüsen)',
@@ -319,6 +329,9 @@ export const songContentEn: Record<string, EnglishSongContent> = {
       { heading: 'Reading of the song in the thesis', body: 'The name Benüsen is mentioned together with the wish to see the beloved. Çimen Kaçmaz situates the place outside the wall bastions, in the excursion area along the Tigris.', certainty: 'Content analysis; not a claim about real people’s life stories.' },
       { heading: 'Repertory and performance', body: 'Repertükül lists the work as no. 327 with Cemil Değer as source person. Bedri Ayseli’s artist catalogue includes a performance under the same title.', certainty: 'Repertory catalogue and publication record.' },
     ],
+    placeLinkEvidence: {
+      'ben-u-sen': 'Benüsen appears directly in the title and lyrics. The map pin marks Ulu Beden Bastion by the same name, not the broader historic excursion area.',
+    },
   },
   'suzan-suzi': {
     title: 'Kırklar Dağı’nın Düzü (The Plain of Kırklar Mountain)',
@@ -332,6 +345,10 @@ export const songContentEn: Record<string, EnglishSongContent> = {
       { heading: 'Folk legend · Suzi and Adil', body: 'In the variant transmitted by Çimen Kaçmaz from Hayreddin Kızıl, a wealthy childless Syriac family vows at Kırklar Ziyareti; their daughter Suzi is taken to the shrine on every birthday. Suzi falls in love with Adil, the son of Muslim neighbors. On a visit, they flee together; in the tragic ending of the legend, Suzi drowns near Ten-Arched Bridge and Adil loses his mind. This is told as legend, not as an event record.', certainty: 'Oral legend transmitted by Hayreddin Kızıl to Çimen Kaçmaz, p. 109; not a historical document.' },
       { heading: '1947 accident · oral history from Avşar', body: 'The Istanbul University thesis records an account taken by Şeyhmus Diken from Abdülsettar Hayati Avşar, who witnessed the event. Nakif, his friends and the wife and sister-in-law of a captain—seven people—first go toward Gazi (Samanoğlu) Pavilion and then to Kırklar Mountain. On the return journey the Tigris has risen. In Avşar’s account, the vehicle falls from Ten-Arched Bridge and all seven people drown. This oral-history transmission is distinct from the folk legend of Suzi and Adil.', certainty: 'Oral historical account transmitted by Abdülsettar Hayati Avşar to Şeyhmus Diken.' },
     ],
+    placeLinkEvidence: {
+      kirklar: 'The song title explicitly names Kırklar Mountain.',
+      'on-gozlu': 'A death near Ten-Arched Bridge appears only in one branch of the Suzan Suzi legend; no independent event record confirms it.',
+    },
   },
   'ogul-bugun-duman-almis-hevseli': {
     title: 'Oğul Bugün Duman Almış Hevseli (Son, Today Mist Has Covered Hevsel)',
@@ -345,6 +362,9 @@ export const songContentEn: Record<string, EnglishSongContent> = {
       { heading: 'Recording examined in the thesis', body: 'Çimen Kaçmaz examines the work under “Oğul Bugün Duman Almış Hevseli,” using Ayşe Şan’s source performance. Hevsel appears explicitly in the song.', certainty: 'Content analysis; not a historical event record.' },
       { heading: 'TRT Archive performance', body: 'In the TRT Archive recording published by Diyarbakır Governorship, Kubilay Dökmetaş performs “Ay Dıl Ay Dıl Dilim Yâr.” This performance differs from the Ayşe Şan recording examined in the thesis.', certainty: 'Source performance and archive release are separate records.' },
     ],
+    placeLinkEvidence: {
+      hevsel: 'Hevsel appears directly in the title and in the thesis analysis; the map pin represents a broad garden landscape.',
+    },
   },
   'diyarbekir-sad-akar': {
     title: 'Diyarbekir Şad Akar (The Joyful River Flows Through Diyarbakır)',
@@ -357,6 +377,9 @@ export const songContentEn: Record<string, EnglishSongContent> = {
     storyVariants: [
       { heading: 'Two meanings of “şad”', body: 'The repertory note gives “joyful” and “great river” as meanings; the explanation specifically associates the song with the Tigris.', certainty: 'Language explanation in the source note; it does not prove a precise map location.' },
     ],
+    placeLinkEvidence: {
+      dicle: 'Dicle is not named directly in the title or lyrics; the link relies on a secondary repertory note connecting “şad akar” with the river.',
+    },
   },
   'diyarbekir-kuceleri': {
     title: 'Diyarbekir Küçeleri (The Streets of Diyarbakır)',
@@ -369,6 +392,9 @@ export const songContentEn: Record<string, EnglishSongContent> = {
       { heading: 'The beloved sought through the streets', body: 'The city streets turn into an image of longing and of the narrator’s wish to find and reunite with the distant beloved.', certainty: 'Content analysis, pp. 54–56; thematic summary.' },
       { heading: 'TRT GAP performance', body: 'TRT Diyarbakır Local Performance Ensemble performs the work under “Diyarbekir Küçeleri.”', certainty: 'TRT Diyarbakır Local Performance Ensemble publication.' },
     ],
+    placeLinkEvidence: {
+      'surici-sokaklari': 'The title and lyrics refer to Diyarbakır’s streets, but no particular Suriçi street is named; this is a representative city-context link.',
+    },
   },
   'haram-sudan-atladim': {
     title: 'Haram Sudan Atladım (I Leapt Across Haram Water)',
@@ -381,6 +407,9 @@ export const songContentEn: Record<string, EnglishSongContent> = {
     storyVariants: [
       { heading: 'Haramsu tradition', body: 'A local-culture account in a Diyarbakır Tarım dergisi says that women and girls wishing for something leap across the Haramsu channels on Wednesdays. The same source records the channel flowing between Mardin Gate and Urfa Gate, leaving the walls near Yedikardeş Bastion and supplying part of Hevsel gardens.', certainty: 'Folklore and local-history account in the journal of the Diyarbakır Provincial Directorate of Agriculture and Forestry.' },
     ],
+    placeLinkEvidence: {
+      'mardin-kapi': 'The song names Urfa Gate and Haramsu. The Mardin Gate connection is an indirect inference from the canal network; the gate is not named in the lyrics.',
+    },
   },
   'makaram-sari-baglar': {
     title: 'Makaram Sarı Bağlar (Makaram, Yellow Vineyards)',
@@ -390,5 +419,8 @@ export const songContentEn: Record<string, EnglishSongContent> = {
     storyHeading: 'Love and complaint within the image of vineyards',
     story: 'An oral account in Repertükül, collected in 1999 by Hüsnü İpekçi and Suphi Martağan and transmitted by Vedat Güldoğan, connects the song’s theme of love and separation to the story of Aydın and Asya. Tailor Aydın falls for Asya, daughter of tax collector Hulusi Bey. Hoping to marry and improve his work, he goes to Istanbul to buy cloth. On returning, he learns Asya has been promised to another family. Asya says he is the person she loves but cannot oppose her father. They decide to flee, and Aydın asks his friend Salih for help and arranges the meeting around Sarıkız near Urfa Gate. Aydın and Asya set out on horseback and, according to the story, pass behind Gazi Pavilion toward Kurt Kayalıkları and take refuge in a village. When gendarmes find the village, Asya says she came willingly and asks for Aydın to surrender. He surrenders and Asya promises to wait for him.',
     storyVariants: [],
+    placeLinkEvidence: {
+      'gazi-kosku': 'Gazi Pavilion appears only along the route in the oral Aydın and Asya story recorded by Repertükül; the lyrics do not name this stop.',
+    },
   },
 };

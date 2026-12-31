@@ -69,6 +69,7 @@ export function localizeSong(song: Song, language: Language): Song {
   return {
     ...song,
     ...translation,
+    placeLinkEvidence: translation.placeLinkEvidence,
     storyVariants: song.storyVariants?.map((variant, index) => {
       const translatedVariant = translation.storyVariants[index];
       return translatedVariant ? { ...variant, ...translatedVariant } : variant;

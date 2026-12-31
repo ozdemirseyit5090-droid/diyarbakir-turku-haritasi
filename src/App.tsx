@@ -199,10 +199,12 @@ function PhotoGallery({ title, photos, song = false, language = 'tr' }: { title:
 function PlaceDetail({
   place,
   onAddStop,
+  relatedSongs,
   language,
 }: {
   place: Place;
   onAddStop: (place: Place) => void;
+  relatedSongs: Song[];
   language: Language;
 }) {
   const isEnglish = language === 'en';
@@ -222,7 +224,7 @@ function PlaceDetail({
       )}
       <div className="detail-body">
         <div className="detail-eyebrow"><span className="category-mark" style={{ background: category.color }} />{categoryTitle(place, language) || category.title}<span>·</span>{place.district}</div>
-        {featuredIndex >= 0 && <span className="featured-place-label">{isEnglish ? 'DITURKAT CULTURAL SONG ATLAS' : 'DİYARBAKIR TÜRKÜ HARİTASI'} · {String(featuredIndex + 1).padStart(2, '0')}</span>}
+        {featuredIndex >= 0 && <span className="featured-place-label">{isEnglish ? 'DITURKAT DIYARBAKIR FOLK-SONG ATLAS' : 'DİYARBAKIR TÜRKÜ ATLASI'} · {String(featuredIndex + 1).padStart(2, '0')}</span>}
         <h2>{place.name}</h2>
         <p className="detail-summary">{place.summary}</p>
         {place.visualReference?.url && <a className="text-link" href={place.visualReference.url} target="_blank" rel="noopener noreferrer">{place.visualReference.label} <ExternalLink size={12} /></a>}
@@ -250,6 +252,36 @@ function PlaceDetail({
               ? 'No separately sourced folk legend has been added for this stop; unverified accounts are not presented as historical fact.'
               : 'Bu durak için kaynaklandırılmış ayrı bir halk rivayeti henüz eklenmedi; doğrulanmamış anlatı tarihî bilgi gibi sunulmaz.')}</p>
         </div>}
+        {relatedSongs.length > 0 && <section className="story-block related-songs-block" aria-label={isEnglish ? 'Folk songs connected to this place' : 'Bu mekânla ilişkili türküler'}>
+          <span className="story-kind">{isEnglish ? 'SOURCE-BASED SONG CONNECTIONS' : 'KAYNAKLI TÜRKÜ BAĞLANTILARI'}</span>
+          <div className="story-heading"><AudioLines size={15} /><h3>{isEnglish ? 'Folk songs connected to this place' : 'Bu mekânla ilişkili türküler'}</h3></div>
+          {relatedSongs.map((song) => {
+            const placeLink = song.placeLinks.find((link) => link.placeId === place.id);
+            if (!placeLink) return null;
+            const confidence = isEnglish
+              ? ({ yüksek: 'High', orta: 'Moderate', düşük: 'Low' } as const)[placeLink.confidence]
+              : placeLink.confidence;
+            const confidenceClass = placeLink.confidence === 'yüksek' ? 'high' : placeLink.confidence === 'düşük' ? 'low' : 'moderate';
+            return <article className="related-song-card" key={song.id}>
+              <div className="related-song-heading">
+                <h4>{song.title}</h4>
+                <span className={`related-song-confidence confidence-${confidenceClass}`}>{isEnglish ? 'Connection confidence' : 'Bağlantı güveni'}: {confidence}</span>
+              </div>
+              <p className="related-song-evidence">{song.placeLinkEvidence?.[place.id] ?? placeLink.evidence}</p>
+              <SongAudioPlayer title={song.title} sourceUrl={song.audioUrl} language={language} audioId={song.audioId} localAudioPath={song.localAudioPath ?? song.localAudioCandidate} fallbackEmbedUrl={song.audioFallbackEmbedUrl} fallbackProvider={song.audioFallbackProvider} fallbackYoutubeId={song.audioFallbackId} fallbackYoutubeUrl={song.audioFallbackSourceUrl} />
+              <div className="related-song-story">
+                <strong>{song.storyHeading}</strong>
+                <StoryText body={song.story} />
+                {song.storyVariants?.map((variant) => <div className="variant-card" key={variant.heading}>
+                  <strong>{variant.heading}</strong>
+                  <StoryText body={variant.body} />
+                  <small>{variant.certainty}</small>
+                </div>)}
+                <StorySources label={isEnglish ? 'Song and place-connection sources' : 'Türkü ve mekân bağlantısı kaynakları'} items={song.storySources?.length ? song.storySources : song.sources} />
+              </div>
+            </article>;
+          })}
+        </section>}
         <div className="coordinate-note"><LocateFixed size={14} /><span>{place.coordinateApproximate && <strong>{isEnglish ? 'Approximate location. ' : 'Yaklaşık konum. '}</strong>}{place.coordinateNote}<span className="coordinate-sources">{isEnglish ? 'Location sources: ' : 'Konum kaynakları: '}{(place.coordinateSources ?? [mapLink]).map((source, index) => <span key={`${source.label}-${index}`}>{index > 0 && ' · '}{source.url ? <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}<ExternalLink size={10} /></a> : source.label}</span>)}</span></span></div>
         <a className="button button-outline button-full directions-link" href={directionsUrl} target="_blank" rel="noopener noreferrer"><MapPinned size={15} /> {isEnglish ? 'Get directions in your map app' : 'Telefon harita uygulamasında yol tarifi al'}</a>
         <QRCodeShare kind="durak" id={place.id} title={place.shortName} language={language} />
@@ -523,12 +555,12 @@ export default function App() {
     document.documentElement.lang = language;
     window.localStorage.setItem('diturkat-language', language);
     document.title = language === 'en'
-      ? 'Diyarbakır’s Folk-Song Map · DITURKAT'
-      : 'Diyarbakır’ın Türkü Haritası · DİTÜRKAT';
+      ? 'Diyarbakır Folk-Song Atlas · DITURKAT'
+      : 'Diyarbakır Türkü Atlası · DİTÜRKAT';
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (description) description.content = language === 'en'
-      ? 'DITURKAT — Diyarbakır’s Folk-Song Map. Explore folk-song geography, sourced stories, QR guides and cultural routes.'
-      : 'DİTÜRKAT — Diyarbakır’ın Türkü Haritası. Türkü coğrafyasını haritada keşfedin; hikâyeleri dinleyin, QR rehberleri ve kültür rotalarını kullanın.';
+      ? 'DITURKAT — Diyarbakır Folk-Song Atlas. Explore folk-song geography, sourced stories, QR guides and cultural routes.'
+      : 'DİTÜRKAT — Diyarbakır Türkü Atlası. Türkü coğrafyasını haritada keşfedin; hikâyeleri dinleyin, QR rehberleri ve kültür rotalarını kullanın.';
   }, [language]);
 
   useEffect(() => () => {
@@ -708,9 +740,9 @@ export default function App() {
     <div className="site-shell">
       <a className="skip-link" href="#atlas">{isEnglish ? 'Skip to content' : 'İçeriğe atla'}</a>
       <header className="site-header">
-        <a className="brand" href="#top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} aria-label={isEnglish ? 'Diyarbakır Folk-Song Map home' : 'Diyarbakır’ın Türkü Haritası ana sayfa'}>
+        <a className="brand" href="#top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} aria-label={isEnglish ? 'Diyarbakır Folk-Song Atlas home' : 'Diyarbakır Türkü Atlası ana sayfa'}>
           <span className="brand-symbol"><MapIcon size={20} strokeWidth={1.5} /><i>♫</i></span>
-          <span className="brand-wordmark"><strong>{isEnglish ? 'Diyarbakır’s Folk-Song Map' : 'Diyarbakır’ın Türkü Haritası'}</strong><small>{isEnglish ? 'DITURKAT · MUSIC GEOGRAPHY ATLAS' : 'DİTÜRKAT · MÜZİK COĞRAFYASI ATLASI'}</small></span>
+          <span className="brand-wordmark"><strong>{isEnglish ? 'Diyarbakır Folk-Song Atlas' : 'Diyarbakır Türkü Atlası'}</strong><small>{isEnglish ? 'DITURKAT · MUSIC GEOGRAPHY ATLAS' : 'DİTÜRKAT · MÜZİK COĞRAFYASI ATLASI'}</small></span>
         </a>
         <button className="mobile-menu-toggle" aria-label={mobileMenuOpen ? (isEnglish ? 'Close menu' : 'Menüyü kapat') : (isEnglish ? 'Open menu' : 'Menüyü aç')} aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen((open) => !open)}>{mobileMenuOpen ? <X /> : <Menu />}</button>
         <nav className={`main-nav ${mobileMenuOpen ? 'is-open' : ''}`} aria-label={isEnglish ? 'Main navigation' : 'Ana menü'}>
@@ -764,7 +796,7 @@ export default function App() {
           <button id="atlas-tab-songs" role="tab" aria-controls="atlas-panel" aria-selected={mode === 'songs'} className={mode === 'songs' ? 'active' : ''} onClick={() => changeMode('songs')}><AudioLines size={14} /> {isEnglish ? 'Folk songs' : 'Türküler'}</button>
         </div>
         <div id="atlas-panel" className="atlas-tab-panel" role="tabpanel" aria-labelledby={`atlas-tab-${mode}`}>
-          {mode === 'places' && <PlaceDetail place={selectedPlace} onAddStop={addRouteStop} language={language} />}
+          {mode === 'places' && <PlaceDetail place={selectedPlace} onAddStop={addRouteStop} relatedSongs={localizedSongs.filter((song) => song.placeLinks.some((link) => link.placeId === selectedPlace.id))} language={language} />}
           {mode === 'routes' && locationError && <p className="location-message" role="status">{localizeRouteError(locationError, language)}</p>}
           {mode === 'routes' && <RouteBuilder selectedStops={customStops} onAdd={addStop} onRemove={(id) => { setCustomStops((current) => current.filter((stop) => stop !== id)); clearRoute(); }} onMove={moveStop} onBuild={buildCustomRoute} onPreset={activateRoute} activeRoute={activeRoute} routeResult={routeResult} routeError={localizeRouteError(routeError, language)} routeLoading={routeLoading} addedNotice={addedNotice} networkSource={networkSource} routeMode={routeMode} onRouteModeChange={(nextMode) => { setRouteMode(nextMode); setRouteResult(null); setRouteError(''); }} routeFromLocation={routeFromLocation} userPosition={userPosition} onToggleRouteStart={toggleRouteStart} onClear={() => { clearRoute(); setCustomStops([]); }} onSelectPlace={(place) => { setSelectedPlaceId(place.id); changeMode('places'); }} placesList={localizedPlaces} routesList={localizedRoutes} language={language} />}
           {mode === 'songs' && <SongCatalogue songsList={localizedSongs} selectedSong={selectedSong} onSelectSong={selectSong} placesList={localizedPlaces} language={language} />}
@@ -777,7 +809,7 @@ export default function App() {
       </main>
 
       <footer className="site-footer">
-        <div className="footer-brand"><span className="brand-symbol"><MapIcon size={19} /><i>♫</i></span><span><strong>{isEnglish ? 'Diyarbakır’s Folk-Song Map' : 'Diyarbakır’ın Türkü Haritası'}</strong><small>{isEnglish ? 'DITURKAT · MUSIC GEOGRAPHY ATLAS' : 'DİTÜRKAT · MÜZİK COĞRAFYASI ATLASI'}</small></span></div>
+        <div className="footer-brand"><span className="brand-symbol"><MapIcon size={19} /><i>♫</i></span><span><strong>{isEnglish ? 'Diyarbakır Folk-Song Atlas' : 'Diyarbakır Türkü Atlası'}</strong><small>{isEnglish ? 'DITURKAT · MUSIC GEOGRAPHY ATLAS' : 'DİTÜRKAT · MÜZİK COĞRAFYASI ATLASI'}</small></span></div>
         <section className="footer-purpose" aria-labelledby="footer-purpose-title">
           <h2 id="footer-purpose-title">{isEnglish ? 'About the project' : 'Projenin amacı'}</h2>
           <p>{isEnglish
