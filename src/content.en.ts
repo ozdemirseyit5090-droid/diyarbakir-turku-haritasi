@@ -107,6 +107,11 @@ export const placeContentEn: Record<string, EnglishPlaceContent> = {
       heading: 'A passage opening toward the Tigris',
       body: 'Yeni Gate is the eastern gate of Diyarbakır’s walls, facing the Tigris. It is also known as Dicle Gate and Water Gate. Diyarbakır City and Promotion Portal describes it as a single entrance with a shallow arch and dates the building to 1240–1241, noting that an inscription at the Ulu Mosque calls it “Water Gate.” Together with the eastern walls, it is the historic threshold linking the city to the river and Hevsel.\n\nThe repertory title “Yeni Kapıda Atlılar” explicitly includes the name Yeni Gate, so the gate appears in the song list. The 2005 gallery photographs show the eastern wall line; they do not identify a specific gate opening and are therefore not presented as direct photographs of the gate itself.',
     },
+    folkStory: {
+      heading: 'The tale of Necla and Harun',
+      kind: 'FOLK NARRATIVE · ORAL MEMORY',
+      body: 'In a folk account published by Repertükül from Vedat Güldoğan’s Diyarbakır Kültürü collection, Nevaf Bey’s daughter Necla falls in love with Harun, a worker in her father’s garden along the Tigris. When Nevaf Bey learns of the relationship, he dismisses Harun. Necla is later told that her father intends to marry her to someone else.\n\nAccording to the account, Necla sends Harun a cooked chicken filled with gold coins, hoping it will help him arrange an escape. The messenger discovers the gold rather than Harun and takes the chicken away; Harun does not understand the attempt as a signal to take Necla. The story ends with Necla’s engagement and sorrow. It is presented as an oral collection, not as a biographical or historical event independently verified by archival records.',
+    },
     visualReference: { label: 'Wikimedia Commons · Yeni Gate eastern wall photo series (gate opening not confirmed)' },
     photos: {
       'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Diyarbak%C4%B1r_Outside_walls_East_side_2637_in_2005.jpg/1280px-Diyarbak%C4%B1r_Outside_walls_East_side_2637_in_2005.jpg': { alt: 'Eastern wall line near Yeni Gate; the source does not distinguish the gate opening', note: 'The source places this image in a series of eastern walls photographs, but does not verify it as the gate opening.' },
@@ -309,7 +314,7 @@ export const songContentEn: Record<string, EnglishSongContent> = {
     performer: 'Oğuz Aksaç (Ahenk Müzik recording); Şeyhmus Esenkuş in the embedded TRT Radio alternative',
     recording: 'TRT Radio · Şeyhmus Esenkuş (official alternative performance)',
     storyHeading: 'The name Yeni Gate and the song narrative',
-    story: 'In the TRT repertory, the song is recorded from Diyarbakır and its title explicitly names Yeni Gate. Although horsemen appear in the title, the available repertory and academic sources do not verify particular people, a lived event or a real horsemen route. Therefore the Necla and Harun story is not used on this page.',
+    story: 'The TRT repertory records this work from Diyarbakır and its title explicitly names Yeni Gate. Repertükül also publishes a folk-song story from Vedat Güldoğan’s Diyarbakır Kültürü collection, recounting Necla and Harun, their love, separation and attempted escape. This is a sourced oral collection rather than a historical event independently verified by archival records.',
     storyVariants: [
       { heading: 'Words and place name in the song', body: 'The repertory source identifies the song as a Diyarbakır version. Yeni Gate appears in the words and title; the identity of the horsemen and a real route are not specified.', certainty: 'Repertory catalogue and oral narrative are different kinds of evidence.' },
     ],

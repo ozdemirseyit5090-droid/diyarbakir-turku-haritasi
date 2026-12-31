@@ -170,6 +170,10 @@ export const sources = {
     label: 'Diyarbakır Kent ve Tanıtım Portalı · Yeni Kapı tarihî tanımı',
     url: 'https://diyarbakir.org.tr/mekan/yeni-kapi/',
   },
+  newGateFolkStory: {
+    label: 'Repertükül · Yeni Kapıda Atlılar, repertuvar no. 3022 · Vedat Güldoğan’ın Diyarbakır Kültürü derlemesinden Necla-Harun rivayeti',
+    url: 'https://www.repertukul.com/YENI-KAPIDA-ATLILAR-3022',
+  },
   kirklarPhoto: {
     label: 'UNESCO · Hevsel Gardens and Kırklar Hill fotoğrafı ve kullanım şartları',
     url: 'https://whc.unesco.org/en/documents/136336/',
@@ -646,6 +650,12 @@ const allPlaces: Place[] = [
       heading: 'Dicle’ye açılan geçit',
       body: 'Yeni Kapı, Diyarbakır surlarının Dicle’ye bakan doğu kapısıdır; Dicle Kapısı ve Su Kapısı adlarıyla da anılır. Diyarbakır Kent ve Tanıtım Portalı kapıyı basık kemerli tek girişli bir geçit olarak tanımlar, yapımını 1240–1241 yıllarına tarihler ve Ulu Cami’deki bir kitabede “Su Kapısı” adıyla geçtiğini aktarır. Bu, çevredeki doğu surlarıyla beraber kenti nehir ve Hevsel yönüne bağlayan tarihî eşiktir.\n\n“Yeni Kapıda Atlılar” repertuvar başlığı Yeni Kapı adını doğrudan içerir ve bu nedenle durağın türkü listesinde yer alır. Galerideki 2005 fotoğrafları doğu sur hattı dizisindendir; kaynak kapı açıklığını bu karelerde tanımlamadığı için görseller kapının kendisi olarak sunulmaz.',
       sources: [sources.newGateHistory, sources.unesco, sources.newGate],
+    },
+    folkStory: {
+      kind: 'HALK ANLATISI · SÖZLÜ BELLEK',
+      heading: 'Necla ile Harun’un ayrılık anlatısı',
+      body: 'Repertükül’de Vedat Güldoğan’ın Diyarbakır Kültürü derlemesinden aktarılan halk anlatısında Nevaf Bey’in kızı Necla, babasının Dicle kıyısındaki bostanında çalışan Harun’a gönül verir. Nevaf Bey durumdan haberdar olunca Harun’u işinden uzaklaştırır; Necla babasının kendisini başka biriyle evlendireceğini öğrenince dadı aracılığıyla Harun’a haber gönderir.\n\nAnlatıya göre Necla, Harun’a altınları hazırladığı bir tavuğu gönderir; haberci altınları Harun’un haberi olmadan fark eder, Harun ise bunu kaçırma çağrısı olarak anlamaz. Necla’nın nişanlandığı anlatısı, türküdeki sevda ve atlılar imgesini halk belleğindeki aşk ve ayrılık öyküsüyle bağlar. Bu anlatı sözlü derleme olarak aktarılır; bağımsız tarihî belgeyle doğrulanmış bir yaşam öyküsü olarak sunulmaz.',
+      sources: [sources.newGateFolkStory],
     },
     visualReference: {
       label: 'Wikimedia Commons · Yeni Kapı doğu sur hattı fotoğraf dizisi (kapı açıklığı kesin değil)',
@@ -1257,15 +1267,15 @@ const allSongs: Song[] = [
     audioId: 'cgZnFlEvzT8',
     audioUrl: sources.newGateOfficialVideo.url,
     storyHeading: 'Yeni Kapı adı ve türkü anlatısı',
-    story: 'TRT repertuvarında Diyarbakır yöresine kaydedilen eserin başlığı Yeni Kapı’yı açıkça anar. Başlıkta atlılar geçse de, eldeki güvenilir repertuvar ve akademik kaynaklar belirli kişileri, yaşanmış bir olayı ya da gerçek bir atlı güzergâhını doğrulamıyor. Bu nedenle Necla ile Harun anlatısı bu kayıtta kullanılmıyor.',
-    storySources: [sources.contentAnalysisThesis, sources.erdag, sources.newGateHistory],
+    story: 'TRT repertuvarında Diyarbakır yöresine kaydedilen eserin başlığı Yeni Kapı’yı açıkça anar. Repertükül, aynı eserin “türkü öyküsü” bölümünde Vedat Güldoğan’ın Diyarbakır Kültürü derlemesinden Necla ile Harun’un aşk, ayrılık ve kaçırma teşebbüsü anlatısını aktarır. Bu, tarihî belgeyle doğrulanmış gerçek bir olay değil; kaynakta sözlü derleme olarak sunulan halk anlatısıdır.',
+    storySources: [sources.contentAnalysisThesis, sources.erdag, sources.newGateHistory, sources.newGateFolkStory],
     storyVariants: [
       { heading: 'Türküdeki söz ve yer adı', body: 'Repertuvar kaynağı türküyü Diyarbakır yöresine kaydeder. Yeni Kapı söz ve başlıkta geçer; atlıların kimliği ve gerçek rotası belirtilmez.', certainty: 'Repertuvar künyesi ile sözlü öykü ayrı kanıt türleridir.', sources: [sources.contentAnalysisThesis, sources.erdag] },
     ],
     placeLinks: [
       { placeId: 'yeni-kapi', status: 'başlıkta açıkça geçiyor', confidence: 'yüksek', evidence: 'Yeni Kapı adı türkü başlığında geçer; atlılar ve sevda anlatısı eserin hikâyesini kurar.' },
     ],
-    sources: [sources.contentAnalysisThesis, sources.erdag, sources.newGateHistory, sources.newGateAmazonMusic, sources.newGateMusic],
+    sources: [sources.contentAnalysisThesis, sources.erdag, sources.newGateHistory, sources.newGateFolkStory, sources.newGateAmazonMusic, sources.newGateMusic],
   },
   {
     id: 'bulbulun-kanadi-sari',
