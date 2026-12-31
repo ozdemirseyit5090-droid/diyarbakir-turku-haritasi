@@ -196,6 +196,38 @@ function PhotoGallery({ title, photos, song = false, language = 'tr' }: { title:
   );
 }
 
+function RelatedPlaceSongCard({ song, language }: { song: Song; language: Language }) {
+  const isEnglish = language === 'en';
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <article className="related-song-card">
+      <button
+        type="button"
+        className="related-song-toggle"
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen((open) => !open)}
+      >
+        <span><Headphones size={16} /><strong>{isEnglish ? 'Listen to the song' : 'Türkü dinle'}</strong></span>
+        <span className="related-song-title">{song.title}</span>
+        <ChevronDown size={16} className={isOpen ? 'is-open' : ''} />
+      </button>
+      {isOpen && <div className="related-song-expanded">
+        <SongAudioPlayer title={song.title} sourceUrl={song.audioUrl} language={language} audioId={song.audioId} localAudioPath={song.localAudioPath ?? song.localAudioCandidate} fallbackEmbedUrl={song.audioFallbackEmbedUrl} fallbackProvider={song.audioFallbackProvider} fallbackYoutubeId={song.audioFallbackId} fallbackYoutubeUrl={song.audioFallbackSourceUrl} />
+        <div className="related-song-story">
+          <strong>{song.storyHeading}</strong>
+          <StoryText body={song.story} />
+          {song.storyVariants?.map((variant) => <div className="variant-card" key={variant.heading}>
+            <strong>{variant.heading}</strong>
+            <StoryText body={variant.body} />
+            <small>{variant.certainty}</small>
+          </div>)}
+          <StorySources label={isEnglish ? 'Song sources' : 'Türkü kaynakları'} items={song.storySources?.length ? song.storySources : song.sources} />
+        </div>
+      </div>}
+    </article>
+  );
+}
+
 function PlaceDetail({
   place,
   onAddStop,
@@ -255,32 +287,7 @@ function PlaceDetail({
         {relatedSongs.length > 0 && <section className="story-block related-songs-block" aria-label={isEnglish ? 'Folk songs connected to this place' : 'Bu mekânla ilişkili türküler'}>
           <span className="story-kind">{isEnglish ? 'SOURCE-BASED SONG CONNECTIONS' : 'KAYNAKLI TÜRKÜ BAĞLANTILARI'}</span>
           <div className="story-heading"><AudioLines size={15} /><h3>{isEnglish ? 'Folk songs connected to this place' : 'Bu mekânla ilişkili türküler'}</h3></div>
-          {relatedSongs.map((song) => {
-            const placeLink = song.placeLinks.find((link) => link.placeId === place.id);
-            if (!placeLink) return null;
-            const confidence = isEnglish
-              ? ({ yüksek: 'High', orta: 'Moderate', düşük: 'Low' } as const)[placeLink.confidence]
-              : placeLink.confidence;
-            const confidenceClass = placeLink.confidence === 'yüksek' ? 'high' : placeLink.confidence === 'düşük' ? 'low' : 'moderate';
-            return <article className="related-song-card" key={song.id}>
-              <div className="related-song-heading">
-                <h4>{song.title}</h4>
-                <span className={`related-song-confidence confidence-${confidenceClass}`}>{isEnglish ? 'Connection confidence' : 'Bağlantı güveni'}: {confidence}</span>
-              </div>
-              <p className="related-song-evidence">{song.placeLinkEvidence?.[place.id] ?? placeLink.evidence}</p>
-              <SongAudioPlayer title={song.title} sourceUrl={song.audioUrl} language={language} audioId={song.audioId} localAudioPath={song.localAudioPath ?? song.localAudioCandidate} fallbackEmbedUrl={song.audioFallbackEmbedUrl} fallbackProvider={song.audioFallbackProvider} fallbackYoutubeId={song.audioFallbackId} fallbackYoutubeUrl={song.audioFallbackSourceUrl} />
-              <div className="related-song-story">
-                <strong>{song.storyHeading}</strong>
-                <StoryText body={song.story} />
-                {song.storyVariants?.map((variant) => <div className="variant-card" key={variant.heading}>
-                  <strong>{variant.heading}</strong>
-                  <StoryText body={variant.body} />
-                  <small>{variant.certainty}</small>
-                </div>)}
-                <StorySources label={isEnglish ? 'Song and place-connection sources' : 'Türkü ve mekân bağlantısı kaynakları'} items={song.storySources?.length ? song.storySources : song.sources} />
-              </div>
-            </article>;
-          })}
+          {relatedSongs.map((song) => <RelatedPlaceSongCard key={song.id} song={song} language={language} />)}
         </section>}
         <div className="coordinate-note"><LocateFixed size={14} /><span>{place.coordinateApproximate && <strong>{isEnglish ? 'Approximate location. ' : 'Yaklaşık konum. '}</strong>}{place.coordinateNote}<span className="coordinate-sources">{isEnglish ? 'Location sources: ' : 'Konum kaynakları: '}{(place.coordinateSources ?? [mapLink]).map((source, index) => <span key={`${source.label}-${index}`}>{index > 0 && ' · '}{source.url ? <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}<ExternalLink size={10} /></a> : source.label}</span>)}</span></span></div>
         <a className="button button-outline button-full directions-link" href={directionsUrl} target="_blank" rel="noopener noreferrer"><MapPinned size={15} /> {isEnglish ? 'Get directions in your map app' : 'Telefon harita uygulamasında yol tarifi al'}</a>

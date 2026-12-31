@@ -191,13 +191,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .folk-story-block { padding-left: 11px; border-left: 2px solid #c9b68f; }
 .folk-story-block .story-kind { color: #8b6d50; }
 .related-songs-block { padding-top: 18px; }
-.related-song-card { margin-top: 12px; padding: 12px; border: 1px solid #e4e0d5; border-radius: 5px; background: #fbfaf6; }
-.related-song-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
-.related-song-heading h4 { margin: 0; color: var(--green-deep); font: 600 15px/1.35 var(--serif); }
-.related-song-confidence { color: #667366; font-size: 11px; font-weight: 600; }
-.related-song-confidence.confidence-low { color: #8a6654; }
-.related-song-confidence.confidence-high { color: #426c4f; }
-.related-song-evidence { margin: 7px 0 0; color: #686a61; font-size: 12px; line-height: 1.6; }
+.related-song-card { margin-top: 10px; border: 1px solid #e4e0d5; border-radius: 5px; background: #fbfaf6; overflow: hidden; }
+.related-song-toggle { width: 100%; min-height: 48px; padding: 9px 12px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; border: 0; background: transparent; color: #465147; text-align: left; cursor: pointer; }
+.related-song-toggle:hover, .related-song-toggle:focus-visible { background: #f1efe7; }
+.related-song-toggle > span:first-child { display: inline-flex; align-items: center; gap: 7px; color: #557260; }
+.related-song-toggle > span:first-child strong { font-size: 12px; }
+.related-song-title { min-width: 0; color: #34483a; font: 600 14px/1.35 var(--serif); }
+.related-song-toggle > svg { color: #788177; transition: transform .18s ease; }
+.related-song-toggle > svg.is-open { transform: rotate(180deg); }
+.related-song-expanded { border-top: 1px solid #e4e0d5; padding: 12px; }
 .related-song-story { margin-top: 12px; }
 .related-song-story > strong { color: #465147; font: 600 13px/1.4 var(--serif); }
 .related-song-story > p { margin: 6px 0 0; color: #686a61; font-size: 12px; line-height: 1.7; }
